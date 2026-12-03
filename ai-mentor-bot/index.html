@@ -1,407 +1,554 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AI Mentor Bot | Dina Da Portfolio</title>
-    <meta
-      name="description"
-      content="AI Mentor Bot is an AI-powered interview coaching platform combining technical video analysis, empathetic support, and human mentor connection."
-    >
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    >
-    <link rel="stylesheet" href="ai-mentor-bot.css">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../portfolio-system.css">
-  <script src="../portfolio-system.js" defer></script>
-<link rel="stylesheet" href="../site-ambient.css">
-<script src="../site-ambient.js" defer></script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI Mentor Bot — Dina Da was the sole UX designer on an AI interview coach that knows when to hand users to a human mentor.">
+<title>AI Mentor Bot — Dina Da</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#eeeae2;--sheet:#f8f5ef;--ink:#2d2830;--muted:#625a5e;--line:rgba(45,40,48,.16);
+  --accent:#c4502f;--lavender:#e1d8e9;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --header:72px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--header) + 16px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid #8a5bb0;outline-offset:4px;border-radius:2px}
+::selection{background:var(--accent);color:#fff}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Header */
+header{position:fixed;inset:0 0 auto;height:var(--header);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:rgba(238,234,226,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{font:italic 32px/1 var(--serif)}
+.top-links{display:flex;gap:28px;font-size:14px}
+.top-links a{padding:10px 0}
+.top-links a:hover{color:var(--accent)}
+
+/* Side rail */
+.rail{position:fixed;top:calc(var(--header) + 40px);left:4vw;width:200px;z-index:40;display:grid;gap:28px;font-size:13px}
+.rail h2{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:4px}
+.rail p{line-height:1.5}
+.side{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:20px}
+.side a{display:flex;align-items:center;gap:10px;min-height:30px;color:var(--muted)}
+.side i{width:6px;height:6px;border-radius:50%;background:#aea3a6;transition:transform .25s,background .25s}
+.side a[aria-current="true"]{color:var(--ink)}
+.side a[aria-current="true"] i{background:var(--accent);transform:scale(1.6)}
+
+/* Layout */
+main{padding-left:calc(4vw + 240px);padding-right:4vw}
+.wrap{max-width:1120px}
+section{padding:96px 0}
+.section-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:48px}
+.section-title h2{font:400 clamp(38px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.01em}
+.section-title p{color:var(--muted);max-width:440px}
+.step{font-size:13px;color:var(--accent);margin-bottom:14px}
+
+/* Hero */
+.hero{padding-top:calc(var(--header) + 88px);padding-bottom:64px}
+.hero h1{font:400 clamp(84px,11vw,168px)/.9 var(--serif);letter-spacing:-.02em}
+.tagline{font:400 clamp(26px,2.6vw,36px)/1.15 var(--serif);max-width:720px;margin-top:28px}
+.intro{color:var(--muted);max-width:560px;margin-top:20px}
+.overview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.overview dt{font-size:13px;color:var(--muted);margin-bottom:8px}
+.overview strong{display:block;font-weight:500;font-size:16px;line-height:1.35}
+.overview span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4}
+
+/* Screens: 3D scroll reveal (after Skiper UI 32) */
+.screens{padding:0}
+.screens-sticky{padding:24px 0 64px}
+.screen-grid{--cols:6;--rows:2;--tile-h:calc((100vh - var(--header) - 200px) / var(--rows));
+  display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:24px 20px;
+  width:min(100%,calc(var(--tile-h) * 9 / 19 * var(--cols) + (var(--cols) - 1) * 20px));margin:0 auto;
+  perspective:1100px;perspective-origin:50% 0%}
+.screen-tile{display:grid;gap:10px;text-align:left;transform-style:preserve-3d;will-change:transform,opacity}
+.screen-tile .frame{aspect-ratio:9/19;background:var(--sheet);border-radius:14px;overflow:hidden;box-shadow:0 14px 30px rgba(45,40,48,.12);transition:box-shadow .25s}
+.screen-tile img{width:100%;height:100%;object-fit:cover;object-position:top}
+.screen-tile:hover .frame{box-shadow:0 20px 40px rgba(45,40,48,.2)}
+.screen-tile span{font-size:13px;color:var(--muted)}
+.fx .screens{height:260vh}
+.fx .screens-sticky{position:sticky;top:var(--header);height:calc(100vh - var(--header));display:flex;align-items:center;padding:0;overflow:hidden}
+.fx .screens-sticky .wrap{width:100%}
+
+/* Timeline: scroll reveal cards (after Skiper UI 104) */
+.timeline{background:var(--lavender);margin:0 -4vw 0 calc(-4vw - 240px);padding:96px 4vw 96px calc(4vw + 240px)}
+.track{position:relative;height:1px;background:#b9abc2;margin-bottom:28px}
+.track i{position:absolute;inset:0 auto 0 0;width:100%;background:#56405f;transform-origin:left;height:2px;top:-.5px}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.stage{position:relative;background:#efe8f3;border-radius:10px;padding:14px 14px 18px;will-change:transform,opacity}
+.stage::before{content:"";position:absolute;top:-33px;left:14px;width:9px;height:9px;border-radius:50%;background:#56405f;transition:transform .3s,background .3s}
+.stage.is-active::before{background:var(--accent);transform:scale(1.5)}
+.stage-art{aspect-ratio:4/3;background:var(--sheet);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.stage-art img{width:100%;height:100%;object-fit:cover;object-position:top}
+.stage b{font-size:13px;font-weight:500;color:#5d4866}
+.stage h3{font:400 26px/1.1 var(--serif);margin:8px 0}
+.stage p{font-size:14px;color:#584d5e;line-height:1.5}
+@media (min-width:901px){
+  .fx .timeline.scrub{height:300vh;padding-top:0;padding-bottom:0}
+  .fx .timeline.scrub .tl-sticky{position:sticky;top:var(--header);height:calc(100vh - var(--header));display:flex;flex-direction:column;justify-content:center}
+}
+
+/* Board stack */
+.stack{padding:96px 0 0}
+.board{position:sticky;top:calc(var(--header) + 16px);height:calc(100vh - var(--header) - 32px);min-height:520px;margin-bottom:48px;background:var(--sheet);border-radius:8px;box-shadow:0 -10px 40px rgba(45,40,48,.07);padding:36px 40px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px}
+.board-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.board-head h2{font:400 clamp(28px,2.8vw,40px)/1.08 var(--serif)}
+.board-head p{font-size:15px;color:var(--muted)}
+.board-media{min-height:0;display:flex;align-items:center;justify-content:center}
+.board-media>button{height:100%;width:100%;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.board-media img{max-height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:4px}
+.board-media.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.board-media.row figure{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;height:100%;min-height:0}
+.board-media.row button{min-height:0}
+.board-media.row figcaption{font-size:13px;color:var(--muted);text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.chips li{font-size:14px;border:1px solid var(--line);border-radius:30px;padding:5px 12px;background:var(--paper)}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;font-size:14px}
+.scope h3{font-size:13px;font-weight:500;color:var(--accent);margin-bottom:4px}
+.scope p{color:var(--muted);line-height:1.5}
+
+/* Testing */
+.results{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.results dt{font-size:14px;font-weight:500}
+.results .value{font:400 52px/1 var(--serif);margin:10px 0 8px;display:block}
+.results dd span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.changes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:48px}
+.changes h3{font-size:14px;font-weight:500;color:var(--accent);margin-bottom:8px}
+.changes p{font-size:15px;color:var(--muted)}
+.handoff{margin-top:48px;font:400 clamp(24px,2.2vw,30px)/1.3 var(--serif);max-width:820px}
+
+/* Ending */
+.more h2{font:400 44px/1 var(--serif);margin-bottom:32px}
+.related{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.related a{display:block;background:var(--sheet);border-radius:8px;padding:16px 16px 28px;transition:background .2s}
+.related-img{aspect-ratio:16/10;border-radius:5px;overflow:hidden;background:var(--paper);margin-bottom:22px}
+.related-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.related a:hover .related-img img{transform:scale(1.03)}
+.related h3,.related p{padding:0 12px}
+.related a:hover{background:#fff}
+.related h3{font:400 32px/1.1 var(--serif);display:flex;justify-content:space-between}
+.related p{color:var(--muted);margin-top:10px;font-size:15px}
+.contact{display:flex;gap:40px;flex-wrap:wrap;padding:48px 0;border-top:1px solid var(--line);margin-top:72px;font:400 30px/1 var(--serif)}
+.contact a:hover,.end-nav a:hover{color:var(--accent)}
+.end-nav{display:flex;justify-content:space-between;font-size:14px;padding:24px 0 48px;border-top:1px solid var(--line)}
+
+/* Dialog */
+dialog{border:0;padding:0;background:var(--sheet);border-radius:10px;width:min(1100px,94vw);max-height:92vh;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(45,40,48,.55)}
+.dlg-bar,.dlg-controls{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:14px}
+.dlg-bar h2{font-size:15px;font-weight:500}
+.dlg-body{display:flex;justify-content:center;background:var(--paper);padding:16px}
+.dlg-body img{max-height:72vh;width:auto;object-fit:contain}
+.dlg-controls button,.dlg-bar button{min-height:44px;padding:0 6px}
+.dlg-controls button:disabled{opacity:.3;cursor:default}
+
+/* All pages: floating button + parallax overview (after Skiper UI 30) */
+.pages-btn{position:fixed;right:4vw;bottom:28px;z-index:45;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:40px;padding:12px 20px 12px 16px;font-size:14px;box-shadow:0 10px 30px rgba(45,40,48,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.pages-btn.show{opacity:1;transform:none;pointer-events:auto}
+.pages-btn svg{width:18px;height:18px}
+.pages-btn:hover{background:var(--accent)}
+#pages{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--paper);box-shadow:none}
+#pages::backdrop{background:var(--paper)}
+.pages-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;background:rgba(238,234,226,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.pages-bar h2{font:400 28px/1 var(--serif)}
+.pages-bar button{min-height:44px;font-size:14px}
+.pages-scroll{height:100%;overflow-y:auto;overscroll-behavior:contain}
+.pages-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:40px 4vw 40vh;align-items:start}
+.pages-col{display:grid;gap:28px;will-change:transform}
+.page-thumb{display:grid;gap:10px;text-align:left;width:100%}
+.page-thumb .thumb-img{min-height:180px;background:var(--sheet);border-radius:8px;overflow:hidden;box-shadow:0 10px 28px rgba(45,40,48,.1);transition:box-shadow .25s}
+.page-thumb img{width:100%;height:auto}
+.page-thumb:hover .thumb-img{box-shadow:0 16px 40px rgba(45,40,48,.2)}
+.page-thumb small{font-size:13px;color:var(--accent)}
+.page-thumb strong{font:400 22px/1.15 var(--serif)}
+
+/* AI Mentor Bot additions */
+.journey{padding:16px 0 32px}
+.journey button{display:block;width:100%;cursor:zoom-in;background:var(--sheet);border-radius:10px;padding:20px;box-shadow:0 14px 30px rgba(45,40,48,.1)}
+.journey img{width:100%;height:auto;border-radius:4px}
+.journey p{font-size:13px;color:var(--muted);margin-top:12px}
+.board-media.row.two{grid-template-columns:1fr 1fr}
+.quote{font:italic 400 19px/1.4 var(--serif);color:var(--ink);margin-top:14px;padding-left:14px;border-left:2px solid var(--accent)}
+.ab{display:flex;gap:28px;margin-top:14px}
+.ab b{display:block;font:400 40px/1 var(--serif)}
+.ab span{font-size:13px;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:1200px){
+  .rail{display:none}
+  main{padding-left:5vw;padding-right:5vw}
+  .timeline{margin:0 -5vw;padding-left:5vw;padding-right:5vw}
+  .screen-grid{--cols:4;--rows:3}
+}
+@media (max-width:900px){
+  .overview{grid-template-columns:1fr 1fr}
+  .section-title,.board-head,.changes{grid-template-columns:1fr;gap:16px}
+  .fx .screens{height:auto}
+  .fx .screens-sticky{position:static;height:auto;display:block;overflow:visible;padding:16px 0 48px}
+  .screen-grid{--cols:3;width:100%}
+  .track{display:none}
+  .stages{grid-template-columns:1fr 1fr;gap:20px}
+  .stage::before{display:none}
+  .board{position:static;height:auto;min-height:0;padding:24px 20px}
+  .board-media img{max-height:none}
+  .board-media.row{grid-template-columns:1fr 1fr}
+  .results{grid-template-columns:1fr 1fr}
+  .related{grid-template-columns:1fr}
+  .pages-cols{grid-template-columns:1fr 1fr;gap:18px;padding-bottom:80px}
+  .pages-col{gap:18px}
+}
+@media (max-width:560px){
+  .pages-btn{right:16px;bottom:16px}
+  .pages-cols{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .top-links{gap:18px;font-size:13px}
+  section{padding:64px 0}
+  .hero{padding-top:calc(var(--header) + 48px)}
+  .screen-grid{--cols:2;gap:16px 14px}
+  .stages{grid-template-columns:1fr}
+  .contact{font-size:24px;gap:24px}
+}
+</style>
+<script>
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx');}
+</script>
 </head>
-  <body class="portfolio-case">
-    <header class="site-header">
-      <a class="brand" href="../index.html" aria-label="Back to Dina Da portfolio">Dina.</a>
-      <nav class="nav" aria-label="Portfolio navigation">
-        <a href="../index.html#projects">&larr; Selected work</a>
-      </nav>
-    </header>
+<body>
 
-    <main>
-      <section class="hero" aria-labelledby="case-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Case Study</p>
-          <h1 id="case-title">AI Mentor Bot</h1>
-          <p class="hero-lede">
-            Designing an AI-powered interview coaching platform that blends video analysis,
-            encouragement-first feedback, and human mentor support for job seekers.
-          </p>
-          <div class="hero-meta" aria-label="Project summary">
-            <div>
-              <span>Role</span>
-              <strong>Sole UX Designer</strong>
-            </div>
-            <div>
-              <span>Client</span>
-              <strong>VortexNet LLC</strong>
-            </div>
-            <div>
-              <span>Timeline</span>
-              <strong>Jun – Dec 2025</strong>
-            </div>
-            <div>
-              <span>Team</span>
-              <strong>1 PM + 4 Engineers</strong>
-            </div>
-            <div>
-              <span>Tools</span>
-              <strong>Figma, Jira, research docs</strong>
-            </div>
-            <div>
-              <span>Scope</span>
-              <strong>Research, product strategy, core flows</strong>
-            </div>
-            <div>
-              <span>Output</span>
-              <strong>High-fidelity mobile screens delivered to client</strong>
-            </div>
-          </div>
-        </div>
-        <div class="hero-art">
-          <img src="../images/covers/project1.png" alt="AI Mentor Bot mobile app preview screens">
-        </div>
-      </section>
+<header>
+  <a class="logo" href="https://dinada.design/" aria-label="Dina Da, back to portfolio home">Dina.</a>
+  <nav class="top-links" aria-label="Site">
+    <a href="https://dinada.design/#projects">All work</a>
+    <a href="https://dinada.design/about.html">About</a>
+    <a href="https://dinada.design/resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
+  </nav>
+</header>
 
-      <section class="section intro" id="overview">
-        <div class="section-kicker">01 / Project Introduction</div>
-        <div class="content-grid">
-          <div>
-            <h2>Helping job seekers know when AI is enough, and when human guidance matters.</h2>
-          </div>
-          <div class="copy-block">
-            <p>
-              AI Mentor Bot helps North American job seekers prepare for interviews: students, recent
-              graduates, and career changers. The product combines structured video analysis with warm,
-              encouragement-focused coaching.
-            </p>
-            <p>
-              The main problem: users often keep practicing with AI after repeated failed attempts, without
-              knowing whether they need more practice or a deeper shift in strategy. The product creates a
-              clear path from AI practice to human mentor support.
-            </p>
-          </div>
-        </div>
-      </section>
+<aside class="rail" aria-label="Project information and sections">
+  <div>
+    <h2>Project</h2>
+    <p>An AI interview coach with a clear path to human mentors.</p>
+  </div>
+  <div>
+    <h2>My role</h2>
+    <p>Sole UX Designer<br>Research, strategy, core flows</p>
+  </div>
+  <nav class="side" aria-label="Case study sections">
+    <a href="#overview" aria-current="true"><i></i>Overview</a>
+    <a href="#screens"><i></i>Screens</a>
+    <a href="#timeline"><i></i>Timeline</a>
+    <a href="#research"><i></i>Research</a>
+    <a href="#strategy"><i></i>Strategy</a>
+    <a href="#design"><i></i>Design</a>
+    <a href="#testing"><i></i>Testing</a>
+    <a href="#reflection"><i></i>Reflection</a>
+  </nav>
+</aside>
 
-      <section class="section" id="research">
-        <div class="section-kicker">02 / Research & Market Gap</div>
-        <div class="content-grid">
-          <div>
-            <h2>The missing link was empathy in AI career tools.</h2>
-          </div>
-          <div class="copy-block">
-            <p>
-              Existing tools covered resume optimization, basic interview practice, and job matching, but
-              left unmet needs around empathetic failure handling, comprehensive video feedback, and a
-              smooth AI-to-human support funnel.
-            </p>
-            <p>
-              To validate the gap, I combined 5 semi-structured user interviews with 32 survey responses,
-              then used 20 valid responses for analysis. The strongest pattern was not a lack of motivation:
-              users were practicing repeatedly, but did not know when their problem required human judgment.
-            </p>
-            <p>
-              One career changer described the problem clearly: "I kept doing mock interviews with AI for
-              weeks. I thought I just needed more practice, but actually I had a completely wrong strategy
-              the whole time."
-            </p>
-          </div>
-        </div>
-        <div class="needs-grid" aria-label="Market gap needs analysis">
-          <article>
-            <h3>Met needs</h3>
-            <ul>
-              <li>Resume optimization tools</li>
-              <li>Basic interview practice</li>
-              <li>Job matching algorithms</li>
-            </ul>
-          </article>
-          <article>
-            <h3>Unmet needs</h3>
-            <ul>
-              <li>Empathetic failure handling</li>
-              <li>AI plus human dual-track coaching</li>
-              <li>Comprehensive video analysis across 6+ dimensions</li>
-              <li>Path from low scores to human mentor support</li>
-            </ul>
-          </article>
-          <article class="needs-callout">
-            <h3>Gap filled by AI Mentor Bot</h3>
-            <p>Deep technical analysis plus warm emotional support and human mentor connection.</p>
-          </article>
-        </div>
-        <div class="image-stack">
-          <img src="assets/image-3.jpg" alt="Direct competitors table for AI interview and career tools">
-          <img src="assets/image-4.jpg" alt="Competitive analysis matrix comparing analysis depth and emotional support">
-        </div>
-      </section>
+<main>
 
-      <section class="section">
-        <div class="section-kicker">03 / Users</div>
-        <div class="content-grid">
-          <div>
-            <h2>Two high-pressure audiences shaped the product direction.</h2>
-          </div>
-          <div class="copy-block">
-            <p>
-              The design centers on recent graduates who feel behind before their first role, and career
-              changers who need both tactical advice and emotional safety while repositioning themselves.
-            </p>
-            <p>
-              These two groups shaped different product requirements: recent graduates needed confidence and
-              affordable guidance, while career changers needed strategy diagnosis, reassurance, and a way to
-              understand whether repeated rejection pointed to a deeper positioning problem.
-            </p>
-          </div>
-        </div>
-        <img
-          class="wide-shot"
-          src="assets/image-5.jpg"
-          alt="User persona board for a recent college graduate and a career changer"
-        >
-        <img
-          class="wide-shot"
-          src="assets/image-6.jpg"
-          alt="User journey map from resume upload to human mentor connection"
-        >
-      </section>
+<section class="hero" id="overview" data-nav="overview">
+  <div class="wrap">
+    <h1>AI Mentor Bot</h1>
+    <p class="tagline">An AI interview coach that knows when to hand you to a human.</p>
+    <p class="intro">Job seekers kept practicing with AI without knowing whether they needed more practice or a different strategy. I designed a path from AI practice to mentor support.</p>
+    <dl class="overview">
+      <div><dt>Role</dt><dd><strong>Sole UX Designer</strong><span>Research, strategy, core flows</span></dd></div>
+      <div><dt>Timeline</dt><dd><strong>3 months</strong><span>Core design, 2025 · later dev support</span></dd></div>
+      <div><dt>Team</dt><dd><strong>1 PM, 4 engineers</strong><span>Client: VortexNet LLC</span></dd></div>
+      <div><dt>Status</dt><dd><strong>Handoff</strong><span>Hi-fi mobile screens delivered</span></dd></div>
+      <div><dt>Outcome</dt><dd><strong>Direct video flow chosen</strong><span>67% vs 48% completion, 24 participants</span></dd></div>
+    </dl>
+  </div>
+</section>
 
-      <section class="section" id="design">
-        <div class="section-kicker">04 / Solution</div>
-        <div class="content-grid">
-          <div>
-            <h2>AI first, human when it matters.</h2>
-          </div>
-          <div class="copy-block">
-            <p>
-              The solution gives users technical analysis and encouragement together. Low scores trigger
-              mentor recommendations instead of generic advice, turning repeated struggle into a guided next
-              step.
-            </p>
-          </div>
-        </div>
-        <div class="feature-grid">
-          <article>
-            <span>01</span>
-            <h3>Adaptive interview practice</h3>
-            <p>Job links become tailored interview questions and realistic prompts.</p>
-            <p>Design decision: use role-specific keywords from the job link so the experience feels targeted rather than generic.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Empathetic coaching</h3>
-            <p>Feedback is framed as progress, not failure, so users keep moving.</p>
-            <p>Design decision: replace harsh fail states with directional copy that tells users what to improve next.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Mentor matching</h3>
-            <p>Low-score moments create a natural bridge to paid human support.</p>
-            <p>Design decision: surface mentor support after repeated low-score sessions, so it reads as help rather than an upsell.</p>
-          </article>
-          <article>
-            <span>04</span>
-            <h3>Progress tracking</h3>
-            <p>Users can review trends, history, and improvement suggestions.</p>
-            <p>Design decision: show progress over time instead of only a single score, so small improvements remain visible.</p>
-          </article>
-        </div>
-        <div class="content-grid">
-          <div>
-            <h2>Three principles guided the product decisions.</h2>
-          </div>
-          <div class="copy-block">
-            <p>
-              The team had to balance technical accuracy, emotional safety, and business goals. These
-              principles kept the experience grounded when feature ideas pulled in different directions.
-            </p>
-          </div>
-        </div>
-        <div class="learning-list" aria-label="Design principles">
-          <article>
-            <h3>Honesty over comfort</h3>
-            <p>Feedback should be specific and realistic. A low score should explain what lowered the score, not simply tell users to keep trying.</p>
-          </article>
-          <article>
-            <h3>Progress, not performance</h3>
-            <p>Result screens frame feedback as a next step forward, reducing shame while preserving useful critique.</p>
-          </article>
-          <article>
-            <h3>Human when it matters</h3>
-            <p>AI supports repeated practice, while mentors step in when patterns suggest a strategy gap rather than a skill gap.</p>
-          </article>
-        </div>
-        <img class="wide-shot tall" src="assets/image-8.jpg" alt="Information architecture flow for the AI Mentor Bot app">
-        <img class="wide-shot tall" src="assets/image-9.jpg" alt="Wireframe board showing chat, interview, results, profile, and dashboard screens">
-      </section>
+<section class="journey" id="screens" data-nav="screens" aria-label="Interface overview">
+  <div class="wrap">
+    <button data-group="screens" data-full="https://dinada.design/ai-mentor-bot/assets/image-13.png" data-title="Full mobile journey">
+      <img src="https://dinada.design/ai-mentor-bot/assets/image-13.png" alt="All AI Mentor Bot screens across the full mobile journey" loading="lazy">
+    </button>
+    <p>The full mobile journey, from job link to mentor match.</p>
+  </div>
+</section>
 
-      <section class="section" id="validation">
-        <div class="section-kicker">05 / Validation & Brand</div>
-        <div class="content-grid">
-          <div>
-            <h2>Testing showed users wanted authenticity more than comfort.</h2>
-          </div>
-          <div class="copy-block">
-            <p>
-              The A/B test compared a text-plus-video path with a direct video mock interview path. Users
-              treated text mode as an avoidance mechanism, while direct video practice felt more realistic
-              and useful.
-            </p>
-            <p>
-              In a 24-participant validation test, the direct video flow reached a 67% completion rate,
-              compared with 48% for the text warm-up flow. The key insight was that comfort can become
-              avoidance when users are anxious about speaking on camera.
-            </p>
-          </div>
-        </div>
-        <div class="learning-list" aria-label="A/B test summary">
-          <article>
-            <h3>Variant A: text warm-up</h3>
-            <p>Users could practice with text prompts before recording. Many used it to delay the harder video task.</p>
-          </article>
-          <article>
-            <h3>Variant B: direct video</h3>
-            <p>Users entered a recorded mock interview immediately. This felt more realistic and reduced time to first attempt.</p>
-          </article>
-          <article>
-            <h3>Selected direction</h3>
-            <p>The direct video path became the primary onboarding flow because it better matched the real interview behavior we needed users to practice.</p>
-          </article>
-        </div>
-        <div class="image-stack">
-          <img src="assets/image-10.png" alt="A/B test design with hypotheses, screens, insights, and results">
-          <img src="assets/image-11.jpg" alt="Moon boarding mood board for the brand aesthetic">
-          <img src="assets/image-12.jpg" alt="Style guide with typography, colors, and gradient palette">
-          <img src="assets/image-13.png" alt="All AI Mentor Bot screens and full mobile journey">
-        </div>
-      </section>
+<section class="timeline scrub" id="timeline" data-nav="timeline">
+  <div class="tl-sticky"><div class="wrap">
+    <div class="section-title">
+      <h2>From a missing link to a tested flow.</h2>
+      <p>Research found the gap, structure came next, and an A/B test settled the key decision.</p>
+    </div>
+    <div class="track" aria-hidden="true"><i></i></div>
+    <ol class="stages">
+      <li class="stage"><div class="stage-art"><img src="https://dinada.design/ai-mentor-bot/assets/image-4.jpg" alt="" loading="lazy"></div><b>Step 1</b><h3>Research</h3><p>5 interviews, 32 surveys, competitive analysis.</p></li>
+      <li class="stage"><div class="stage-art"><img src="https://dinada.design/ai-mentor-bot/assets/image-6.jpg" alt="" loading="lazy"></div><b>Step 2</b><h3>Define</h3><p>Two personas and a journey to mentor support.</p></li>
+      <li class="stage"><div class="stage-art"><img src="https://dinada.design/ai-mentor-bot/assets/image-9.jpg" alt="" loading="lazy"></div><b>Step 3</b><h3>Structure</h3><p>IA, principles, wireframes for core flows.</p></li>
+      <li class="stage"><div class="stage-art"><img src="https://dinada.design/ai-mentor-bot/assets/image-10.png" alt="" loading="lazy"></div><b>Step 4</b><h3>Validate</h3><p>A/B test of onboarding with 24 participants.</p></li>
+      <li class="stage"><div class="stage-art"><img src="https://dinada.design/ai-mentor-bot/assets/image-12.jpg" alt="" loading="lazy"></div><b>Step 5</b><h3>Deliver</h3><p>Brand, hi-fi screens, handoff to the client.</p></li>
+    </ol>
+  </div></div>
+</section>
 
-      <section class="section impact" id="impact">
-        <div class="section-kicker">06 / Impact & Key Learning</div>
-        <div class="metrics">
-          <div><strong>91.7%</strong><span>Completion rate</span></div>
-          <div><strong>31%</strong><span>Reduction in user anxiety scores</span></div>
-          <div><strong>23%</strong><span>Mentor CTA click-through</span></div>
-          <div><strong>4.8/5</strong><span>User satisfaction</span></div>
-        </div>
-        <div class="content-grid">
-          <div>
-            <h2>Compassion became a product feature.</h2>
-          </div>
-          <div class="copy-block">
-            <p>
-              The key learning was that emotionally safe design can improve retention, but comfort should
-              not remove realism. Users needed a practice environment that was kind, specific, and honest.
-            </p>
-          </div>
-        </div>
-        <div class="learning-list" aria-label="Key learnings">
-          <article>
-            <h3>Authenticity over comfort</h3>
-            <p>A/B testing revealed that users preferred realistic challenge over overly safe practice modes.</p>
-          </article>
-          <article>
-            <h3>Lean validation works</h3>
-            <p>The 24-user mixed-methods study surfaced decisive patterns without needing large-scale testing.</p>
-          </article>
-          <article>
-            <h3>Emotional design drives retention</h3>
-            <p>Compassion as a feature helped reduce abandonment by making stressful feedback feel actionable.</p>
-          </article>
-        </div>
-      </section>
+<div class="stack wrap" aria-label="Case study pages">
 
-      <section class="section">
-        <div class="section-kicker">07 / Reflection</div>
-        <div class="content-grid">
-          <div>
-            <h2>Designing emotional safety required the same rigor as usability.</h2>
-          </div>
-          <div class="copy-block">
-            <p>
-              This was my first project as the sole designer on a real product team. Working with a PM and
-              engineers taught me to communicate design rationale not only through visuals, but through
-              logic, constraints, and measurable product behavior.
-            </p>
-            <p>
-              My biggest learning was that "gentle" is not always helpful. Users did not want vague
-              reassurance; they wanted precise feedback delivered in a way that respected how stressful
-              interviews can feel.
-            </p>
-            <p>
-              If the product continued, I would build out verified mentor profiles, test peer coaching for
-              accountability, and run a larger study to validate the anxiety reduction finding.
-            </p>
-          </div>
-        </div>
-      </section>
+  <section class="board" id="research" data-nav="research">
+    <div class="board-head">
+      <div><p class="step">Research</p><h2>Career tools analyze skills well, but none handle failure with empathy.</h2></div>
+      <p>Existing tools covered resumes, basic practice and job matching. The gap: deep feedback plus emotional support, and a route from low scores to a real mentor.</p>
+    </div>
+    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-4.jpg" data-title="Competitive analysis"><img src="https://dinada.design/ai-mentor-bot/assets/image-4.jpg" alt="Competitive matrix comparing analysis depth and emotional support" loading="lazy"></button></div>
+  </section>
 
-      <section class="closing">
-        <img src="assets/image-15.jpg" alt="Thanks for watching slide with mobile video mock interview">
-      </section>
-    </main>
+  <section class="board" data-nav="research">
+    <div class="board-head">
+      <div><p class="step">Research</p><h2>Users weren’t short on motivation. They couldn’t tell when they needed a human.</h2></div>
+      <div>
+        <p>5 interviews and 20 valid survey responses, from 32 collected.</p>
+        <p class="quote">“I thought I just needed more practice, but I had a completely wrong strategy.”</p>
+      </div>
+    </div>
+    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-6.jpg" data-title="User journey map"><img src="https://dinada.design/ai-mentor-bot/assets/image-6.jpg" alt="User journey map from resume upload to human mentor connection" loading="lazy"></button></div>
+  </section>
 
-    <footer class="footer">
-      <a href="../index.html#projects">Back to portfolio</a>
-      <span>AI Mentor Bot case study</span>
-    </footer>
-    <script>
-      (() => {
-        const animatedItems = document.querySelectorAll(
-          ".section, .wide-shot, .image-stack img, .needs-grid article, .feature-grid article, .metrics div, .learning-list article, .closing img"
-        );
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  <section class="board" data-nav="research">
+    <div class="board-head">
+      <div><p class="step">Research</p><h2>Recent grads need confidence. Career changers need a strategy diagnosis.</h2></div>
+      <p>The two audiences shaped different requirements: affordable guidance for one, reassurance and repositioning for the other.</p>
+    </div>
+    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-5.jpg" data-title="Personas"><img src="https://dinada.design/ai-mentor-bot/assets/image-5.jpg" alt="Personas for a recent graduate and a career changer" loading="lazy"></button></div>
+  </section>
 
-        if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-          animatedItems.forEach((item) => item.classList.add("is-visible"));
-          return;
+  <section class="board" id="strategy" data-nav="strategy">
+    <div class="board-head">
+      <div><p class="step">Strategy</p><h2>AI first, human when it matters.</h2></div>
+      <div>
+        <p>Mentor support appears after repeated low scores, so it reads as help, not an upsell.</p>
+        <ul class="chips"><li>Practice tailored to the job link</li><li>Feedback framed as a next step</li><li>Mentor matching</li><li>Progress over time</li></ul>
+      </div>
+    </div>
+    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-8.jpg" data-title="Information architecture"><img src="https://dinada.design/ai-mentor-bot/assets/image-8.jpg" alt="Information architecture flow for the app" loading="lazy"></button></div>
+  </section>
+
+  <section class="board" id="design" data-nav="design">
+    <div class="board-head">
+      <div><p class="step">Design</p><h2>Honest feedback, delivered kindly.</h2></div>
+      <p>A low score explains what lowered it. Result screens show the next step, and progress stays visible across sessions.</p>
+    </div>
+    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-9.jpg" data-title="Wireframes"><img src="https://dinada.design/ai-mentor-bot/assets/image-9.jpg" alt="Wireframes for chat, interview, results, profile and dashboard" loading="lazy"></button></div>
+  </section>
+
+  <section class="board" id="testing" data-nav="testing">
+    <div class="board-head">
+      <div><p class="step">Testing</p><h2>Comfort became avoidance. Direct video beat the text warm-up.</h2></div>
+      <div>
+        <p>Anxious users used text mode to delay the harder video task. Direct video became the main onboarding flow.</p>
+        <div class="ab"><div><b>67%</b><span>Direct video completion</span></div><div><b>48%</b><span>Text warm-up completion</span></div></div>
+      </div>
+    </div>
+    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-10.png" data-title="A/B test"><img src="https://dinada.design/ai-mentor-bot/assets/image-10.png" alt="A/B test design with hypotheses, screens and results" loading="lazy"></button></div>
+  </section>
+
+  <section class="board" data-nav="design">
+    <div class="board-head">
+      <div><p class="step">Design</p><h2>From mood board to style guide.</h2></div>
+      <p>Typography, color and a gradient palette for the brand.</p>
+    </div>
+    <div class="board-media row two">
+      <figure><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-11.jpg" data-title="Mood board"><img src="https://dinada.design/ai-mentor-bot/assets/image-11.jpg" alt="Brand mood board" loading="lazy"></button><figcaption>Mood board</figcaption></figure>
+      <figure><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-12.jpg" data-title="Style guide"><img src="https://dinada.design/ai-mentor-bot/assets/image-12.jpg" alt="Style guide with typography, colors and gradients" loading="lazy"></button><figcaption>Style guide</figcaption></figure>
+    </div>
+  </section>
+
+</div>
+
+<section id="reflection" data-nav="reflection">
+  <div class="wrap">
+    <div class="section-title">
+      <div><p class="step">Reflection</p><h2>Gentle isn’t always helpful.</h2></div>
+      <p>My first project as sole designer on a product team. Users didn’t want vague reassurance. They wanted precise feedback that respected how stressful interviews feel.</p>
+    </div>
+    <div class="changes">
+      <div><h3>Authenticity over comfort</h3><p>The A/B test showed users preferred a realistic challenge over a safe practice mode.</p></div>
+      <div><h3>Design rationale as logic</h3><p>Working with a PM and engineers meant explaining decisions through constraints and product behavior, not visuals alone.</p></div>
+      <div><h3>Next</h3><p>Verified mentor profiles, peer coaching, and a larger study of the anxiety findings.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="more" aria-labelledby="more-title">
+    <h2 id="more-title">More work</h2>
+    <div class="related">
+      <a href="https://dinada.design/colour.html"><div class="related-img"><img src="https://dinada.design/images/projects/colour/colour-hero-screen.png" alt="" loading="lazy"></div><h3>COLOUR <span aria-hidden="true">↗</span></h3><p>A founder’s PRD turned into a tested MVP in six weeks.</p></a>
+      <a href="https://dinada.design/boston-cares/"><div class="related-img"><img src="https://dinada.design/boston-cares/assets/hero.png" alt="" loading="lazy"></div><h3>Boston Cares <span aria-hidden="true">↗</span></h3><p>A redesign that makes finding volunteer work easier.</p></a>
+    </div>
+    <div class="contact" aria-label="Contact Dina">
+      <a href="mailto:dddina7788@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/dina-da/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+      <a href="https://dinada.design/resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
+    </div>
+    <nav class="end-nav" aria-label="End of project">
+      <a href="https://dinada.design/#projects">← All work</a>
+      <a href="#overview">Back to top ↑</a>
+    </nav>
+  </section>
+</div>
+
+</main>
+
+<button type="button" class="pages-btn" id="pages-open" aria-haspopup="dialog">
+  <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="7" height="7" rx="1.5"/><rect x="10" y="1" width="7" height="7" rx="1.5"/><rect x="1" y="10" width="7" height="7" rx="1.5"/><rect x="10" y="10" width="7" height="7" rx="1.5"/></svg>
+  All pages
+</button>
+
+<dialog id="pages" aria-labelledby="pages-title">
+  <div class="pages-scroll">
+    <div class="pages-bar"><h2 id="pages-title">All pages</h2><button type="button" data-close-pages>Close ×</button></div>
+    <div class="pages-cols"></div>
+  </div>
+</dialog>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="dlg-bar"><h2 id="viewer-title">Preview</h2><button type="button" data-close>Close ×</button></div>
+  <div class="dlg-body"><img id="viewer-img" alt=""></div>
+  <div class="dlg-controls"><button type="button" data-dir="-1">← Previous</button><span id="viewer-count"></span><button type="button" data-dir="1">Next →</button></div>
+</dialog>
+
+<script>
+(function(){
+  var dlg=document.getElementById('viewer'),img=document.getElementById('viewer-img'),
+      title=document.getElementById('viewer-title'),count=document.getElementById('viewer-count'),
+      items=[],i=0,opener=null;
+  function show(){
+    var it=items[i];img.src=it.dataset.full;img.alt=it.dataset.title;title.textContent=it.dataset.title;
+    count.textContent=(i+1)+' / '+items.length;
+    dlg.querySelector('[data-dir="-1"]').disabled=i===0;
+    dlg.querySelector('[data-dir="1"]').disabled=i===items.length-1;
+  }
+  document.querySelectorAll('[data-full]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      items=[].slice.call(document.querySelectorAll('[data-group="'+btn.dataset.group+'"]'));
+      i=items.indexOf(btn);opener=btn;show();
+      if(dlg.showModal)dlg.showModal();else window.open(btn.dataset.full,'_blank');
+    });
+  });
+  dlg.querySelectorAll('[data-dir]').forEach(function(b){
+    b.addEventListener('click',function(){i=Math.min(items.length-1,Math.max(0,i+Number(b.dataset.dir)));show();});
+  });
+  dlg.querySelector('[data-close]').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  dlg.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'&&i<items.length-1){i++;show();}
+    if(e.key==='ArrowLeft'&&i>0){i--;show();}
+  });
+  dlg.addEventListener('close',function(){if(opener)opener.focus();});
+
+  // Scroll animations: 3D screen reveal + timeline cards
+  if(document.documentElement.classList.contains('fx')){
+    var HEADER=72,wide=window.matchMedia('(min-width:901px)');
+    var screens=document.getElementById('screens'),tiles=[].slice.call(screens.querySelectorAll('.screen-tile'));
+    var tl=document.getElementById('timeline'),stages=[].slice.call(tl.querySelectorAll('.stage')),fill=tl.querySelector('.track i');
+    var seed=11;function rnd(){seed=seed*16807%2147483647;return(seed-1)/2147483646;}
+    tiles.forEach(function(t){t._v={d:rnd()*.4,y:220+rnd()*320,z:-950+rnd()*550,rx:35+rnd()*40,ry:(rnd()-.5)*50,rz:(rnd()-.5)*18};});
+    function clamp(v){return v<0?0:v>1?1:v;}
+    function ease(t){return 1-Math.pow(1-t,3);}
+    function tile(t,p){var v=t._v,q=1-p;
+      t.style.transform='translate3d(0,'+(v.y*q).toFixed(1)+'px,'+(v.z*q).toFixed(1)+'px) rotateX('+(v.rx*q).toFixed(2)+'deg) rotateY('+(v.ry*q).toFixed(2)+'deg) rotateZ('+(v.rz*q).toFixed(2)+'deg)';
+      t.style.opacity=clamp(p*1.6);}
+    function card(c,p){c.style.opacity=p;c.style.transform='translateY('+(60*(1-p)).toFixed(1)+'px) scale('+(.95+.05*p).toFixed(3)+')';
+      var a=c.querySelector('.stage-art');if(a)a.style.clipPath='inset('+((1-p)*100).toFixed(1)+'% 0 0 0 round 6px)';}
+    function own(el,vh){return ease(clamp((vh-el.getBoundingClientRect().top)/(vh*.55)));}
+    function frame(){
+      var vh=window.innerHeight;
+      if(wide.matches){
+        var r=screens.getBoundingClientRect(),travel=r.height-(vh-HEADER);
+        var P=clamp((vh-r.top)/(vh-HEADER+travel));
+        tiles.forEach(function(t){tile(t,ease(clamp((P*1.2-t._v.d)/.6)));});
+        var rt=tl.getBoundingClientRect(),tt=rt.height-(vh-HEADER);
+        var Q=tt>0?clamp((HEADER-rt.top)/tt):(rt.top<vh?1:0),active=-1;
+        stages.forEach(function(c,i){var p=ease(clamp((Q*1.15-i*.18)/.18));card(c,p);if(p>.5)active=i;});
+        stages.forEach(function(c,i){c.classList.toggle('is-active',i===active);});
+        if(fill)fill.style.transform='scaleX('+clamp(Q*1.15/.9).toFixed(3)+')';
+      }else{
+        tiles.forEach(function(t){tile(t,own(t,vh));});
+        stages.forEach(function(c){card(c,own(c,vh));c.classList.remove('is-active');});
+      }
+    }
+    var ticking=false;
+    function request(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;frame();});}}
+    window.addEventListener('scroll',request,{passive:true});
+    window.addEventListener('resize',request);
+    frame();
+  }
+
+  // All pages overview
+  (function(){
+    var boards=[].slice.call(document.querySelectorAll('.stack .board')),
+        pages=document.getElementById('pages'),scroller=pages.querySelector('.pages-scroll'),
+        wrapCols=pages.querySelector('.pages-cols'),btn=document.getElementById('pages-open'),
+        stack=document.querySelector('.stack'),motion=document.documentElement.classList.contains('fx');
+    var nCols=function(){return window.innerWidth<=560?1:window.innerWidth<=900?2:3;};
+    var anchors=boards.map(function(b){var s=document.createElement('span');s.setAttribute('aria-hidden','true');b.parentNode.insertBefore(s,b);return s;});
+    function build(){
+      var n=nCols();wrapCols.innerHTML='';var cols=[];
+      for(var c=0;c<n;c++){var d=document.createElement('div');d.className='pages-col';wrapCols.appendChild(d);cols.push(d);}
+      boards.forEach(function(b,i){
+        var img=b.querySelector('img'),t=document.createElement('button');
+        t.type='button';t.className='page-thumb';
+        t.innerHTML='<div class="thumb-img"><img alt="" loading="lazy"></div><small></small><strong></strong>';
+        t.querySelector('img').src=img.getAttribute('src');
+        t.querySelector('small').textContent=(i+1)+' / '+boards.length+'  '+b.querySelector('.step').textContent;
+        t.querySelector('strong').textContent=b.querySelector('h2').textContent;
+        t.addEventListener('click',function(){
+          pages.close();
+          var y=anchors[i].getBoundingClientRect().top+window.scrollY-HEADER_H-16;
+          window.scrollTo({top:y,behavior:motion?'smooth':'auto'});
+        });
+        cols[i%n].appendChild(t);
+      });
+      wrapCols._cols=cols;
+    }
+    var HEADER_H=72,speeds=[0,.22,.1];
+    function parallax(){
+      if(!motion||!wrapCols._cols||wrapCols._cols.length<3)return;
+      var s=scroller.scrollTop;
+      wrapCols._cols.forEach(function(c,i){c.style.transform='translateY('+(s*speeds[i]).toFixed(1)+'px)';});
+    }
+    scroller.addEventListener('scroll',function(){requestAnimationFrame(parallax);},{passive:true});
+    btn.addEventListener('click',function(){build();scroller.scrollTop=0;parallax();pages.showModal();});
+    pages.querySelector('[data-close-pages]').addEventListener('click',function(){pages.close();});
+    pages.addEventListener('close',function(){btn.focus({preventScroll:true});});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(e){btn.classList.toggle('show',e[0].isIntersecting);},{rootMargin:'0px 0px -40% 0px'}).observe(stack);
+    }else{btn.classList.add('show');}
+  })();
+
+  // Side navigation highlight
+  var links={};document.querySelectorAll('.side a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var key=e.target.dataset.nav;
+          Object.keys(links).forEach(function(k){links[k].setAttribute('aria-current',k===key?'true':'false');});
         }
-
-        animatedItems.forEach((item) => item.classList.add("reveal"));
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            });
-          },
-          {
-            rootMargin: "0px 0px -12% 0px",
-            threshold: 0.12,
-          }
-        );
-
-        animatedItems.forEach((item) => observer.observe(item));
-
-        const revealVisibleItems = () => {
-          animatedItems.forEach((item) => {
-            if (item.classList.contains("is-visible")) return;
-            const rect = item.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) {
-              item.classList.add("is-visible");
-              observer.unobserve(item);
-            }
-          });
-        };
-
-        window.addEventListener("scroll", revealVisibleItems, { passive: true });
-        window.addEventListener("resize", revealVisibleItems);
-        requestAnimationFrame(revealVisibleItems);
-      })();
-    </script>
-  </body>
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('[data-nav]').forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
 </html>
