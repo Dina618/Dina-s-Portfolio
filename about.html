@@ -69,7 +69,7 @@
     .photo-container { position: relative; width: 100%; max-width: 280px; padding: 12px 12px 42px; border-radius: 10px; background: linear-gradient(180deg, rgba(238,236,230,0.82), rgba(215,212,205,0.74)); border: 1px solid rgba(26,24,20,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 22px 56px rgba(26,24,20,0.1); }
     .photo-container::before { content: 'ABOUT / DINA DA'; position: absolute; left: 14px; bottom: 15px; font-size: 9px; font-weight: 700; letter-spacing: 0.24em; color: rgba(26,24,20,0.36); }
     .photo-container::after { content: '01'; position: absolute; right: 14px; bottom: 13px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(26,24,20,0.16); font-size: 9px; font-weight: 700; color: rgba(26,24,20,0.42); background: rgba(227,225,220,0.58); }
-    .about-photo { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 68% center; display: block; border-radius: 7px; border: 1px solid rgba(26,24,20,0.1); }
+    .about-photo { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; object-position: 68% center; display: block; border-radius: 7px; border: 1px solid rgba(26,24,20,0.1); }
     .photo-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(135deg, var(--cream-dark) 0%, rgba(91,91,214,0.06) 100%); }
     .photo-placeholder-icon { font-size: 48px; color: var(--ink-faint); opacity: 0.4; }
     .photo-placeholder-text { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); }
@@ -113,7 +113,7 @@
    .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
  .skill-pill { font-size: 11px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(26,24,20,0.14); background: rgba(227,225,220,0.48); color: rgba(28,27,25,0.62); transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
 .skill-pill:hover { background: var(--indigo); color: white; border-color: var(--indigo); transform: translateY(-1px); }
-    .journey-image { width: 100%; border-radius: 7px; border: 1px solid rgba(26,24,20,0.1); display: block; box-shadow: 0 16px 36px rgba(26,24,20,0.08); }
+    .journey-image { width: 100%; height: auto; border-radius: 7px; border: 1px solid rgba(26,24,20,0.1); display: block; box-shadow: 0 16px 36px rgba(26,24,20,0.08); }
     .design-principles { display: flex; flex-direction: column; }
     .design-principle { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(26,24,20,0.1); font-family: var(--sans); font-size: 17px; font-weight: 700; color: rgba(28,27,25,0.78); transition: color 0.22s, transform 0.22s; }
     .design-principle:first-child { padding-top: 0; }
@@ -161,22 +161,32 @@
   </style>
 <link rel="stylesheet" href="portfolio-system.css">
   <script src="portfolio-system.js" defer></script>
-<link rel="stylesheet" href="./site-ambient.css">
-<script src="./site-ambient.js" defer></script>
-</head>
-<body class="portfolio-about">
-  <div id="cur"></div>
-  <div id="cur-ring"></div>
 
-  <nav id="nav">
+
+<link rel="canonical" href="https://dinada.design/about.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dinada.design/about.html">
+<meta property="og:title" content="About Dina (Yujie) Da | Product Designer | Northeastern University">
+<meta property="og:description" content="About Dina Da. Product designer based in Boston, completing a Master of Professional Studies in Digital Media with a concentration in Applied User Experience Design at Northeastern University.">
+<meta property="og:image" content="https://dinada.design/images/covers/project1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./reading.css">
+<script src="./reading.js" defer></script>
+<link rel="stylesheet" href="./gold-ring.css">
+<link rel="stylesheet" href="./work-menu.css">
+<script src="./work-menu.js" defer></script>
+</head>
+<body class="portfolio-about" id="page-start">
+
+  <nav id="nav" aria-label="Site">
     <div class="nav-inner">
       <a href="index.html" class="nav-name">Dina.</a>
       <ul class="nav-links">
         <li class="nav-work">
           <button class="nav-work-toggle" type="button" aria-expanded="false" aria-controls="work-menu">Work</button>
           <div class="work-menu" id="work-menu">
-            <a href="ai-mentor-bot/">AI Mentor Bot</a>
-            <a href="boston-cares/">Boston Cares</a>
+            <a href="ai-mentor-bot/index.html">AI Mentor Bot</a>
+            <a href="boston-cares/index.html">Boston Cares</a>
             <a href="colour.html">COLOUR</a>
           </div>
         </li>
@@ -187,8 +197,8 @@
       <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"><span class="nav-toggle-lines" aria-hidden="true"></span></button>
       <div class="mobile-menu" id="mobile-menu">
         <a href="index.html#projects">Work</a>
-        <a class="mobile-project" href="ai-mentor-bot/">AI Mentor Bot</a>
-        <a class="mobile-project" href="boston-cares/">Boston Cares</a>
+        <a class="mobile-project" href="ai-mentor-bot/index.html">AI Mentor Bot</a>
+        <a class="mobile-project" href="boston-cares/index.html">Boston Cares</a>
         <a class="mobile-project" href="colour.html">COLOUR</a>
         <a href="about.html">About</a>
         <a href="index.html#contact">Contact</a>
@@ -200,7 +210,7 @@
   <div class="page">
     <div class="left-col reveal">
       <div class="photo-container">
-        <img class="about-photo" src="images/about-photo.jpg" alt="Portrait of Dina Da">
+        <img width="1329" height="1080" class="about-photo" src="images/about-photo.jpg" alt="Portrait of Dina Da">
       </div>
       <div class="quick-links">
         <a href="mailto:dddina7788@gmail.com" class="quick-link">Email <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 11L11 1M11 1H3M11 1v8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
@@ -224,7 +234,7 @@
               <p class="hello-bio">I&rsquo;m Dina, a product &amp; UX designer in Boston skilled in 0-to-1 feature design, user research, usability testing, scalable design systems and cross-functional delivery. My work spans enterprise AI, consumer transaction, e-commerce and community products. This December, I graduate from Northeastern University with an Master in Digital Media, focused on applied UX design.<br><br>It started with questions.<br><br>Drawing as a kid — sketching the characters on tea tins at home — trained my eye for detail and visual storytelling.<br><br>Studying Multiplatform Journalism taught me how to ask good questions and really listen — skills I still use in user research every day.<br><br>Working on internet products since 2020 taught me how to ship: from 0-to-1 ideas to iterating with engineers under real constraints.<br><br>My Master experience gave me a systematic UX toolkit — research methods, interaction design, and design systems thinking.<br><br>Off work, I&rsquo;m into astrology and tarot — I like finding patterns, in people and in the stars.</p>
             </div>
             <figure class="journey-panel">
-              <img class="journey-image" src="images/about/career-journey.png" alt="My journey — a timeline from childhood drawing through journalism, design, a master's in Digital Media, and turning questions into shipped products.">
+              <img width="1536" height="1024" class="journey-image" src="images/about/career-journey.png" alt="My journey — a timeline from childhood drawing through journalism, design, a master's in Digital Media, and turning questions into shipped products.">
             </figure>
           </div>
         </div>
@@ -325,34 +335,11 @@
 
   <script>
     (function() {
-      var cur = document.getElementById('cur');
-      var ring = document.getElementById('cur-ring');
-      var mx = 0, my = 0, rx = 0, ry = 0;
       var nav = document.getElementById('nav');
       var workDropdown = document.querySelector('.nav-work');
       var workToggle = workDropdown ? workDropdown.querySelector('.nav-work-toggle') : null;
       var navToggle = document.querySelector('.nav-toggle');
       var mobileMenu = document.getElementById('mobile-menu');
-
-      window.addEventListener('mousemove', function(e) {
-        mx = e.clientX;
-        my = e.clientY;
-        cur.style.left = (mx - 5) + 'px';
-        cur.style.top  = (my - 5) + 'px';
-      });
-
-      (function tick() {
-        rx += (mx - rx) * 0.15;
-        ry += (my - ry) * 0.15;
-        ring.style.left = (rx - 18) + 'px';
-        ring.style.top  = (ry - 18) + 'px';
-        requestAnimationFrame(tick);
-      })();
-
-      document.querySelectorAll('a, button').forEach(function(el) {
-        el.addEventListener('mouseenter', function() { ring.style.width='52px'; ring.style.height='52px'; });
-        el.addEventListener('mouseleave', function() { ring.style.width='36px'; ring.style.height='36px'; });
-      });
 
       function closeWorkMenu() {
         if (!workDropdown || !workToggle) return;
@@ -428,5 +415,6 @@
       reveals.forEach(function(el) { observer.observe(el); });
     })();
   </script>
+<a class="to-top" href="#page-start" aria-label="Back to top" title="Back to top" hidden><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/><path d="M24 33V15m-8 8 8-8 8 8"/></svg></a>
 </body>
 </html>

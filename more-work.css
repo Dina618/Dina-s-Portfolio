@@ -1,0 +1,12 @@
+/* "Up next" nudge: in testing, readers stopped before the More work section.
+   A small pill names the next project once the reader is well into the page. */
+.up-next { position: fixed; left: 50%; bottom: 24px; z-index: 70; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 14px; border-radius: 40px; background: var(--ink, #302936); color: #faf6f0; font: 500 14px/1.2 var(--sans, 'Outfit', sans-serif); box-shadow: 0 12px 30px rgba(36, 27, 41, .28); text-decoration: none; translate: -50% 160%; opacity: 0; visibility: hidden; transition: translate .45s cubic-bezier(.2, .8, .2, 1), opacity .3s, visibility 0s .45s; }
+.up-next.is-shown { translate: -50% 0; opacity: 1; visibility: visible; transition: translate .45s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+.up-next::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff8a54; }
+.up-next small { color: #cfc5d2; font-size: 13px; font-weight: 400; }
+.up-next b { font-weight: 500; }
+.up-next span { color: #ff9b6f; transition: transform .25s; }
+.up-next:hover span { transform: translateX(3px); }
+.up-next:focus-visible { outline: 2px solid #ff935f; outline-offset: 3px; }
+@media (max-width: 640px) { .up-next { left: 16px; bottom: 76px; translate: 0 160%; } .up-next.is-shown { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .up-next, .up-next.is-shown { transition: none; } }

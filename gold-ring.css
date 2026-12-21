@@ -1,0 +1,59 @@
+/* Pearl-gold ring on hover: a thin, translucent mother-of-pearl border that glints once, then breathes softly.
+   Loaded last on the home and About pages; every other style stays as Codex wrote it. */
+:root {
+  /* Champagne gold base with a faint peach blush (from the orange dot), lilac and mint sheen, like the inside of a shell */
+  --gold-ring: linear-gradient(115deg, #d6c296 0%, #efe1bf 16%, #f6d8c6 30%, #fffaf1 44%, #ffffff 50%, #e7e0f6 60%, #d9ece6 72%, #eedfbc 86%, #d6c296 100%);
+  --gold-glow: 0 10px 26px rgba(196, 168, 118, .13);
+}
+
+/* Elements that carry the ring */
+#home .hero-cta, #home .hero-cta-outline,
+#projects .project-card,
+#contact .contact-email, #contact .contact-link,
+.quick-link { position: relative; }
+
+#home .hero-cta::after, #home .hero-cta-outline::after,
+#projects .project-card::after,
+#contact .contact-email::after, #contact .contact-link::after,
+.quick-link::after {
+  content: ""; position: absolute; inset: 0; z-index: 3;
+  left: 0; bottom: 0; width: auto; height: auto;
+  border-radius: inherit; padding: 1.25px;
+  background: var(--gold-ring); background-size: 260% 100%; background-position: 100% 0;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+
+/* Hover and keyboard focus: ring appears, sweeps once, then breathes */
+:is(#home .hero-cta, #home .hero-cta-outline, #projects .project-card, #contact .contact-email, #contact .contact-link, .quick-link):is(:hover, :focus-visible)::after {
+  opacity: .8;
+  animation: goldSweep .9s cubic-bezier(.3, .7, .3, 1) both, goldBreathe 2.4s ease-in-out .9s infinite alternate;
+}
+:is(#home .hero-cta-outline, #projects .project-card, #contact .contact-email, #contact .contact-link, .quick-link):is(:hover, :focus-visible) {
+  border-color: transparent; box-shadow: var(--gold-glow);
+}
+#home .hero-cta:is(:hover, :focus-visible) { box-shadow: var(--gold-glow); }
+
+/* The purple hover text from before becomes ink so it sits with the gold */
+.quick-link:hover, #contact .contact-email:hover, #contact .contact-link:hover,
+#home .hero-cta-outline:hover { color: var(--ink, #302936); }
+
+/* Home contact links take the same pill shape as the About links, so the ring has an edge to follow */
+#contact .contact-email, #contact .contact-link {
+  padding: 11px 18px; border: 1px solid rgba(26, 24, 20, .14); border-radius: 999px;
+  background: rgba(238, 236, 230, .52);
+  transition: color .2s, border-color .2s, box-shadow .25s, transform .25s;
+}
+#contact .contact-email:hover, #contact .contact-link:hover { transform: translateY(-1px); }
+#contact .contact-links { gap: 12px; }
+
+@keyframes goldSweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes goldBreathe { from { opacity: .8; } to { opacity: .45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#home .hero-cta, #home .hero-cta-outline, #projects .project-card, #contact .contact-email, #contact .contact-link, .quick-link):is(:hover, :focus-visible)::after { animation: none; background-position: 50% 0; opacity: .7; }
+  #contact .contact-email, #contact .contact-link { transition: none; }
+}

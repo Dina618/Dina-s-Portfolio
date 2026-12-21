@@ -1,0 +1,12 @@
+/* Project switcher with thumbnails (see work-menu.js) */
+.work-menu { min-width: 278px; }
+.project-menu { min-width: 288px; }
+.work-menu::before, .project-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -20px; height: 20px; }
+.work-menu a.wm-item, .project-menu a.wm-item { display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 8px 10px; white-space: normal; }
+.wm-thumb { width: 60px; height: 40px; flex: none; border-radius: 6px; object-fit: cover; object-position: top; box-shadow: 0 0 0 1px rgba(26, 24, 20, .08); transition: transform .25s ease; }
+.wm-item:hover .wm-thumb, .wm-item:focus-visible .wm-thumb { transform: scale(1.05); }
+.wm-text { display: grid; gap: 2px; line-height: 1.25; text-align: left; }
+.wm-text b { font-weight: 500; font-size: 14px; color: inherit; }
+.wm-text small { font-size: 12px; font-weight: 400; opacity: .68; }
+.wm-item::after { margin-left: auto; flex: none; }
+@media (prefers-reduced-motion: reduce) { .wm-thumb { transition: none; } }

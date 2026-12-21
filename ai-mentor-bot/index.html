@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="AI Mentor Bot — Dina Da was the sole UX designer on an AI interview coach that knows when to hand users to a human mentor.">
-<title>AI Mentor Bot — Dina Da</title>
+<title>AI Mentor Bot | Dina Da, Product Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -225,17 +225,35 @@ dialog::backdrop{background:rgba(45,40,48,.55)}
 <script>
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx');}
 </script>
+<link rel="canonical" href="https://dinada.design/ai-mentor-bot/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dinada.design/ai-mentor-bot/">
+<meta property="og:title" content="AI Mentor Bot | Dina Da, Product Designer">
+<meta property="og:description" content="AI Mentor Bot — Dina Da was the sole UX designer on an AI interview coach that knows when to hand users to a human mentor.">
+<meta property="og:image" content="https://dinada.design/images/covers/project1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../reading.css">
+<link rel="stylesheet" href="../colour-demo.css">
+<link rel="stylesheet" href="../card-motion.css">
+<link rel="stylesheet" href="../more-work.css">
+<link rel="stylesheet" href="../work-menu.css">
+<script src="../card-motion.js" defer></script>
+<script src="../more-work.js" defer></script>
+<script src="../work-menu.js" defer></script>
+<script src="../mentor-demo.js" defer></script>
+<script src="../reading.js" defer></script>
 </head>
-<body>
+<body class="case-page">
 
 <header>
-  <a class="logo" href="https://dinada.design/" aria-label="Dina Da, back to portfolio home">Dina.</a>
+  <a class="logo" href="../index.html" aria-label="Dina Da, back to portfolio home">Dina.</a>
   <nav class="top-links" aria-label="Site">
-    <a href="https://dinada.design/#projects">All work</a>
-    <a href="https://dinada.design/about.html">About</a>
-    <a href="https://dinada.design/resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
+    <details class="switch"><summary>Work</summary><div class="project-menu"><a href="../ai-mentor-bot/index.html" aria-current="page">AI Mentor Bot</a><a href="../boston-cares/index.html">Boston Cares</a><a href="../colour.html">COLOUR</a><a href="../index.html#projects">All work <span aria-hidden="true">↗</span></a></div></details>
+    <a href="../about.html">About</a>
+    <a href="#contact">Contact</a>
+    <a href="../resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
   </nav>
-</header>
+<div class="reading-line" aria-hidden="true"></div></header>
 
 <aside class="rail" aria-label="Project information and sections">
   <div>
@@ -254,6 +272,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
     <a href="#strategy"><i></i>Strategy</a>
     <a href="#design"><i></i>Design</a>
     <a href="#testing"><i></i>Testing</a>
+    <a href="#deliver"><i></i>Delivery</a>
     <a href="#reflection"><i></i>Reflection</a>
   </nav>
 </aside>
@@ -262,29 +281,30 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
 
 <section class="hero" id="overview" data-nav="overview">
   <div class="wrap">
-    <h1>AI Mentor Bot</h1>
+    <div class="colour-lead"><div class="lead-copy"><h1>AI Mentor Bot</h1>
     <p class="tagline">An AI interview coach that knows when to hand you to a human.</p>
-    <p class="intro">Job seekers kept practicing with AI without knowing whether they needed more practice or a different strategy. I designed a path from AI practice to mentor support.</p>
-    <dl class="overview">
+    <p class="intro">Job seekers kept practicing with AI without knowing whether they needed more practice or a different strategy. I designed a path from AI practice to mentor support.</p></div><figure class="flow-demo" aria-label="Interactive AI Mentor Bot prototype: the mock video interview"><button class="flow-phone" type="button" aria-label="Preview the mock interview"><img src="./demo/home.webp" alt="" fetchpriority="high"><img src="./demo/setup.webp" alt="" loading="lazy"><img src="./demo/match.webp" alt="" class="tall" loading="lazy"><img src="./demo/q1.webp" alt="" loading="lazy"><img src="./demo/q2.webp" alt="" loading="lazy"><img src="./demo/q2-off.webp" alt="" loading="lazy"><img src="./demo/report.webp" alt="" class="tall" loading="lazy"><img src="./demo/share.webp" alt="" loading="lazy"><img src="./demo/report-low.webp" alt="" class="tall" loading="lazy"><img src="./demo/mentor.webp" alt="" class="tall" loading="lazy"><span class="tap-mark" aria-hidden="true"></span></button><figcaption><button type="button" class="play-flow" aria-label="Play preview"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3L17 10L5 17Z"/></svg></button><span class="flow-step">Mock interview home</span><button type="button" class="step-flow" aria-label="Next preview step"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10H17M11 4L17 10L11 16"/></svg></button></figcaption></figure></div>
+    <dl class="overview" aria-label="Project summary">
       <div><dt>Role</dt><dd><strong>Sole UX Designer</strong><span>Research, strategy, core flows</span></dd></div>
       <div><dt>Timeline</dt><dd><strong>3 months</strong><span>Core design, 2025 · later dev support</span></dd></div>
       <div><dt>Team</dt><dd><strong>1 PM, 4 engineers</strong><span>Client: VortexNet LLC</span></dd></div>
       <div><dt>Status</dt><dd><strong>Handoff</strong><span>Hi-fi mobile screens delivered</span></dd></div>
-      <div><dt>Outcome</dt><dd><strong>Direct video flow chosen</strong><span>67% vs 48% completion, 24 participants</span></dd></div>
+      <div><dt>Outcome</dt><dd><strong>67% vs. 48%</strong><span>Video vs. text warm-up completion · 24 participants</span></dd></div>
     </dl>
+    <div class="read-cues"><a href="#screens">Scroll to read <span aria-hidden="true">↓</span></a><span>~5 min</span><a href="#timeline">Jump to process <span aria-hidden="true">↓</span></a></div>
   </div>
 </section>
 
 <section class="journey" id="screens" data-nav="screens" aria-label="Interface overview">
   <div class="wrap">
-    <button data-group="screens" data-full="https://dinada.design/ai-mentor-bot/assets/image-13.png" data-title="Full mobile journey">
-      <img src="https://dinada.design/ai-mentor-bot/assets/image-13.png" alt="All AI Mentor Bot screens across the full mobile journey" loading="lazy">
+    <button data-group="screens" data-full="../ai-mentor-bot/assets/image-13.png" data-title="Full mobile journey">
+      <img width="3840" height="12960" src="../ai-mentor-bot/assets/image-13.png" alt="All AI Mentor Bot screens across the full mobile journey" loading="lazy">
     </button>
     <p>The full mobile journey, from job link to mentor match.</p>
   </div>
 </section>
 
-<section class="timeline scrub" id="timeline" data-nav="timeline">
+<section class="timeline" id="timeline" data-nav="timeline">
   <div class="tl-sticky"><div class="wrap">
     <div class="section-title">
       <h2>From a missing link to a tested flow.</h2>
@@ -292,12 +312,13 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
     </div>
     <div class="track" aria-hidden="true"><i></i></div>
     <ol class="stages">
-      <li class="stage"><div class="stage-art"><img src="https://dinada.design/ai-mentor-bot/assets/image-4.jpg" alt="" loading="lazy"></div><b>Step 1</b><h3>Research</h3><p>5 interviews, 32 surveys, competitive analysis.</p></li>
-      <li class="stage"><div class="stage-art"><img src="https://dinada.design/ai-mentor-bot/assets/image-6.jpg" alt="" loading="lazy"></div><b>Step 2</b><h3>Define</h3><p>Two personas and a journey to mentor support.</p></li>
-      <li class="stage"><div class="stage-art"><img src="https://dinada.design/ai-mentor-bot/assets/image-9.jpg" alt="" loading="lazy"></div><b>Step 3</b><h3>Structure</h3><p>IA, principles, wireframes for core flows.</p></li>
-      <li class="stage"><div class="stage-art"><img src="https://dinada.design/ai-mentor-bot/assets/image-10.png" alt="" loading="lazy"></div><b>Step 4</b><h3>Validate</h3><p>A/B test of onboarding with 24 participants.</p></li>
-      <li class="stage"><div class="stage-art"><img src="https://dinada.design/ai-mentor-bot/assets/image-12.jpg" alt="" loading="lazy"></div><b>Step 5</b><h3>Deliver</h3><p>Brand, hi-fi screens, handoff to the client.</p></li>
+      <li class="stage is-active" data-step="0"><a href="#research"><div class="stage-art"><img width="2200" height="1237" src="../ai-mentor-bot/assets/image-4.jpg" alt="" loading="lazy"></div><b>Step 1</b><h3>Research</h3><p>5 interviews, 20 valid survey responses, competitive analysis.</p></a></li>
+      <li class="stage" data-step="1"><a href="#define"><div class="stage-art"><img width="2200" height="1237" src="../ai-mentor-bot/assets/image-6.jpg" alt="" loading="lazy"></div><b>Step 2</b><h3>Define</h3><p>Two personas and a journey to mentor support.</p></a></li>
+      <li class="stage" data-step="2"><a href="#strategy"><div class="stage-art"><img width="2200" height="2475" src="../ai-mentor-bot/assets/image-9.jpg" alt="" loading="lazy"></div><b>Step 3</b><h3>Structure</h3><p>IA, principles, wireframes for core flows.</p></a></li>
+      <li class="stage" data-step="3"><a href="#testing"><div class="stage-art"><img width="3840" height="5922" src="../ai-mentor-bot/assets/image-10.png" alt="" loading="lazy"></div><b>Step 4</b><h3>Validate</h3><p>A/B test of onboarding with 24 participants.</p></a></li>
+      <li class="stage" data-step="4"><a href="#deliver"><div class="stage-art"><img width="2200" height="1237" src="../ai-mentor-bot/assets/image-12.jpg" alt="" loading="lazy"></div><b>Step 5</b><h3>Deliver</h3><p>Brand, hi-fi screens, handoff to the client.</p></a></li>
     </ol>
+    <a class="continue-link" href="#research">Read the full process <span aria-hidden="true">↓</span></a>
   </div></div>
 </section>
 
@@ -305,29 +326,29 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
 
   <section class="board" id="research" data-nav="research">
     <div class="board-head">
-      <div><p class="step">Research</p><h2>Career tools analyze skills well, but none handle failure with empathy.</h2></div>
+      <div><p class="step">Research</p><h2>The tools I reviewed scored skills but offered little support after a setback.</h2></div>
       <p>Existing tools covered resumes, basic practice and job matching. The gap: deep feedback plus emotional support, and a route from low scores to a real mentor.</p>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-4.jpg" data-title="Competitive analysis"><img src="https://dinada.design/ai-mentor-bot/assets/image-4.jpg" alt="Competitive matrix comparing analysis depth and emotional support" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="../ai-mentor-bot/assets/image-4.jpg" data-title="Competitive analysis"><img width="2200" height="1237" src="../ai-mentor-bot/assets/image-4.jpg" alt="Competitive matrix comparing analysis depth and emotional support" loading="lazy"></button></div>
   </section>
 
   <section class="board" data-nav="research">
     <div class="board-head">
       <div><p class="step">Research</p><h2>Users weren’t short on motivation. They couldn’t tell when they needed a human.</h2></div>
       <div>
-        <p>5 interviews and 20 valid survey responses, from 32 collected.</p>
+        <p>I conducted 5 interviews and analyzed 20 valid responses from 32 surveys.</p>
         <p class="quote">“I thought I just needed more practice, but I had a completely wrong strategy.”</p>
       </div>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-6.jpg" data-title="User journey map"><img src="https://dinada.design/ai-mentor-bot/assets/image-6.jpg" alt="User journey map from resume upload to human mentor connection" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="../ai-mentor-bot/assets/image-6.jpg" data-title="User journey map"><img width="2200" height="1237" src="../ai-mentor-bot/assets/image-6.jpg" alt="User journey map from resume upload to human mentor connection" loading="lazy"></button></div>
   </section>
 
-  <section class="board" data-nav="research">
+  <section class="board" id="define" data-nav="research">
     <div class="board-head">
       <div><p class="step">Research</p><h2>Recent grads need confidence. Career changers need a strategy diagnosis.</h2></div>
       <p>The two audiences shaped different requirements: affordable guidance for one, reassurance and repositioning for the other.</p>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-5.jpg" data-title="Personas"><img src="https://dinada.design/ai-mentor-bot/assets/image-5.jpg" alt="Personas for a recent graduate and a career changer" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="../ai-mentor-bot/assets/image-5.jpg" data-title="Personas"><img width="2200" height="1237" src="../ai-mentor-bot/assets/image-5.jpg" alt="Personas for a recent graduate and a career changer" loading="lazy"></button></div>
   </section>
 
   <section class="board" id="strategy" data-nav="strategy">
@@ -338,7 +359,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
         <ul class="chips"><li>Practice tailored to the job link</li><li>Feedback framed as a next step</li><li>Mentor matching</li><li>Progress over time</li></ul>
       </div>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-8.jpg" data-title="Information architecture"><img src="https://dinada.design/ai-mentor-bot/assets/image-8.jpg" alt="Information architecture flow for the app" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="../ai-mentor-bot/assets/image-8.jpg" data-title="Information architecture"><img width="2200" height="1856" src="../ai-mentor-bot/assets/image-8.jpg" alt="Information architecture flow for the app" loading="lazy"></button></div>
   </section>
 
   <section class="board" id="design" data-nav="design">
@@ -346,28 +367,28 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
       <div><p class="step">Design</p><h2>Honest feedback, delivered kindly.</h2></div>
       <p>A low score explains what lowered it. Result screens show the next step, and progress stays visible across sessions.</p>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-9.jpg" data-title="Wireframes"><img src="https://dinada.design/ai-mentor-bot/assets/image-9.jpg" alt="Wireframes for chat, interview, results, profile and dashboard" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="../ai-mentor-bot/assets/image-9.jpg" data-title="Wireframes"><img width="2200" height="2475" src="../ai-mentor-bot/assets/image-9.jpg" alt="Wireframes for chat, interview, results, profile and dashboard" loading="lazy"></button></div>
   </section>
 
   <section class="board" id="testing" data-nav="testing">
     <div class="board-head">
       <div><p class="step">Testing</p><h2>Comfort became avoidance. Direct video beat the text warm-up.</h2></div>
       <div>
-        <p>Anxious users used text mode to delay the harder video task. Direct video became the main onboarding flow.</p>
+        <p>In a 24-person onboarding test, more participants completed the flow when they started with video. I made video the default instead of offering a text warm-up first.</p>
         <div class="ab"><div><b>67%</b><span>Direct video completion</span></div><div><b>48%</b><span>Text warm-up completion</span></div></div>
       </div>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-10.png" data-title="A/B test"><img src="https://dinada.design/ai-mentor-bot/assets/image-10.png" alt="A/B test design with hypotheses, screens and results" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="../ai-mentor-bot/assets/image-10.png" data-title="A/B test"><img width="3840" height="5922" src="../ai-mentor-bot/assets/image-10.png" alt="A/B test design with hypotheses, screens and results" loading="lazy"></button></div>
   </section>
 
-  <section class="board" data-nav="design">
+  <section class="board" id="deliver" data-nav="deliver">
     <div class="board-head">
-      <div><p class="step">Design</p><h2>From mood board to style guide.</h2></div>
-      <p>Typography, color and a gradient palette for the brand.</p>
+      <div><p class="step">Delivery</p><h2>From mood board to client handoff.</h2></div>
+      <p>The handoff included high-fidelity mobile screens. I also defined typography, colors and gradients for the brand.</p>
     </div>
     <div class="board-media row two">
-      <figure><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-11.jpg" data-title="Mood board"><img src="https://dinada.design/ai-mentor-bot/assets/image-11.jpg" alt="Brand mood board" loading="lazy"></button><figcaption>Mood board</figcaption></figure>
-      <figure><button data-group="boards" data-full="https://dinada.design/ai-mentor-bot/assets/image-12.jpg" data-title="Style guide"><img src="https://dinada.design/ai-mentor-bot/assets/image-12.jpg" alt="Style guide with typography, colors and gradients" loading="lazy"></button><figcaption>Style guide</figcaption></figure>
+      <figure><button data-group="boards" data-full="../ai-mentor-bot/assets/image-11.jpg" data-title="Mood board"><img width="2200" height="1237" src="../ai-mentor-bot/assets/image-11.jpg" alt="Brand mood board" loading="lazy"></button><figcaption>Mood board</figcaption></figure>
+      <figure><button data-group="boards" data-full="../ai-mentor-bot/assets/image-12.jpg" data-title="Style guide"><img width="2200" height="1237" src="../ai-mentor-bot/assets/image-12.jpg" alt="Style guide with typography, colors and gradients" loading="lazy"></button><figcaption>Style guide</figcaption></figure>
     </div>
   </section>
 
@@ -380,33 +401,31 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
       <p>My first project as sole designer on a product team. Users didn’t want vague reassurance. They wanted precise feedback that respected how stressful interviews feel.</p>
     </div>
     <div class="changes">
-      <div><h3>Authenticity over comfort</h3><p>The A/B test showed users preferred a realistic challenge over a safe practice mode.</p></div>
+      <div><h3>Authenticity over comfort</h3><p>More participants completed onboarding with video first. Completion alone doesn’t tell me which flow they preferred.</p></div>
       <div><h3>Design rationale as logic</h3><p>Working with a PM and engineers meant explaining decisions through constraints and product behavior, not visuals alone.</p></div>
       <div><h3>Next</h3><p>Verified mentor profiles, peer coaching, and a larger study of the anxiety findings.</p></div>
     </div>
   </div>
 </section>
 
-<div class="wrap">
-  <section class="more" aria-labelledby="more-title">
-    <h2 id="more-title">More work</h2>
-    <div class="related">
-      <a href="https://dinada.design/colour.html"><div class="related-img"><img src="https://dinada.design/images/projects/colour/colour-hero-screen.png" alt="" loading="lazy"></div><h3>COLOUR <span aria-hidden="true">↗</span></h3><p>A founder’s PRD turned into a tested MVP in six weeks.</p></a>
-      <a href="https://dinada.design/boston-cares/"><div class="related-img"><img src="https://dinada.design/boston-cares/assets/hero.png" alt="" loading="lazy"></div><h3>Boston Cares <span aria-hidden="true">↗</span></h3><p>A redesign that makes finding volunteer work easier.</p></a>
-    </div>
-    <div class="contact" aria-label="Contact Dina">
-      <a href="mailto:dddina7788@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/dina-da/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-      <a href="https://dinada.design/resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
-    </div>
-    <nav class="end-nav" aria-label="End of project">
-      <a href="https://dinada.design/#projects">← All work</a>
-      <a href="#overview">Back to top ↑</a>
-    </nav>
-  </section>
-</div>
-
 </main>
+<div id="contact" tabindex="-1"></div>
+<footer class="next-work">
+  <div class="next-inner">
+    <div class="next-label"><h2 id="next-title">More work</h2><a href="../index.html#projects">All work ↗</a></div>
+    <div class="next-pair" aria-labelledby="next-title">
+      <a class="next-feature" href="../boston-cares/index.html">
+        <div class="next-cover cm-host"><div class="project-image card-motion cm-web" data-interval="4400"><div class="cm-browser"><div class="cm-bar" aria-hidden="true"><i></i><i></i><i></i><span>bostoncares.org</span></div><div class="cm-screen" data-offset="0"><img src="../boston-cares/screens/card/desktop-home.webp" alt="Boston Cares redesign, desktop and mobile pages: home, individuals, nonprofits, companies and donate" loading="lazy"><img src="../boston-cares/screens/card/desktop-individuals.webp" alt="" loading="lazy"><img src="../boston-cares/screens/card/desktop-nonprofits.webp" alt="" loading="lazy"><img src="../boston-cares/screens/card/desktop-companies.webp" alt="" loading="lazy"><img src="../boston-cares/screens/card/desktop-donate.webp" alt="" loading="lazy"></div></div><div class="cm-phone cm-mobile" data-offset="0"><img src="../boston-cares/screens/card/mobile-home.webp" alt="" loading="lazy"><img src="../boston-cares/screens/card/mobile-individuals.webp" alt="" loading="lazy"><img src="../boston-cares/screens/card/mobile-nonprofits.webp" alt="" loading="lazy"><img src="../boston-cares/screens/card/mobile-companies.webp" alt="" loading="lazy"><img src="../boston-cares/screens/card/mobile-donate.webp" alt="" loading="lazy"></div></div></div>
+        <div class="next-copy"><h3>Boston Cares <span aria-hidden="true">↗</span></h3><p>Rebuilt the IA for three audiences: five competing menus became four clear paths, and giving became one focused decision.</p></div>
+      </a>
+      <a class="next-feature" href="../colour.html">
+        <div class="next-cover cm-host"><div class="project-image card-motion"><div class="cm-phone cm-a"><img src="../images/projects/colour/card/colour-onboarding-02.webp" alt="COLOUR app screens, from choosing interests to posting" loading="lazy"><img src="../images/projects/colour/card/colour-onboarding-03.webp" alt="" loading="lazy"><img src="../images/projects/colour/card/colour-ai-02.webp" alt="" loading="lazy"><img src="../images/projects/colour/card/colour-home-01.webp" alt="" loading="lazy"><img src="../images/projects/colour/card/colour-create-01.webp" alt="" loading="lazy"><img src="../images/projects/colour/card/colour-create-03.webp" alt="" loading="lazy"></div><div class="cm-phone cm-b"><img src="../images/projects/colour/card/colour-home-01.webp" alt="" loading="lazy"><img src="../images/projects/colour/card/colour-create-01.webp" alt="" loading="lazy"><img src="../images/projects/colour/card/colour-create-03.webp" alt="" loading="lazy"><img src="../images/projects/colour/card/colour-onboarding-02.webp" alt="" loading="lazy"><img src="../images/projects/colour/card/colour-onboarding-03.webp" alt="" loading="lazy"><img src="../images/projects/colour/card/colour-ai-02.webp" alt="" loading="lazy"></div></div></div>
+        <div class="next-copy"><h3>COLOUR <span aria-hidden="true">↗</span></h3><p>Designed the sign-up and onboarding flow for a pre-seed startup’s MVP in a six-week sprint; 4 of 5 test users completed their profile.</p></div>
+      </a>
+    </div>
+    <nav class="next-contact" aria-label="Contact Dina"><span>Thanks for reading.</span><a href="mailto:dddina7788@gmail.com">Email</a><a href="https://www.linkedin.com/in/dina-da/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="../resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a></nav>
+  </div>
+</footer>
 
 <button type="button" class="pages-btn" id="pages-open" aria-haspopup="dialog">
   <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="7" height="7" rx="1.5"/><rect x="10" y="1" width="7" height="7" rx="1.5"/><rect x="1" y="10" width="7" height="7" rx="1.5"/><rect x="10" y="10" width="7" height="7" rx="1.5"/></svg>
@@ -422,7 +441,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
 
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="dlg-bar"><h2 id="viewer-title">Preview</h2><button type="button" data-close>Close ×</button></div>
-  <div class="dlg-body"><img id="viewer-img" alt=""></div>
+  <div class="dlg-body" tabindex="0"><img id="viewer-img" alt=""></div>
   <div class="dlg-controls"><button type="button" data-dir="-1">← Previous</button><span id="viewer-count"></span><button type="button" data-dir="1">Next →</button></div>
 </dialog>
 
@@ -432,6 +451,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
       title=document.getElementById('viewer-title'),count=document.getElementById('viewer-count'),
       items=[],i=0,opener=null;
   function show(){
+    dlg.classList.remove('zoomed');
     var it=items[i];img.src=it.dataset.full;img.alt=it.dataset.title;title.textContent=it.dataset.title;
     count.textContent=(i+1)+' / '+items.length;
     dlg.querySelector('[data-dir="-1"]').disabled=i===0;
@@ -455,11 +475,10 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
   });
   dlg.addEventListener('close',function(){if(opener)opener.focus();});
 
-  // Scroll animations: 3D screen reveal + timeline cards
+  // Screen reveal
   if(document.documentElement.classList.contains('fx')){
     var HEADER=72,wide=window.matchMedia('(min-width:901px)');
     var screens=document.getElementById('screens'),tiles=[].slice.call(screens.querySelectorAll('.screen-tile'));
-    var tl=document.getElementById('timeline'),stages=[].slice.call(tl.querySelectorAll('.stage')),fill=tl.querySelector('.track i');
     var seed=11;function rnd(){seed=seed*16807%2147483647;return(seed-1)/2147483646;}
     tiles.forEach(function(t){t._v={d:rnd()*.4,y:220+rnd()*320,z:-950+rnd()*550,rx:35+rnd()*40,ry:(rnd()-.5)*50,rz:(rnd()-.5)*18};});
     function clamp(v){return v<0?0:v>1?1:v;}
@@ -467,8 +486,6 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
     function tile(t,p){var v=t._v,q=1-p;
       t.style.transform='translate3d(0,'+(v.y*q).toFixed(1)+'px,'+(v.z*q).toFixed(1)+'px) rotateX('+(v.rx*q).toFixed(2)+'deg) rotateY('+(v.ry*q).toFixed(2)+'deg) rotateZ('+(v.rz*q).toFixed(2)+'deg)';
       t.style.opacity=clamp(p*1.6);}
-    function card(c,p){c.style.opacity=p;c.style.transform='translateY('+(60*(1-p)).toFixed(1)+'px) scale('+(.95+.05*p).toFixed(3)+')';
-      var a=c.querySelector('.stage-art');if(a)a.style.clipPath='inset('+((1-p)*100).toFixed(1)+'% 0 0 0 round 6px)';}
     function own(el,vh){return ease(clamp((vh-el.getBoundingClientRect().top)/(vh*.55)));}
     function frame(){
       var vh=window.innerHeight;
@@ -476,14 +493,8 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
         var r=screens.getBoundingClientRect(),travel=r.height-(vh-HEADER);
         var P=clamp((vh-r.top)/(vh-HEADER+travel));
         tiles.forEach(function(t){tile(t,ease(clamp((P*1.2-t._v.d)/.6)));});
-        var rt=tl.getBoundingClientRect(),tt=rt.height-(vh-HEADER);
-        var Q=tt>0?clamp((HEADER-rt.top)/tt):(rt.top<vh?1:0),active=-1;
-        stages.forEach(function(c,i){var p=ease(clamp((Q*1.15-i*.18)/.18));card(c,p);if(p>.5)active=i;});
-        stages.forEach(function(c,i){c.classList.toggle('is-active',i===active);});
-        if(fill)fill.style.transform='scaleX('+clamp(Q*1.15/.9).toFixed(3)+')';
       }else{
         tiles.forEach(function(t){tile(t,own(t,vh));});
-        stages.forEach(function(c){card(c,own(c,vh));c.classList.remove('is-active');});
       }
     }
     var ticking=false;
@@ -550,5 +561,6 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
   }
 })();
 </script>
+<a class="to-top" href="#overview" aria-label="Back to top" title="Back to top" hidden><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/><path d="M24 33V15m-8 8 8-8 8 8"/></svg></a>
 </body>
 </html>

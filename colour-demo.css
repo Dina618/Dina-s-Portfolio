@@ -1,0 +1,38 @@
+.case-page #overview {padding-top:calc(var(--header) + clamp(24px,4vh,56px))}
+.colour-lead {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(245px,1fr);gap:4%;align-items:center}
+.lead-copy {max-width:570px}
+.flow-demo {display:grid;justify-items:center;gap:10px;align-self:center}
+.flow-phone {
+  display:block;position:relative;isolation:isolate;height:clamp(340px,47svh,495px);aspect-ratio:853/1844;
+  overflow:hidden;border-radius:12% / 5.55%;background:#fbfaff;
+  box-shadow:0 0 0 4px #282430,0 0 0 5px #655e6b,0 18px 30px -10px #2e1e3f42;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation
+}
+.flow-phone:focus-visible {border-radius:12% / 5.55%;outline-offset:9px}
+.flow-phone img {width:100%;height:100%;position:absolute;inset:0;opacity:0;object-fit:contain;pointer-events:none;transition:opacity .32s;user-select:none}
+.flow-phone img.showing {opacity:1;z-index:1;animation:open-screen .42s cubic-bezier(.2,.75,.2,1)}
+@keyframes open-screen {from {transform:translateY(4%);opacity:.45}to {transform:none;opacity:1}}
+.tap-mark {
+  position:absolute;z-index:2;left:50%;top:93.7%;width:20px;height:20px;transform:translate(-50%,-50%);
+  border-radius:50%;background:#ff804e66;border:2px solid white;box-shadow:0 0 0 1.5px #c44517,0 2px 8px #291e3a63;
+  transition:top .65s cubic-bezier(.25,.75,.25,1),left .65s cubic-bezier(.25,.75,.25,1)
+}
+.tap-mark::before {content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #fd7542;opacity:0}
+.tapping .tap-mark {animation:press-screen .44s both}
+.tapping .tap-mark::before {animation:press-ring .44s both}
+@keyframes press-screen {40% {scale:.78;background:#ff804ee8}100% {scale:1}}
+@keyframes press-ring {0% {opacity:1;transform:scale(.75)}100% {opacity:0;transform:scale(2.05)}}
+.flow-demo figcaption {display:flex;align-items:center;gap:3px;color:var(--ink);font-size:14px}
+.flow-step {text-align:center;min-width:110px}
+.flow-demo figcaption button {display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.flow-demo figcaption button:hover {background:#31283610}
+.flow-demo svg {width:17px;height:17px}
+.case-page .colour-lead + .overview {margin-top:16px}
+@media(max-width:700px) {
+  .colour-lead {grid-template-columns:1fr;gap:28px}
+  .flow-phone {height:clamp(325px,45svh,416px)}
+  .case-page .colour-lead + .overview {margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.flow-phone img.showing{animation:none}}
+/* Tall screens in the AI Mentor Bot demo fill the width and scroll to the tapped area */
+.flow-phone img.tall {object-fit:cover;object-position:50% 0%;transition:opacity .32s,object-position 1.1s cubic-bezier(.4,0,.2,1) .25s}

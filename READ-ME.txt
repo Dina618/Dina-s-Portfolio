@@ -1,0 +1,14 @@
+Dina Da | Portfolio · 本地预览版
+基于 ed342ee 制作，保留三个项目、个人简介、图片和简历。解压整个文件夹后，在此目录运行
+python3 -m http.server 4188 --bind 127.0.0.1
+浏览器访问 http://127.0.0.1:4188/ 。Google Fonts 需要联网。
+
+首页 index.html
+个人简介 about.html，照片由 .about-photo 以 3:4 显示。
+案例页 ai-mentor-bot/index.html、boston-cares/index.html、colour.html
+共用样式和交互 reading.css、reading.js
+COLOUR 首屏发帖演示 colour-demo.css、colour-demo.js，使用已有的 Figma 界面图模拟点击，不会发送数据。
+已移除的 onboarding 展板原图保存在 images/projects/colour/ 中，便于恢复。
+站点地图和抓取规则 sitemap.xml、robots.txt
+
+此包为本地源文件，未自动发布或提交到搜索引擎。

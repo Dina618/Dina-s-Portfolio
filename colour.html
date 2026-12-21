@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="COLOUR — Dina Da led product design for a pre-seed social platform, turning a founder PRD into a tested MVP in six weeks.">
-<title>COLOUR — Dina Da</title>
+<title>COLOUR | Dina Da, Product Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -214,17 +214,35 @@ dialog::backdrop{background:rgba(45,40,48,.55)}
 <script>
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx');}
 </script>
+<link rel="canonical" href="https://dinada.design/colour.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dinada.design/colour.html">
+<meta property="og:title" content="COLOUR | Dina Da, Product Designer">
+<meta property="og:description" content="COLOUR — Dina Da led product design for a pre-seed social platform, turning a founder PRD into a tested MVP in six weeks.">
+<meta property="og:image" content="https://dinada.design/images/covers/project3.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./reading.css">
+<script src="./reading.js" defer></script>
+<link rel="stylesheet" href="./colour-demo.css">
+<link rel="stylesheet" href="./card-motion.css">
+<link rel="stylesheet" href="./more-work.css">
+<script src="./card-motion.js" defer></script>
+<script src="./more-work.js" defer></script>
+<script src="./colour-demo.js" defer></script>
+<link rel="stylesheet" href="./work-menu.css">
+<script src="./work-menu.js" defer></script>
 </head>
-<body>
+<body class="case-page">
 
 <header>
-  <a class="logo" href="https://dinada.design/" aria-label="Dina Da, back to portfolio home">Dina.</a>
+  <a class="logo" href="./index.html" aria-label="Dina Da, back to portfolio home">Dina.</a>
   <nav class="top-links" aria-label="Site">
-    <a href="https://dinada.design/#projects">All work</a>
-    <a href="https://dinada.design/about.html">About</a>
-    <a href="https://dinada.design/resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
+    <details class="switch"><summary>Work</summary><div class="project-menu"><a href="./ai-mentor-bot/index.html">AI Mentor Bot</a><a href="./boston-cares/index.html">Boston Cares</a><a href="./colour.html" aria-current="page">COLOUR</a><a href="./index.html#projects">All work <span aria-hidden="true">↗</span></a></div></details>
+    <a href="./about.html">About</a>
+    <a href="#contact">Contact</a>
+    <a href="./resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
   </nav>
-</header>
+<div class="reading-line" aria-hidden="true"></div></header>
 
 <aside class="rail" aria-label="Project information and sections">
   <div>
@@ -251,39 +269,61 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
 
 <section class="hero" id="overview" data-nav="overview">
   <div class="wrap">
-    <h1>COLOUR</h1>
+    <div class="colour-lead">
+      <div class="lead-copy">
+        <h1>COLOUR</h1>
     <p class="tagline">From a founder’s PRD to a tested, investor-ready MVP in six weeks.</p>
     <p class="intro">A social platform where people find their community through one of 12 Digital Families and an AI-generated persona, instead of interest tags.</p>
-    <dl class="overview">
+      </div>
+      <figure class="flow-demo" aria-label="Interactive COLOUR prototype">
+        <button class="flow-phone" type="button" aria-label="Preview creating a post">
+          <img src="./images/projects/colour/colour-home-01.png" alt="" width="853" height="1844" fetchpriority="high" class="showing">
+          <img src="./images/projects/colour/colour-create-01.png" alt="" width="853" height="1844">
+          <img src="./images/projects/colour/colour-create-02.png" alt="" width="853" height="1844">
+          <span class="tap-mark" aria-hidden="true"></span>
+        </button>
+        <figcaption>
+          <button type="button" class="play-flow" aria-label="Play preview">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3L17 10L5 17Z"/></svg>
+          </button>
+          <span class="flow-step">First post</span>
+          <button type="button" class="step-flow" aria-label="Next preview step">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10H17M11 4L17 10L11 16"/></svg>
+          </button>
+        </figcaption>
+      </figure>
+    </div>
+    <dl class="overview" aria-label="Project summary">
       <div><dt>Role</dt><dd><strong>Lead Product Designer</strong><span>Strategy, research, UX/UI</span></dd></div>
       <div><dt>Timeline</dt><dd><strong>6 weeks</strong><span>May – Jun 2026</span></dd></div>
       <div><dt>Team</dt><dd><strong>15+ people</strong><span>Founders, 5 engineers, 4 designers, growth</span></dd></div>
       <div><dt>Status</dt><dd><strong>Handoff</strong><span>Pre-seed investor demo</span></dd></div>
-      <div><dt>Outcome</dt><dd><strong>Core loop partly validated</strong><span>3 of 5 test users published a first post</span></dd></div>
+      <div><dt>Outcome</dt><dd><strong>3 of 5 users</strong><span>Published a first post in testing</span></dd></div>
     </dl>
+    <div class="read-cues"><a href="#screens">Scroll to read <span aria-hidden="true">↓</span></a><span>~6 min</span><a href="#timeline">Jump to process <span aria-hidden="true">↓</span></a></div>
   </div>
 </section>
 
 <section class="screens" id="screens" data-nav="screens" aria-label="Interface overview">
   <div class="screens-sticky"><div class="wrap">
     <div class="screen-grid">
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-ai-01.png" data-title="Welcome"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-ai-01.png" alt="Welcome screen" loading="lazy"></div><span>Welcome</span></button>
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-onboarding-02.png" data-title="Choose interests"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-onboarding-02.png" alt="Choose interests screen" loading="lazy"></div><span>Choose interests</span></button>
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-onboarding-03.png" data-title="Choose family"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-onboarding-03.png" alt="Choose a Digital Family screen" loading="lazy"></div><span>Choose family</span></button>
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-create-05.png" data-title="All families"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-create-05.png" alt="All 12 Digital Families screen" loading="lazy"></div><span>All families</span></button>
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-ai-02.png" data-title="Create avatar"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-ai-02.png" alt="Create avatar screen" loading="lazy"></div><span>Create avatar</span></button>
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-home-01.png" data-title="Home feed"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-home-01.png" alt="Home feed screen" loading="lazy"></div><span>Home feed</span></button>
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-home-03.png" data-title="Search"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-home-03.png" alt="Search and discover screen" loading="lazy"></div><span>Search</span></button>
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-home-02.png" data-title="Circle detail"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-home-02.png" alt="Community circle detail screen" loading="lazy"></div><span>Circle detail</span></button>
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-create-01.png" data-title="Create post"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-create-01.png" alt="Create post screen" loading="lazy"></div><span>Create post</span></button>
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-create-04.png" data-title="Post detail"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-create-04.png" alt="Post detail screen" loading="lazy"></div><span>Post detail</span></button>
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-create-03.png" data-title="Profile"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-create-03.png" alt="Profile screen" loading="lazy"></div><span>Profile</span></button>
-      <button class="screen-tile" data-group="screens" data-full="https://dinada.design/images/projects/colour/colour-message-01.png" data-title="Messages"><div class="frame"><img src="https://dinada.design/images/projects/colour/colour-message-01.png" alt="Chat messages screen" loading="lazy"></div><span>Messages</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-ai-01.png" data-title="Welcome"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-ai-01.png" alt="Welcome screen" loading="lazy"></div><span>Welcome</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-onboarding-02.png" data-title="Choose interests"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-onboarding-02.png" alt="Choose interests screen" loading="lazy"></div><span>Choose interests</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-onboarding-03.png" data-title="Choose family"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-onboarding-03.png" alt="Choose a Digital Family screen" loading="lazy"></div><span>Choose family</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-create-05.png" data-title="All families"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-create-05.png" alt="All 12 Digital Families screen" loading="lazy"></div><span>All families</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-ai-02.png" data-title="Create avatar"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-ai-02.png" alt="Create avatar screen" loading="lazy"></div><span>Create avatar</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-home-01.png" data-title="Home feed"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-home-01.png" alt="Home feed screen" loading="lazy"></div><span>Home feed</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-home-03.png" data-title="Search"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-home-03.png" alt="Search and discover screen" loading="lazy"></div><span>Search</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-home-02.png" data-title="Circle detail"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-home-02.png" alt="Community circle detail screen" loading="lazy"></div><span>Circle detail</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-create-01.png" data-title="Create post"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-create-01.png" alt="Create post screen" loading="lazy"></div><span>Create post</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-create-04.png" data-title="Post detail"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-create-04.png" alt="Post detail screen" loading="lazy"></div><span>Post detail</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-create-03.png" data-title="Profile"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-create-03.png" alt="Profile screen" loading="lazy"></div><span>Profile</span></button>
+      <button class="screen-tile" data-group="screens" data-full="./images/projects/colour/colour-message-01.png" data-title="Messages"><div class="frame"><img width="853" height="1844" src="./images/projects/colour/colour-message-01.png" alt="Chat messages screen" loading="lazy"></div><span>Messages</span></button>
     </div>
   </div></div>
 </section>
 
-<section class="timeline scrub" id="timeline" data-nav="timeline">
+<section class="timeline" id="timeline" data-nav="timeline">
   <div class="tl-sticky"><div class="wrap">
     <div class="section-title">
       <h2>Six weeks, one testable loop.</h2>
@@ -291,12 +331,13 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
     </div>
     <div class="track" aria-hidden="true"><i></i></div>
     <ol class="stages">
-      <li class="stage"><div class="stage-art"><img src="https://dinada.design/images/projects/colour/colour-affinity.png" alt="" loading="lazy"></div><b>Week 1</b><h3>Research</h3><p>30 surveys, 5 interviews, competitive review.</p></li>
-      <li class="stage"><div class="stage-art"><img src="https://dinada.design/images/projects/colour/colour-framework.png" alt="" loading="lazy"></div><b>Week 2</b><h3>Strategy</h3><p>Taste Graph, Digital Families, MVP scope with founders.</p></li>
-      <li class="stage"><div class="stage-art"><img src="https://dinada.design/images/projects/colour/colour-userflow.png" alt="" loading="lazy"></div><b>Weeks 3–4</b><h3>Design</h3><p>IA, 7 core flows, AI-assisted exploration, hi-fi.</p></li>
-      <li class="stage"><div class="stage-art"><img src="https://dinada.design/images/projects/colour/colour-create-01.png" alt="" loading="lazy"></div><b>Week 5</b><h3>Testing</h3><p>5-user usability test, P0–P2 backlog.</p></li>
-      <li class="stage"><div class="stage-art"><img src="https://dinada.design/images/projects/colour/colour-design-system.png" alt="" loading="lazy"></div><b>Week 6</b><h3>Handoff</h3><p>Figma specs and investor demo.</p></li>
+      <li class="stage is-active" data-step="0"><a href="#research"><div class="stage-art"><img width="2048" height="768" src="./images/projects/colour/colour-affinity.png" alt="" loading="lazy"></div><b>Week 1</b><h3>Research</h3><p>30 surveys, 5 interviews, competitive review.</p></a></li>
+      <li class="stage" data-step="1"><a href="#strategy"><div class="stage-art"><img width="1536" height="1024" src="./images/projects/colour/colour-framework.png" alt="" loading="lazy"></div><b>Week 2</b><h3>Strategy</h3><p>Taste Graph, Digital Families, MVP scope with founders.</p></a></li>
+      <li class="stage" data-step="2"><a href="#design"><div class="stage-art"><img width="1672" height="941" src="./images/projects/colour/colour-userflow.png" alt="" loading="lazy"></div><b>Weeks 3–4</b><h3>Design</h3><p>7 core flows and visual studies with Jimeng (ByteDance’s image AI).</p></a></li>
+      <li class="stage" data-step="3"><a href="#testing"><div class="stage-art"><img width="853" height="1844" src="./images/projects/colour/colour-create-01.png" alt="" loading="lazy"></div><b>Week 5</b><h3>Testing</h3><p>5-user usability test, P0–P2 backlog.</p></a></li>
+      <li class="stage" data-step="4"><a href="#handoff"><div class="stage-art"><img width="1672" height="941" src="./images/projects/colour/colour-design-system.png" alt="" loading="lazy"></div><b>Week 6</b><h3>Handoff</h3><p>Figma specs and investor demo.</p></a></li>
     </ol>
+    <a class="continue-link" href="#problem">Read the full process <span aria-hidden="true">↓</span></a>
   </div></div>
 </section>
 
@@ -307,7 +348,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
       <div><p class="step">Problem</p><h2>Niche communities are rich in content but poor in belonging.</h2></div>
       <p>People can follow endless niche content on Instagram, TikTok, Discord and Reddit, yet still struggle to find people on their wavelength. The opportunity: make identity the entry point.</p>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-problem.png" data-title="Problem space"><img src="https://dinada.design/images/projects/colour/colour-problem.png" alt="Problem space overview" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="./images/projects/colour/colour-problem.png" data-title="Problem space"><img width="1672" height="941" src="./images/projects/colour/colour-problem.png" alt="Problem space overview" loading="lazy"></button></div>
   </section>
 
   <section class="board" id="research" data-nav="research">
@@ -318,7 +359,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
         <ul class="chips"><li>People want to find their people</li><li>Identity matters more than content</li><li>Social entry should feel low-pressure</li></ul>
       </div>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-affinity.png" data-title="Affinity map"><img src="https://dinada.design/images/projects/colour/colour-affinity.png" alt="Affinity map synthesised from 30 surveys and 5 interviews" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="./images/projects/colour/colour-affinity.png" data-title="Affinity map"><img width="2048" height="768" src="./images/projects/colour/colour-affinity.png" alt="Affinity map synthesised from 30 surveys and 5 interviews" loading="lazy"></button></div>
   </section>
 
   <section class="board" data-nav="research">
@@ -326,7 +367,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
       <div><p class="step">Research</p><h2>The journey map located where new users drop away.</h2></div>
       <p>Six stages, from first visit to active member, with pain points and design opportunities at each one.</p>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-journey.png" data-title="User journey map"><img src="https://dinada.design/images/projects/colour/colour-journey.png" alt="User journey map across six stages" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="./images/projects/colour/colour-journey.png" data-title="User journey map"><img width="1774" height="887" src="./images/projects/colour/colour-journey.png" alt="User journey map across six stages" loading="lazy"></button></div>
   </section>
 
   <section class="board" id="strategy" data-nav="strategy">
@@ -340,7 +381,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
         </div>
       </div>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-framework.png" data-title="COLOUR framework"><img src="https://dinada.design/images/projects/colour/colour-framework.png" alt="COLOUR framework showing the Taste Graph loop" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="./images/projects/colour/colour-framework.png" data-title="COLOUR framework"><img width="1536" height="1024" src="./images/projects/colour/colour-framework.png" alt="COLOUR framework showing the Taste Graph loop" loading="lazy"></button></div>
   </section>
 
   <section class="board" data-nav="strategy">
@@ -348,7 +389,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
       <div><p class="step">Strategy</p><h2>Onboarding, identity, recommendation, community, relationship.</h2></div>
       <p>The information architecture follows the same loop the MVP had to prove.</p>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-ia.png" data-title="Information architecture"><img src="https://dinada.design/images/projects/colour/colour-ia.png" alt="Information architecture diagram" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="./images/projects/colour/colour-ia.png" data-title="Information architecture"><img width="1983" height="793" src="./images/projects/colour/colour-ia.png" alt="Information architecture diagram" loading="lazy"></button></div>
   </section>
 
   <section class="board" id="design" data-nav="design">
@@ -356,7 +397,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
       <div><p class="step">Design</p><h2>Seven core flows were mapped before any high-fidelity screen.</h2></div>
       <p>Including error states, so the team agreed on logic and feasibility before visuals.</p>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-userflow.png" data-title="User flows"><img src="https://dinada.design/images/projects/colour/colour-userflow.png" alt="User flow diagrams for seven core flows" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="./images/projects/colour/colour-userflow.png" data-title="User flows"><img width="1672" height="941" src="./images/projects/colour/colour-userflow.png" alt="User flow diagrams for seven core flows" loading="lazy"></button></div>
   </section>
 
   <section class="board" data-nav="design">
@@ -364,28 +405,15 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
       <div><p class="step">Design</p><h2>12 Digital Families replace interest tags.</h2></div>
       <p>Each Family is a cultural world with its own visual language. Users belong to a Family, not a category.</p>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-families.png" data-title="Family ecosystem"><img src="https://dinada.design/images/projects/colour/colour-families.png" alt="The 12 Digital Families ecosystem" loading="lazy"></button></div>
-  </section>
-
-  <section class="board" data-nav="design">
-    <div class="board-head">
-      <div><p class="step">Design</p><h2>Onboarding as an identity ritual, not a form.</h2></div>
-      <p>Users start as an Unknown Egg. Their choices fill it with Family Light, and AI generates a Digital Persona.</p>
-    </div>
-    <div class="board-media row">
-      <figure><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-egg-01.png" data-title="Unknown Egg"><img src="https://dinada.design/images/projects/colour/colour-egg-01.png" alt="Unknown Egg" loading="lazy"></button><figcaption>Unknown Egg</figcaption></figure>
-      <figure><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-egg-02.png" data-title="Family Light"><img src="https://dinada.design/images/projects/colour/colour-egg-02.png" alt="Egg absorbing Family Light" loading="lazy"></button><figcaption>Family Light</figcaption></figure>
-      <figure><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-egg-03.png" data-title="Generation"><img src="https://dinada.design/images/projects/colour/colour-egg-03.png" alt="Persona generation" loading="lazy"></button><figcaption>Generation</figcaption></figure>
-      <figure><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-egg-04.png" data-title="Digital Persona"><img src="https://dinada.design/images/projects/colour/colour-egg-04.png" alt="Finished Digital Persona" loading="lazy"></button><figcaption>Digital Persona</figcaption></figure>
-    </div>
+    <div class="board-media"><button data-group="boards" data-full="./images/projects/colour/colour-families.png" data-title="Family ecosystem"><img width="1672" height="941" src="./images/projects/colour/colour-families.png" alt="The 12 Digital Families ecosystem" loading="lazy"></button></div>
   </section>
 
   <section class="board" data-nav="design">
     <div class="board-head">
       <div><p class="step">Design</p><h2>A light foundation: familiar patterns, custom only where it defines the brand.</h2></div>
-      <p>Color, type, 8pt spacing and core components. Custom work went to the Egg, Families, persona cards and pixel icons.</p>
+      <p>I used an 8-point spacing system and reusable components, reserving custom visuals for the Egg, Families, persona cards and pixel icons.</p>
     </div>
-    <div class="board-media"><button data-group="boards" data-full="https://dinada.design/images/projects/colour/colour-design-system.png" data-title="Design foundation"><img src="https://dinada.design/images/projects/colour/colour-design-system.png" alt="COLOUR design foundation: color, typography, components" loading="lazy"></button></div>
+    <div class="board-media"><button data-group="boards" data-full="./images/projects/colour/colour-design-system.png" data-title="Design foundation"><img width="1672" height="941" src="./images/projects/colour/colour-design-system.png" alt="COLOUR design foundation: color, typography, components" loading="lazy"></button></div>
   </section>
 
 </div>
@@ -408,30 +436,28 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
       <div><h3>P1 · before open beta</h3><p>Richer avatar styling for creative students.</p></div>
       <div><h3>P2 · phase 2</h3><p>Reminders for shared squad tasks, so co-created playlists and zines don’t stall.</p></div>
     </div>
-    <p class="handoff">Handed off with full Figma specs after weekly design reviews and three feasibility sessions with engineering.</p>
+    <p class="handoff" id="handoff">Handed off with full Figma specs after weekly design reviews and three feasibility sessions with engineering.</p>
   </div>
 </section>
 
-<div class="wrap">
-  <section class="more" aria-labelledby="more-title">
-    <h2 id="more-title">More work</h2>
-    <div class="related">
-      <a href="https://dinada.design/ai-mentor-bot/"><div class="related-img"><img src="https://dinada.design/images/covers/project1.png" alt="" loading="lazy"></div><h3>AI Mentor Bot <span aria-hidden="true">↗</span></h3><p>A 0-to-1 AI interview coach, shaped by research and usability testing.</p></a>
-      <a href="https://dinada.design/boston-cares/"><div class="related-img"><img src="https://dinada.design/boston-cares/assets/hero.png" alt="" loading="lazy"></div><h3>Boston Cares <span aria-hidden="true">↗</span></h3><p>A redesign that makes finding volunteer work easier.</p></a>
-    </div>
-    <div class="contact" aria-label="Contact Dina">
-      <a href="mailto:dddina7788@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/dina-da/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-      <a href="https://dinada.design/resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
-    </div>
-    <nav class="end-nav" aria-label="End of project">
-      <a href="https://dinada.design/#projects">← All work</a>
-      <a href="#overview">Back to top ↑</a>
-    </nav>
-  </section>
-</div>
-
 </main>
+<div id="contact" tabindex="-1"></div>
+<footer class="next-work">
+  <div class="next-inner">
+    <div class="next-label"><h2 id="next-title">More work</h2><a href="./index.html#projects">All work ↗</a></div>
+    <div class="next-pair" aria-labelledby="next-title">
+      <a class="next-feature" href="./ai-mentor-bot/index.html">
+        <div class="next-cover cm-host"><div class="project-image card-motion cm-mentor"><div class="cm-phone cm-live" role="img" aria-label="AI Mentor Bot sign-in and chat flow: welcome screen with its glowing AI orb, Google connecting, email check, phone number, verification code, account setup, then an AI chat with a resume upload"><div class="mb-screen" aria-hidden="true"><div class="mb-status"><b>9:41</b><span></span></div><i class="mb-close"></i><div class="mb-orb"><i class="mb-swirl"></i><i class="mb-shine"></i></div><p class="mb-hello">Hello,<br>It’s AI Mentor bot<br>Your Career Companion</p><div class="mb-btns"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.4-.2-2H12v3.9h6a5.2 5.2 0 0 1-2.2 3.4v2.8h3.6c2.1-1.9 3.2-4.8 3.2-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.4-.4-2s.1-1.4.4-2V7.1H2a11 11 0 0 0 0 9.8L5.7 14z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.3 1.7l3.2-3.2A11 11 0 0 0 2 7.1L5.7 10C6.6 7.4 9 5.4 12 5.4z"/></svg>Continue with Google</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#101828" d="M16.4 12.6c0-2.4 2-3.5 2-3.6a4.3 4.3 0 0 0-3.4-1.8c-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2-1.1 2.8-2.3.9-1.3 1.2-2.5 1.3-2.6 0 0-2.4-.9-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Continue with Apple</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#101828" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Sign in with Phone</span></div><p class="mb-terms">By continuing, you agree to our<br><b>Consumer Terms</b> and <b>Privacy Policy</b>.</p><i class="mb-home"></i></div><img class="cm-reg" src="ai-mentor-bot/card/signin-email.webp" alt="" loading="lazy" data-ms="2200"><img class="cm-reg" src="ai-mentor-bot/card/signin-phone.webp" alt="" loading="lazy" data-ms="2200"><img class="cm-reg" src="ai-mentor-bot/card/signin-code.webp" alt="" loading="lazy" data-ms="2400"><img class="cm-reg cm-scroll" src="ai-mentor-bot/card/signin-account.webp" alt="" loading="lazy" data-ms="3400"><img class="cm-reg" src="ai-mentor-bot/card/chat.webp" alt="" loading="lazy" data-ms="2600"><div class="cm-item cm-reg cm-think" data-ms="2000"><img src="ai-mentor-bot/card/thinking.webp" alt="" loading="lazy"><i></i><i></i><i></i></div><img class="cm-reg" src="ai-mentor-bot/card/answer.webp" alt="" loading="lazy" data-ms="2600"><div class="cm-item cm-reg cm-sheet" data-ms="3000"><img src="ai-mentor-bot/card/answer.webp" alt="" loading="lazy"><img class="cm-sheet-img" src="ai-mentor-bot/card/upload-sheet.webp" alt="" loading="lazy"></div></div><div class="cm-phone cm-b"><img src="ai-mentor-bot/card/iv-home.webp" alt="AI Mentor Bot mock interview: practice home, interview setup, AI job match, recorded video questions, score report, sharing and a human mentor offer" loading="lazy" data-ms="2400"><img class="cm-scroll" src="ai-mentor-bot/card/iv-setup.webp" alt="" loading="lazy" data-ms="3400"><img class="cm-scroll" src="ai-mentor-bot/card/iv-match.webp" alt="" loading="lazy" data-ms="3000"><img src="ai-mentor-bot/card/iv-q1.webp" alt="" loading="lazy" data-ms="2600"><img src="ai-mentor-bot/card/iv-q2.webp" alt="" loading="lazy" data-ms="2400"><img src="ai-mentor-bot/card/iv-q2-off.webp" alt="" loading="lazy" data-ms="2400"><img class="cm-scroll" src="ai-mentor-bot/card/iv-report.webp" alt="" loading="lazy" data-ms="3800"><div class="cm-item cm-modal" data-ms="3200"><img src="ai-mentor-bot/card/iv-report.webp" alt="" loading="lazy"><img class="cm-modal-card" src="ai-mentor-bot/card/iv-share.webp" alt="" loading="lazy"></div><img class="cm-scroll" src="ai-mentor-bot/card/iv-report-low.webp" alt="" loading="lazy" data-ms="4200"><img class="cm-scroll" src="ai-mentor-bot/card/iv-mentor.webp" alt="" loading="lazy" data-ms="3800"></div></div></div>
+        <div class="next-copy"><h3>AI Mentor Bot <span aria-hidden="true">↗</span></h3><p>Sole designer on a 0-to-1 conversational AI coach. An A/B test shaped onboarding; task completion rose from 58% to 92%.</p></div>
+      </a>
+      <a class="next-feature" href="./boston-cares/index.html">
+        <div class="next-cover cm-host"><div class="project-image card-motion cm-web" data-interval="4400"><div class="cm-browser"><div class="cm-bar" aria-hidden="true"><i></i><i></i><i></i><span>bostoncares.org</span></div><div class="cm-screen" data-offset="0"><img src="boston-cares/screens/card/desktop-home.webp" alt="Boston Cares redesign, desktop and mobile pages: home, individuals, nonprofits, companies and donate" loading="lazy"><img src="boston-cares/screens/card/desktop-individuals.webp" alt="" loading="lazy"><img src="boston-cares/screens/card/desktop-nonprofits.webp" alt="" loading="lazy"><img src="boston-cares/screens/card/desktop-companies.webp" alt="" loading="lazy"><img src="boston-cares/screens/card/desktop-donate.webp" alt="" loading="lazy"></div></div><div class="cm-phone cm-mobile" data-offset="0"><img src="boston-cares/screens/card/mobile-home.webp" alt="" loading="lazy"><img src="boston-cares/screens/card/mobile-individuals.webp" alt="" loading="lazy"><img src="boston-cares/screens/card/mobile-nonprofits.webp" alt="" loading="lazy"><img src="boston-cares/screens/card/mobile-companies.webp" alt="" loading="lazy"><img src="boston-cares/screens/card/mobile-donate.webp" alt="" loading="lazy"></div></div></div>
+        <div class="next-copy"><h3>Boston Cares <span aria-hidden="true">↗</span></h3><p>Rebuilt the IA for three audiences: five competing menus became four clear paths, and giving became one focused decision.</p></div>
+      </a>
+    </div>
+    <nav class="next-contact" aria-label="Contact Dina"><span>Thanks for reading.</span><a href="mailto:dddina7788@gmail.com">Email</a><a href="https://www.linkedin.com/in/dina-da/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="./resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a></nav>
+  </div>
+</footer>
 
 <button type="button" class="pages-btn" id="pages-open" aria-haspopup="dialog">
   <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="7" height="7" rx="1.5"/><rect x="10" y="1" width="7" height="7" rx="1.5"/><rect x="1" y="10" width="7" height="7" rx="1.5"/><rect x="10" y="10" width="7" height="7" rx="1.5"/></svg>
@@ -447,7 +473,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
 
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="dlg-bar"><h2 id="viewer-title">Preview</h2><button type="button" data-close>Close ×</button></div>
-  <div class="dlg-body"><img id="viewer-img" alt=""></div>
+  <div class="dlg-body" tabindex="0"><img id="viewer-img" alt=""></div>
   <div class="dlg-controls"><button type="button" data-dir="-1">← Previous</button><span id="viewer-count"></span><button type="button" data-dir="1">Next →</button></div>
 </dialog>
 
@@ -457,6 +483,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
       title=document.getElementById('viewer-title'),count=document.getElementById('viewer-count'),
       items=[],i=0,opener=null;
   function show(){
+    dlg.classList.remove('zoomed');
     var it=items[i];img.src=it.dataset.full;img.alt=it.dataset.title;title.textContent=it.dataset.title;
     count.textContent=(i+1)+' / '+items.length;
     dlg.querySelector('[data-dir="-1"]').disabled=i===0;
@@ -480,11 +507,10 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
   });
   dlg.addEventListener('close',function(){if(opener)opener.focus();});
 
-  // Scroll animations: 3D screen reveal + timeline cards
+  // Screen reveal
   if(document.documentElement.classList.contains('fx')){
     var HEADER=72,wide=window.matchMedia('(min-width:901px)');
     var screens=document.getElementById('screens'),tiles=[].slice.call(screens.querySelectorAll('.screen-tile'));
-    var tl=document.getElementById('timeline'),stages=[].slice.call(tl.querySelectorAll('.stage')),fill=tl.querySelector('.track i');
     var seed=11;function rnd(){seed=seed*16807%2147483647;return(seed-1)/2147483646;}
     tiles.forEach(function(t){t._v={d:rnd()*.4,y:220+rnd()*320,z:-950+rnd()*550,rx:35+rnd()*40,ry:(rnd()-.5)*50,rz:(rnd()-.5)*18};});
     function clamp(v){return v<0?0:v>1?1:v;}
@@ -492,8 +518,6 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
     function tile(t,p){var v=t._v,q=1-p;
       t.style.transform='translate3d(0,'+(v.y*q).toFixed(1)+'px,'+(v.z*q).toFixed(1)+'px) rotateX('+(v.rx*q).toFixed(2)+'deg) rotateY('+(v.ry*q).toFixed(2)+'deg) rotateZ('+(v.rz*q).toFixed(2)+'deg)';
       t.style.opacity=clamp(p*1.6);}
-    function card(c,p){c.style.opacity=p;c.style.transform='translateY('+(60*(1-p)).toFixed(1)+'px) scale('+(.95+.05*p).toFixed(3)+')';
-      var a=c.querySelector('.stage-art');if(a)a.style.clipPath='inset('+((1-p)*100).toFixed(1)+'% 0 0 0 round 6px)';}
     function own(el,vh){return ease(clamp((vh-el.getBoundingClientRect().top)/(vh*.55)));}
     function frame(){
       var vh=window.innerHeight;
@@ -501,14 +525,8 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
         var r=screens.getBoundingClientRect(),travel=r.height-(vh-HEADER);
         var P=clamp((vh-r.top)/(vh-HEADER+travel));
         tiles.forEach(function(t){tile(t,ease(clamp((P*1.2-t._v.d)/.6)));});
-        var rt=tl.getBoundingClientRect(),tt=rt.height-(vh-HEADER);
-        var Q=tt>0?clamp((HEADER-rt.top)/tt):(rt.top<vh?1:0),active=-1;
-        stages.forEach(function(c,i){var p=ease(clamp((Q*1.15-i*.18)/.18));card(c,p);if(p>.5)active=i;});
-        stages.forEach(function(c,i){c.classList.toggle('is-active',i===active);});
-        if(fill)fill.style.transform='scaleX('+clamp(Q*1.15/.9).toFixed(3)+')';
       }else{
         tiles.forEach(function(t){tile(t,own(t,vh));});
-        stages.forEach(function(c){card(c,own(c,vh));c.classList.remove('is-active');});
       }
     }
     var ticking=false;
@@ -575,5 +593,6 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.docu
   }
 })();
 </script>
+<a class="to-top" href="#overview" aria-label="Back to top" title="Back to top" hidden><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/><path d="M24 33V15m-8 8 8-8 8 8"/></svg></a>
 </body>
 </html>
