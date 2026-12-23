@@ -439,6 +439,25 @@
 <script src="./card-motion.js" defer></script>
 <link rel="stylesheet" href="./work-menu.css">
 <script src="./work-menu.js" defer></script>
+<style id="project-grid">
+/* Project grid: CPS Connect as the featured card across the top row */
+#projects .projects-list{container-type:inline-size;--pg:18px;column-gap:var(--pg)}
+#projects .proj-capstone{grid-column:1 / -1}
+#projects .proj-capstone .project-right{aspect-ratio:auto;height:clamp(240px,30cqw,380px)}
+@media(max-width:700px){#projects .proj-capstone{grid-column:auto}#projects .proj-capstone .project-right{aspect-ratio:4/3;height:auto}}
+/* CPS Connect card: a browser and two phones (student, alum) across two columns */
+#projects .cm-cps.card-motion.cm-web{justify-content:center;gap:2.6%;padding:3.2% 4%}
+#projects .cm-cps .cm-browser{flex:none;width:auto;height:100%;aspect-ratio:16/10.9}
+#projects .cm-cps .cm-phone{flex:none;height:88%}
+@media(max-width:700px){#projects .cm-cps .cm-phone:last-child{display:none}#projects .cm-cps .cm-browser{height:84%}}
+</style>
+<link rel="stylesheet" href="./hero-dot.css">
+<link rel="stylesheet" href="./cursor-dot.css">
+<script src="./cursor-dot.js" defer></script>
+<script src="./hero-drop.js" defer></script>
+<link rel="stylesheet" href="./sig-footer.css">
+<script src="./sig-footer.js" defer></script>
+<script src="./sig-stickers.js" defer></script>
 </head>
 <body class="portfolio" id="page-start">
 
@@ -449,6 +468,7 @@
         <li class="nav-work">
           <button class="nav-work-toggle" type="button" aria-expanded="false" aria-controls="work-menu">Work</button>
           <div class="work-menu" id="work-menu">
+            <a href="cps-connect/index.html">CPS Connect</a>
             <a href="ai-mentor-bot/index.html">AI Mentor Bot</a>
             <a href="boston-cares/index.html">Boston Cares</a>
             <a href="colour.html">COLOUR</a>
@@ -461,6 +481,7 @@
       <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"><span class="nav-toggle-lines" aria-hidden="true"></span></button>
       <div class="mobile-menu" id="mobile-menu">
         <a href="#projects">Work</a>
+        <a class="mobile-project" href="cps-connect/index.html">CPS Connect</a>
         <a class="mobile-project" href="ai-mentor-bot/index.html">AI Mentor Bot</a>
         <a class="mobile-project" href="boston-cares/index.html">Boston Cares</a>
         <a class="mobile-project" href="colour.html">COLOUR</a>
@@ -521,6 +542,11 @@
     <div class="section-inner">
       <h2 class="work-heading">Selected work</h2>
       <div class="projects-list" id="filtered-projects">
+<a href="cps-connect/index.html" class="project-card reveal proj-capstone" data-category="zero">
+<div class="project-right"><div class="project-image card-motion cm-web cm-cps" data-interval="2800"><div class="cm-browser"><div class="cm-bar" aria-hidden="true"><i></i><i></i><i></i><span>CPS Connect</span></div><div class="cm-screen" data-offset="0"><img src="cps-connect/media/card/d-home.webp" alt="CPS Connect prototype: student and alum screens on desktop and mobile" loading="lazy"><img src="cps-connect/media/card/d-find.webp" alt="" loading="lazy"><img src="cps-connect/media/card/d-request.webp" alt="" loading="lazy"><img src="cps-connect/media/card/d-requests.webp" alt="" loading="lazy"><img src="cps-connect/media/card/d-live.webp" alt="" loading="lazy"><img src="cps-connect/media/card/d-zoom.webp" alt="" loading="lazy"><img src="cps-connect/media/card/d-alum-home.webp" alt="" loading="lazy"><img src="cps-connect/media/card/d-availability.webp" alt="" loading="lazy"></div></div><div class="cm-phone" data-offset="1"><img src="cps-connect/media/card/m-s1a.webp" alt="" loading="lazy"><img src="cps-connect/media/card/m-s2a.webp" alt="" loading="lazy"><img src="cps-connect/media/card/m-s3b.webp" alt="" loading="lazy"><img src="cps-connect/media/card/m-s4a.webp" alt="" loading="lazy"><img src="cps-connect/media/card/m-s5a.webp" alt="" loading="lazy"></div><div class="cm-phone" data-offset="0"><img src="cps-connect/media/card/m-a1a.webp" alt="" loading="lazy"><img src="cps-connect/media/card/m-a2a.webp" alt="" loading="lazy"><img src="cps-connect/media/card/m-a3a.webp" alt="" loading="lazy"></div></div></div>
+<div class="project-left"><h2 class="project-title">CPS Connect</h2><p class="project-desc">Capstone, team of four: one focused request and one 30-minute session between a CPS student and an alum. I led the visual design, the design system and a working prototype for students, alumni and CPS staff.</p><div class="project-tags"><span class="tag">Capstone</span><span class="tag">Three-sided platform</span><span class="tag">Design system</span></div></div>
+<div class="project-card-footer"><time datetime="2026">2026</time><span class="case-link">View case study <span aria-hidden="true">↗</span></span></div>
+</a>
         <a href="ai-mentor-bot/index.html" class="project-card reveal" data-category="zero">
 <div class="project-right"><div class="project-image card-motion cm-mentor"><div class="cm-phone cm-live" role="img" aria-label="AI Mentor Bot sign-in and chat flow: welcome screen with its glowing AI orb, Google connecting, email check, phone number, verification code, account setup, then an AI chat with a resume upload"><div class="mb-screen" aria-hidden="true"><div class="mb-status"><b>9:41</b><span></span></div><i class="mb-close"></i><div class="mb-orb"><i class="mb-swirl"></i><i class="mb-shine"></i></div><p class="mb-hello">Hello,<br>It’s AI Mentor bot<br>Your Career Companion</p><div class="mb-btns"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.4-.2-2H12v3.9h6a5.2 5.2 0 0 1-2.2 3.4v2.8h3.6c2.1-1.9 3.2-4.8 3.2-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.4-.4-2s.1-1.4.4-2V7.1H2a11 11 0 0 0 0 9.8L5.7 14z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.3 1.7l3.2-3.2A11 11 0 0 0 2 7.1L5.7 10C6.6 7.4 9 5.4 12 5.4z"/></svg>Continue with Google</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#101828" d="M16.4 12.6c0-2.4 2-3.5 2-3.6a4.3 4.3 0 0 0-3.4-1.8c-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2-1.1 2.8-2.3.9-1.3 1.2-2.5 1.3-2.6 0 0-2.4-.9-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Continue with Apple</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#101828" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Sign in with Phone</span></div><p class="mb-terms">By continuing, you agree to our<br><b>Consumer Terms</b> and <b>Privacy Policy</b>.</p><i class="mb-home"></i></div><img class="cm-reg" src="ai-mentor-bot/card/signin-email.webp" alt="" loading="lazy" data-ms="2200"><img class="cm-reg" src="ai-mentor-bot/card/signin-phone.webp" alt="" loading="lazy" data-ms="2200"><img class="cm-reg" src="ai-mentor-bot/card/signin-code.webp" alt="" loading="lazy" data-ms="2400"><img class="cm-reg cm-scroll" src="ai-mentor-bot/card/signin-account.webp" alt="" loading="lazy" data-ms="3400"><img class="cm-reg" src="ai-mentor-bot/card/chat.webp" alt="" loading="lazy" data-ms="2600"><div class="cm-item cm-reg cm-think" data-ms="2000"><img src="ai-mentor-bot/card/thinking.webp" alt="" loading="lazy"><i></i><i></i><i></i></div><img class="cm-reg" src="ai-mentor-bot/card/answer.webp" alt="" loading="lazy" data-ms="2600"><div class="cm-item cm-reg cm-sheet" data-ms="3000"><img src="ai-mentor-bot/card/answer.webp" alt="" loading="lazy"><img class="cm-sheet-img" src="ai-mentor-bot/card/upload-sheet.webp" alt="" loading="lazy"></div></div><div class="cm-phone cm-b"><img src="ai-mentor-bot/card/iv-home.webp" alt="AI Mentor Bot mock interview: practice home, interview setup, AI job match, recorded video questions, score report, sharing and a human mentor offer" loading="lazy" data-ms="2400"><img class="cm-scroll" src="ai-mentor-bot/card/iv-setup.webp" alt="" loading="lazy" data-ms="3400"><img class="cm-scroll" src="ai-mentor-bot/card/iv-match.webp" alt="" loading="lazy" data-ms="3000"><img src="ai-mentor-bot/card/iv-q1.webp" alt="" loading="lazy" data-ms="2600"><img src="ai-mentor-bot/card/iv-q2.webp" alt="" loading="lazy" data-ms="2400"><img src="ai-mentor-bot/card/iv-q2-off.webp" alt="" loading="lazy" data-ms="2400"><img class="cm-scroll" src="ai-mentor-bot/card/iv-report.webp" alt="" loading="lazy" data-ms="3800"><div class="cm-item cm-modal" data-ms="3200"><img src="ai-mentor-bot/card/iv-report.webp" alt="" loading="lazy"><img class="cm-modal-card" src="ai-mentor-bot/card/iv-share.webp" alt="" loading="lazy"></div><img class="cm-scroll" src="ai-mentor-bot/card/iv-report-low.webp" alt="" loading="lazy" data-ms="4200"><img class="cm-scroll" src="ai-mentor-bot/card/iv-mentor.webp" alt="" loading="lazy" data-ms="3800"></div></div></div>
 <div class="project-left"><h2 class="project-title">AI Mentor Bot</h2><p class="project-desc">Sole designer on a 0-to-1 conversational AI coach. An A/B test shaped onboarding; task completion rose from 58% to 92%.</p><div class="project-tags"><span class="tag">0-to-1</span><span class="tag">Conversational AI</span><span class="tag">A/B testing</span></div></div>
@@ -540,29 +566,44 @@
     </div>
   </section>
 
-  </main><section id="contact">
-    <div class="contact-inner reveal">
-      <div class="contact-copy">
-
-        <h2 class="contact-heading">Let&rsquo;s build something meaningful.</h2>
-        <p class="contact-subtitle">Open to new opportunities.</p>
+  </main><footer class="sf" id="contact" aria-labelledby="sf-title">
+  <div class="sf-top">
+    <h2 class="sf-title" id="sf-title">Let&rsquo;s build something meaningful.</h2>
+  </div>
+  <div class="sf-panel">
+    <div class="sf-cols">
+      <div class="sf-col" style="--c:0">
+        <p class="sf-tag">Let&rsquo;s talk about</p>
+        <p class="sf-big"><span class="sf-line" style="--i:0"><span>Design, AI</span></span><span class="sf-line" style="--i:1"><span>&amp; products</span></span></p>
+        <p class="sf-note">Coffee chats and collaborations welcome.</p>
       </div>
-      <div class="contact-right">
-        <a href="mailto:dddina7788@gmail.com" class="contact-email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg>dddina7788@gmail.com</a>
-        <div class="contact-links">
-          <a href="https://www.linkedin.com/in/dina-da/" target="_blank" class="contact-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><line x1="7.5" y1="10" x2="7.5" y2="17"/><circle cx="7.5" cy="6.7" r="0.6" fill="currentColor"/><path d="M11.5 17v-4.2c0-1.6 1-2.8 2.5-2.8s2.5 1.2 2.5 2.8V17"/><line x1="11.5" y1="10" x2="11.5" y2="17"/></svg>LinkedIn</a>
-          <a href="resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" class="contact-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9l4 4V21a1 1 0 01-1 1H6a1 1 0 01-1-1V3.5a1 1 0 011-1z"/><path d="M15 2.5V7h4"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="15.5" x2="16" y2="15.5"/><line x1="8" y1="19" x2="13" y2="19"/></svg>Resume</a>
-        </div>
+      <div class="sf-col" style="--c:1">
+        <p class="sf-tag">Based in</p>
+        <p class="sf-big"><span class="sf-line" style="--i:0"><span>Boston, MA</span></span><span class="sf-line" style="--i:1"><span>Eastern Time</span></span></p>
+      </div>
+      <div class="sf-col" style="--c:2">
+        <p class="sf-tag">Contact</p>
+        <ul class="sf-big">
+          <li class="sf-line" style="--i:0"><button type="button" class="sf-copy" data-email="dddina7788@gmail.com" title="Copy email address"><span class="sf-addr">dddina7788@gmail.com</span><span class="sf-done" aria-hidden="true">Copied, talk soon!</span></button></li>
+          <li class="sf-line" style="--i:1"><a href="https://www.linkedin.com/in/dina-da/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="sf-arr" aria-hidden="true">↗</span></a></li>
+          <li class="sf-line" style="--i:2"><a href="resume/Dina_Da_Product_Designer_Resume.pdf" target="_blank" rel="noopener">Resume <span class="sf-arr" aria-hidden="true">↗</span></a></li>
+        </ul>
+        <span class="sf-sr" role="status"></span>
       </div>
     </div>
-  </section>
-
-  <footer>
-    <div class="footer-inner">
-      <span class="footer-name">Dina Da</span>
-      <span class="footer-copy">© 2026</span>
+    <p class="sf-copyright">&copy; 2026 Dina Da</p>
+    <div class="sf-stage">
+      <div class="sf-stage-in" style="margin-bottom:-5.2%">
+        <button type="button" class="sf-sign" aria-label="Dina, signature. Write it again">
+          <svg viewBox="-3.05 -20.65 54.81 22.3" aria-hidden="true" focusable="false"><g transform="skewX(-9)">
+            <path class="sf-main" d="M0.0 -1C1.71 -1.4 1.71 -9.6 5.25 -10C3.05 -10 1.22 -7.8 1.22 -5C1.22 -2.2 3.05 0 5.25 0C7.44 0 9.27 -2.2 9.27 -5L9.52 -19L9.52 -3C9.52 -0.8 10.74 -1 12.44 -1L13.44 -1C14.91 -1.4 15.88 -6 16.13 -10L16.13 -3C16.13 -0.8 17.59 -1 19.54 -1L20.54 -1C22.01 -1.6 22.5 -6 22.74 -9.6L22.74 -1L22.74 -5.6C23.47 -8.6 24.69 -10 26.4 -10C28.35 -10 29.33 -9 29.33 -7L29.33 -3C29.33 -0.8 30.55 -1 32.26 -1L33.26 -1C34.96 -1.4 34.96 -9.6 38.5 -10C36.31 -10 34.48 -7.8 34.48 -5C34.48 -2.2 36.31 0 38.5 0C40.7 0 42.53 -2.2 42.53 -5L42.77 -10L42.77 -3C42.77 -0.8 43.99 -1 45.7 -1"/>
+            <path class="sf-dot" d="M16.37 -15.2L16.49 -15.3"/>
+          </g></svg>
+        </button>
+      </div>
     </div>
-  </footer>
+  </div>
+</footer>
 
   <script>
     (function() {

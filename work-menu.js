@@ -2,8 +2,8 @@
    (click still works everywhere, so touch and keyboard users are unchanged). */
 (() => {
   const root = (document.currentScript?.getAttribute('src') || '').replace(/work-menu\.js.*$/, '');
-  const lines = { 'ai-mentor-bot': '0-to-1 AI interview coach', 'boston-cares': 'IA redesign for a nonprofit', 'colour': 'Startup MVP onboarding' };
-  const keyOf = href => /ai-mentor-bot/.test(href) ? 'ai-mentor-bot' : /boston-cares/.test(href) ? 'boston-cares' : /colour/.test(href) ? 'colour' : '';
+  const lines = { 'cps-connect': 'Capstone: students meet alumni', 'ai-mentor-bot': '0-to-1 AI interview coach', 'boston-cares': 'IA redesign for a nonprofit', 'colour': 'Startup MVP onboarding' };
+  const keyOf = href => /cps-connect/.test(href) ? 'cps-connect' : /ai-mentor-bot/.test(href) ? 'ai-mentor-bot' : /boston-cares/.test(href) ? 'boston-cares' : /colour/.test(href) ? 'colour' : '';
   document.querySelectorAll('.work-menu a, .project-menu a').forEach(a => {
     const key = keyOf(a.getAttribute('href') || '') || keyOf(a.textContent.toLowerCase().replace(/\s+/g, '-'));
     if (!key || a.classList.contains('wm-item')) return;

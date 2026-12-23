@@ -1,0 +1,78 @@
+/* Signature footer: a paper frame, a dark panel with three columns, and "dina" written in one stroke,
+   sinking into the bottom edge. Adapted from the Sticker Slap Footer idea, without the stickers. */
+#contact.sf{--sf-paper:#eeeae2;--sf-panel:#302936;--sf-cream:#f4efe6;--sf-muted:rgba(244,239,230,.68);--sf-ink:#2a2530;--sf-dot:#d35c32;
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;display:flex;flex-direction:column;height:auto;min-height:min(72svh,760px);
+  --sf-frame:clamp(8px,1vw,14px);margin:0;padding:0 var(--sf-frame) var(--sf-frame);border:0;background:var(--sf-paper);color:var(--sf-ink);font-family:'Outfit',system-ui,sans-serif;outline:0}
+.sf *,.sf *::before,.sf *::after{box-sizing:border-box}
+/* the page's content column (same as .section-inner: 1200px wide, padded), measured against the footer's own width */
+.sf>*{--sf-col:calc(max(0px,(100cqw + 2 * var(--sf-frame) - 1200px) / 2) + clamp(28px,4.6vw,58px))}
+@media (max-width:900px){.sf>*{--sf-col:24px}}
+.sf p,.sf ul,.sf h2{margin:0;padding:0;list-style:none}
+.sf button{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.sf a{color:inherit;text-decoration:none}
+.sf :focus-visible{outline:2px solid var(--sf-dot);outline-offset:3px;border-radius:6px}
+.sf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sf-top{display:flex;align-items:flex-end;gap:24px;padding:clamp(56px,7cqw,104px) calc(var(--sf-col) - var(--sf-frame)) clamp(22px,3cqw,40px)}
+.sf-title{font:400 clamp(30px,4cqw,56px)/1.08 'Instrument Serif',Georgia,serif;letter-spacing:-.015em;color:var(--sf-ink);max-width:16ch}
+.sf-panel{position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden;overflow:clip;border-radius:clamp(14px,1.8cqw,24px);background:var(--sf-panel);color:var(--sf-cream);transform-origin:50% 100%}
+.sf-cols{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(16px,2.4cqw,36px);padding:clamp(28px,4.6cqw,64px) calc(var(--sf-col) - var(--sf-frame)) clamp(20px,3cqw,40px)}
+.sf-col{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.sf .sf-tag{display:inline-block;margin-bottom:clamp(14px,1.6cqw,22px);padding:.3em .8em .34em;border-radius:999px;background:var(--sf-cream);color:var(--sf-ink);font-size:13px;font-weight:500;line-height:1.2}
+.sf-big{font-size:clamp(20px,2.2cqw,29px);font-weight:600;line-height:1.22;letter-spacing:-.015em}
+.sf-line{display:block;overflow:hidden;overflow:clip;padding:0 .08em .08em;margin:0 -.08em -.08em}
+.sf-line>*{display:inline-block}
+.sf-big a,.sf-big button{position:relative;transition:color .2s}
+.sf-big a::after,.sf-big button::after{content:'';position:absolute;left:0;right:0;bottom:-.02em;height:.07em;border-radius:1em;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.sf-big a:hover::after,.sf-big button:hover::after,.sf-big a:focus-visible::after,.sf-big button:focus-visible::after{transform:scaleX(1);transform-origin:0 50%}
+.sf-arr{display:inline-block;color:#ff9b6f;transition:transform .3s}.sf-big a:hover .sf-arr{transform:translate(2px,-2px)}
+.sf-copy{display:inline-grid!important}
+.sf-copy>span{grid-area:1/1;transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .3s}
+.sf-copy .sf-done{transform:translateY(105%);opacity:0;color:#ffb48f}
+.sf-copy.is-copied .sf-addr{transform:translateY(-105%);opacity:0}
+.sf-copy.is-copied .sf-done{transform:none;opacity:1}
+.sf .sf-note{margin-top:14px;max-width:30ch;font-size:13px;line-height:1.45;color:var(--sf-muted)}
+.sf-stage{position:relative;z-index:3;margin-top:auto;width:min(78%,980px);align-self:center;padding:0 clamp(8px,1cqw,14px)}
+.sf-stage-in{position:relative}
+.sf-sign{display:block;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:0!important}
+.sf-sign svg{display:block;width:100%;height:auto;overflow:visible;color:var(--sf-cream)}
+.sf-sign path{fill:none;stroke:currentColor;stroke-width:.95;stroke-linecap:round;stroke-linejoin:round}
+.sf-sign .sf-dot{stroke:var(--sf-dot);stroke-width:2.2}
+.sf .sf-copyright{position:absolute;z-index:3;left:calc(var(--sf-col) - var(--sf-frame));bottom:clamp(12px,1.4cqw,20px);font-size:12px;color:var(--sf-muted)}
+@container (max-width:760px){.sf-cols{grid-template-columns:1fr}.sf-top{flex-direction:column;align-items:flex-start}.sf-stage{width:100%}.sf .sf-copyright{position:static;margin:0 0 8px calc(var(--sf-col) - var(--sf-frame))}}
+/* the storyboard: everything above is the finished state; motion only adds the way in */
+@media (prefers-reduced-motion:no-preference){
+ .sf:not(.is-in) .sf-title,.sf:not(.is-in) .sf-tag,.sf:not(.is-in) .sf-line>*,.sf:not(.is-in) .sf-note,.sf:not(.is-in) .sf-copyright{opacity:0}
+ .sf.is-in .sf-title{animation:sfFade .8s cubic-bezier(.2,.8,.2,1) both}
+ .sf.is-in .sf-panel{animation:sfGrow 1.1s cubic-bezier(.7,0,.2,1) both}
+ .sf.is-in .sf-tag{animation:sfPop .7s cubic-bezier(.2,1.6,.3,1) both;animation-delay:calc(.45s + var(--c) * .1s)}
+ .sf.is-in .sf-line>*{animation:sfRise .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.55s + var(--c) * .1s + var(--i) * .07s)}
+ .sf.is-in .sf-note{animation:sfFade .7s ease both;animation-delay:.9s}
+ .sf.is-in .sf-copyright{animation:sfFade .7s ease both;animation-delay:3.4s}
+ .sf .sf-sign path{stroke-dasharray:var(--l,600px) calc(var(--l,600px) + 8px);stroke-dashoffset:calc(var(--l,600px) + 4px)}
+ .sf:not(.is-in) .sf-sign path{visibility:hidden}
+ .sf.is-in .sf-sign .sf-main{animation:sfWrite 1.7s 1.05s cubic-bezier(.55,.1,.35,1) both}
+ .sf.is-in .sf-sign .sf-dot{animation:sfWrite .3s 2.85s ease-out both,sfDotPop .5s 2.95s cubic-bezier(.2,1.6,.3,1) both;transform-box:fill-box;transform-origin:50% 50%}
+}
+@keyframes sfFade{from{opacity:0;transform:translateY(10px)}}
+@keyframes sfGrow{0%{clip-path:inset(30% 12% 0 12% round 80px);transform:translateY(40px)}100%{clip-path:inset(0 0 0 0 round 0);transform:none}}
+@keyframes sfPop{0%{opacity:0;transform:scale(.4) rotate(-12deg)}100%{opacity:1;transform:none}}
+@keyframes sfRise{from{opacity:1;transform:translateY(110%)}to{opacity:1;transform:none}}
+@keyframes sfWrite{0%{stroke-dashoffset:calc(var(--l,600px) + 4px);visibility:visible}100%{stroke-dashoffset:0;visibility:visible}}
+@keyframes sfDotPop{0%{transform:scale(.4)}60%{transform:scale(1.5)}100%{transform:none}}
+
+/* Stickers (sig-stickers.js): drawn in code, die-cut edge in warm white, soft shadow on the dark panel */
+.sf-stickers{position:absolute;inset:0;z-index:3;pointer-events:none}
+.sf-st{position:absolute;translate:-50% -50%;min-width:46px;touch-action:none;user-select:none;-webkit-user-select:none;pointer-events:auto}
+.sf-st-btn{display:block;width:100%;cursor:grab;rotate:calc(var(--r) + var(--tilt,0deg));transition:rotate .5s cubic-bezier(.2,1.4,.3,1)}
+.sf-st.is-drag .sf-st-btn{cursor:grabbing;transition:rotate .12s linear}
+.sf-st-slap{display:block}
+.sf-st-lift{display:block;filter:drop-shadow(0 1px .5px rgba(10,8,20,.35)) drop-shadow(0 5px 8px rgba(10,8,20,.28));transition:transform .35s cubic-bezier(.2,1.5,.3,1),filter .35s}
+.sf-st-btn:hover .sf-st-lift,.sf-st-btn:focus-visible .sf-st-lift{transform:translateY(-4%) scale(1.06);filter:drop-shadow(0 2px 1px rgba(10,8,20,.3)) drop-shadow(0 14px 16px rgba(10,8,20,.34))}
+.sf-st.is-drag .sf-st-lift{transform:translateY(-7%) scale(1.12);filter:drop-shadow(0 2px 1px rgba(10,8,20,.25)) drop-shadow(0 22px 22px rgba(10,8,20,.4))}
+.sf-st svg{display:block;width:100%;height:auto;overflow:visible}
+@container (max-width:760px){.sf-st:not(.is-small){display:none}.sf-st{min-width:54px}}
+@media (prefers-reduced-motion:no-preference){
+ .sf:not(.is-in) .sf-st-slap{opacity:0}
+ .sf.is-in .sf-st-slap{animation:sfSlap .62s var(--at) cubic-bezier(.3,1.5,.4,1) both}
+}
+@keyframes sfSlap{0%{opacity:0;transform:scale(2.1) rotate(24deg) translateY(-30%);filter:blur(1.5px)}55%{opacity:1;transform:scale(.9) rotate(-3deg);filter:none}78%{transform:scale(1.05) rotate(1deg)}100%{opacity:1;transform:none}}

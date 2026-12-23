@@ -1,0 +1,1055 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CPS Connect Design System-v3</title>
+<meta name="claude:search" content="The CPS Connect design system, version 0.4: colours, type, spacing, components and accessibility rules for a student and alumni mentoring prototype. Colour swatches, contrast tables, button states, portfolio link card, profile photo field, phone calendar list and a change log with open decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --cps-page:#F2F4F7;--cps-canvas:#F2F4F7;--cps-surface:#FFFFFF;--cps-glass:rgba(255,255,255,.80);
+  --cps-ink:#171817;--cps-muted:#626660;--cps-red:#C8102E;--cps-red-tint:#F7E7E9;--cps-red-ink:#7A0E20;
+  --cps-sage:#EEF0EA;--cps-olive:#425038;--cps-rose:#8F6359;--cps-slate:#4A4E50;--cps-drawer:#3E3E2F;
+  --cps-ok-bg:#E4F1E7;--cps-ok-ink:#1F5C37;--cps-wait-bg:#F5ECD9;--cps-wait-ink:#6B4A12;--cps-neutral-bg:#E6EAEE;
+  --cps-fill:#EEF2F6;--cps-fill-soft:#EEF2F6;--cps-fill-strong:#E6EAEE;--cps-line:#DDE1E5;--cps-outline:#8A8D88;--cps-red-dark:#A30F2B;--cps-h-s:32px;--cps-h-m:40px;--cps-h-l:48px;--cps-focus:0 0 0 2px #fff,0 0 0 4px #171817;--cps-hair:rgba(23,24,23,.07);--cps-track:#E3E6EB;--cps-track-done:#EFD3D7;
+  --cps-r-form:12px;--cps-r-card:24px;--cps-r-large:32px;--cps-r-pill:999px;
+  --cps-shadow-soft:0 1px 2px rgba(23,24,23,.04),0 6px 20px rgba(23,24,23,.04);--cps-shadow-float:0 16px 40px rgba(23,24,23,.16);
+  --cps-ease:cubic-bezier(.2,0,0,1);--cps-ease-out:cubic-bezier(0,0,0,1);
+  --cps-font:Lato,"Helvetica Neue",Arial,sans-serif;color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--cps-page)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--cps-page);color:var(--cps-ink);font:400 14px/20px var(--cps-font);-webkit-font-smoothing:antialiased}
+a{color:var(--cps-red)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--cps-ink);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:999px;z-index:99}.skip:focus{left:12px}
+.wrap{display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;max-width:1400px;margin:0 auto;padding:28px 28px 90px}
+.toc{position:sticky;top:28px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;display:flex;flex-direction:column;gap:4px;padding:18px 12px;border-radius:var(--cps-r-card);background:var(--cps-glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--cps-hair),var(--cps-shadow-soft)}
+.toc b{font-size:19px;line-height:24px;font-weight:700;letter-spacing:-.2px;padding:0 10px 10px}.toc b i{color:var(--cps-red);font-style:normal}
+.toc small{padding:0 10px 10px;color:var(--cps-muted);font-size:12px;line-height:16px}
+.toc a{display:block;padding:9px 14px;border-radius:999px;color:var(--cps-muted);font-weight:500;text-decoration:none;transition:background .18s,color .18s}
+.toc a:hover{background:var(--cps-red-tint);color:var(--cps-red)}
+.toc a[aria-current="true"]{background:#fff;color:var(--cps-red);font-weight:700;box-shadow:0 0 0 1px var(--cps-hair)}
+main{min-width:0;display:flex;flex-direction:column;gap:28px}
+.hero{padding:40px;border-radius:var(--cps-r-large);background:var(--cps-ink);color:#fff;position:relative;overflow:hidden}
+.hero h1{margin:8px 0 12px;font-size:44px;line-height:50px;font-weight:500;letter-spacing:-.8px}
+.hero p{margin:0;max-width:62ch;color:rgba(255,255,255,.88);font-size:16px;line-height:26px}
+.hero .eyebrow{color:#fff;opacity:.8}
+.hero__row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip2{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12px;font-weight:700}
+.eyebrow{display:block;font-size:11px;line-height:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--cps-red)}
+.panel{padding:32px;border-radius:var(--cps-r-card);background:var(--cps-glass);-webkit-backdrop-filter:blur(14px) saturate(1.05);backdrop-filter:blur(14px) saturate(1.05);box-shadow:0 0 0 1px var(--cps-hair),var(--cps-shadow-soft)}
+.panel>h2{margin:6px 0 6px;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.4px}
+.panel>.lead{margin:0 0 24px;color:var(--cps-muted);max-width:70ch;font-size:15px;line-height:24px}
+h3{margin:28px 0 10px;font-size:17px;line-height:24px;font-weight:700}
+h3:first-of-type{margin-top:8px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tile{padding:20px;border-radius:var(--cps-r-card);background:#fff;box-shadow:0 0 0 1px var(--cps-hair)}
+.tile h4{margin:0 0 6px;font-size:15px;line-height:22px}.tile p{margin:0;color:var(--cps-muted)}
+.stage{padding:24px;border-radius:var(--cps-r-card);background:var(--cps-canvas);box-shadow:inset 0 0 0 1px var(--cps-hair);display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.stage--col{flex-direction:column;align-items:stretch}
+.stage--dark{background:var(--cps-ink)}
+.cap{margin:10px 0 0;color:var(--cps-muted);font-size:12px;line-height:18px}
+.status{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.s-conf{background:var(--cps-ok-bg);color:var(--cps-ok-ink)}.s-prop{background:var(--cps-neutral-bg);color:var(--cps-ink)}.s-val{background:var(--cps-wait-bg);color:var(--cps-wait-ink)}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:20px}
+th{text-align:left;padding:10px 12px;color:var(--cps-muted);font-weight:500;font-size:12px;border-bottom:1px solid var(--cps-hair)}
+td{padding:11px 12px;border-bottom:1px solid var(--cps-hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto;border-radius:var(--cps-r-card);background:#fff;box-shadow:0 0 0 1px var(--cps-hair);padding:6px 10px}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--cps-fill);padding:2px 6px;border-radius:6px}
+pre{margin:0;padding:20px;border-radius:var(--cps-r-form);background:var(--cps-ink);color:#EDEBE6;font:12px/20px ui-monospace,Menlo,Consolas,monospace;overflow:auto}
+.pre{position:relative}.copy{position:absolute;top:12px;right:12px;height:32px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.28)}
+/* swatches */
+.sw{display:flex;flex-direction:column;border-radius:var(--cps-r-card);background:#fff;box-shadow:0 0 0 1px var(--cps-hair);overflow:hidden;text-align:left;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.sw:hover{box-shadow:0 0 0 1px rgba(23,24,23,.18),var(--cps-shadow-soft)}
+.sw__c{height:84px;display:flex;align-items:flex-end;padding:10px 12px;font-size:12px;font-weight:700}
+.sw__t{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}.sw__t b{font-size:13px}.sw__t span{color:var(--cps-muted);font-size:12px;line-height:16px}
+/* type */
+.trow{display:grid;grid-template-columns:150px minmax(0,1fr) 200px;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--cps-hair)}
+.trow:last-child{border-bottom:0}.trow small{color:var(--cps-muted);font-size:12px;line-height:16px}
+/* spacing + shape */
+.bars{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}.bar{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--cps-muted)}.bar i{display:block;background:var(--cps-olive);border-radius:4px}
+.shape{display:grid;place-items:center;width:100%;height:96px;background:#fff;box-shadow:0 0 0 1px var(--cps-hair);font-weight:700;font-size:13px}
+/* ---------- components (demo) ---------- */
+.c-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border:0;border-radius:999px;background:#C8102E;color:#fff;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .18s var(--cps-ease),box-shadow .18s}
+.c-btn:hover{background:#A30F2B}.c-btn.is-focus{outline:3px solid var(--cps-ink);outline-offset:2px}
+.c-btn--tonal{background:var(--cps-fill);color:var(--cps-ink)}.c-btn--tonal:hover{background:#E6EAEE}
+.c-btn--text{background:transparent;color:var(--cps-red);padding:0 12px}.c-btn--text:hover{background:var(--cps-red-tint)}
+.c-btn--warm{background:var(--cps-wait-bg);color:var(--cps-wait-ink)}
+.c-btn--white{background:#fff;color:var(--cps-ink)}
+.c-btn[disabled],.c-btn.is-disabled{background:#EEF2F6;color:#626660;cursor:not-allowed}
+.c-btn--sm{min-height:34px;padding:0 16px;font-size:12px}.c-btn--lg{min-height:54px;padding:0 32px;font-size:15px}
+.c-ico{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--cps-ink);box-shadow:inset 0 0 0 1px #EEECEA}
+.c-ico--dark{background:var(--cps-ink);color:#fff;box-shadow:none}
+.ms{display:inline-block;width:1em;height:1em;overflow:hidden;visibility:hidden;font-family:"Material Symbols Outlined";font-weight:400;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24}
+.ms.fill{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.pill2{display:inline-flex;align-items:center;justify-content:center;min-width:102px;height:30px;padding:0 12px;border-radius:999px;font-size:11px;font-weight:600}
+.p-ok{background:var(--cps-ok-bg);color:var(--cps-ok-ink)}.p-wait{background:var(--cps-wait-bg);color:var(--cps-wait-ink)}.p-neutral{background:var(--cps-neutral-bg);color:var(--cps-ink)}.p-red{background:var(--cps-red-tint);color:var(--cps-red-ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #DDD9D2;color:var(--cps-muted);font-size:13px;font-weight:500}
+.chip.on{background:var(--cps-red-tint);color:var(--cps-red-ink);box-shadow:none}
+.dpill{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;font-weight:600;color:#fff}
+.sample{display:inline-flex;height:20px;align-items:center;padding:0 8px;border-radius:999px;background:var(--cps-red-tint);color:var(--cps-red-ink);font-size:11px;font-weight:700}
+.surface{padding:22px 24px;border-radius:var(--cps-r-card);background:var(--cps-glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--cps-hair),var(--cps-shadow-soft)}
+.surface h4{margin:0 0 4px;font-size:19px;line-height:26px;font-weight:700;letter-spacing:-.2px}.surface p{margin:0;color:var(--cps-muted)}
+.dcard{--g:var(--cps-olive);position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:22px;min-height:214px;padding:16px 24px;border-radius:var(--cps-r-large);background:var(--g);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 4px 16px rgba(23,24,23,.06);width:100%;max-width:520px}
+.dcard.rose{--g:var(--cps-rose)}.dcard.slate{--g:var(--cps-slate)}.dcard.sel{box-shadow:0 0 0 2px var(--cps-red)}
+.dcard__ph{width:130px;height:175px;border-radius:20px;overflow:hidden;background:#5B6060}.dcard__ph svg{width:100%;height:100%;display:block}
+.dcard h5{margin:6px 0 0;font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.2px}
+.dcard .role{font-size:13px;line-height:20px}
+.dcard .lab{margin-top:14px;font-size:11px;line-height:14px;letter-spacing:.06em;text-transform:uppercase}
+.dcard .why{margin:6px 0 10px;font-size:14px;line-height:22px;font-weight:500}
+.dcard__ph{position:relative}
+.dcard .sv{position:absolute;top:18px;right:20px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:rgba(23,24,23,.5);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+.dcard .sv[aria-pressed="true"]{background:#fff;color:var(--cps-ink)}
+.dcard .prog{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;max-width:calc(100% - 16px);padding:4px 10px 4px 8px;border-radius:999px;background:rgba(23,24,23,.62);font-size:11px;line-height:16px;font-weight:700}
+.dcard .prog .ms{font-size:14px}.dcard .prog span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dcard .stat{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px}.dcard .stat i{width:8px;height:8px;border-radius:50%;background:#7BE495}
+.dcard .act{display:flex;align-items:center;gap:10px;margin-top:12px}
+.dcard .dx{display:grid;place-items:center;flex:none;width:40px;height:40px;border:0;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);color:#fff;cursor:pointer}
+.dcard .dv{flex:0 1 190px;min-width:0;height:40px;padding:0 20px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);color:#fff;font:700 13px/1 var(--cps-font);cursor:pointer}
+.dcard .dx:hover,.dcard .dv:hover{background:rgba(255,255,255,.16)}
+.dcard h5{padding-right:52px}
+.ph-tile{position:relative;width:200px;height:120px;border-radius:20px;background:var(--cps-olive);display:flex;align-items:center;justify-content:center;gap:12px;color:#fff}
+.ph-tile .sv,.ph-tile .dx{position:static;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;color:#fff}
+.ph-tile .sv{background:rgba(23,24,23,.5)}.ph-tile .sv.on{background:#fff;color:var(--cps-ink)}.ph-tile .dx{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.rrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px #EEEBE6;text-align:left}
+.rrow.acc{background:var(--cps-fill-soft);box-shadow:none}
+.rrow .av{width:40px;height:40px;border-radius:50%;background:#5B6060;flex:none;display:grid;place-items:center;color:#fff}
+.rrow .t{flex:1;min-width:0}.rrow .t b{display:block;font-size:14px;line-height:20px}.rrow .t span{font-size:12px;line-height:16px;color:var(--cps-muted)}
+.steps{display:flex;list-style:none;margin:0;padding:0;width:100%}
+.steps li{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--cps-muted);text-align:center}
+.steps li+li::before{content:"";position:absolute;top:11px;right:50%;left:-50%;height:2px;background:#D9D6D0}
+.steps li.done+li::before,.steps li.cur::before{background:var(--cps-red)}
+.steps .n{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #8A8D88;display:grid;place-items:center;color:#fff}
+.steps .n .ms{font-size:16px}
+.steps .done .n{background:#3E4A3A;box-shadow:none}.steps .cur .n{background:var(--cps-red);box-shadow:none}
+.steps .done{color:var(--cps-ink)}.steps .cur{color:var(--cps-red);font-weight:700}
+.track{position:relative;padding:0 0 26px;width:100%}.track .bar{height:14px;border-radius:7px;background:var(--cps-track);overflow:hidden}.track .bar i{display:block;height:100%;background:var(--cps-track-done);border-radius:7px}
+.cal{width:100%;max-width:300px}.cal .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.cal .h b{font-size:17px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;gap:2px 0}.cal .dow{font-size:11px;line-height:26px;color:var(--cps-muted)}
+.cal .d{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:12px;position:relative}
+.cal .d.today{background:var(--cps-fill)}.cal .d.has{background:var(--cps-red);color:#fff;font-weight:700}.cal .d.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cps-red)}.cal .d.open::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--cps-red)}
+.ev{position:relative;margin-top:12px;padding:12px 14px 12px 20px;border-radius:16px;background:var(--cps-fill-soft)}.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--cps-red)}
+.ev small{display:block;color:var(--cps-red);font-weight:700;font-size:11px}.ev b{display:block;font-size:15px}
+.fld{position:relative;width:100%;max-width:340px}.fld input,.fld textarea,.fld select{width:100%;min-height:56px;padding:20px 16px 6px;border:0;border-radius:var(--cps-r-form);background:#fff;font:400 15px/22px var(--cps-font);color:var(--cps-ink);box-shadow:inset 0 0 0 1px #8A8D88}
+.fld textarea{min-height:100px;resize:vertical}.fld input:hover{box-shadow:inset 0 0 0 1px var(--cps-ink)}.fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cps-red)}
+.fld label{position:absolute;left:16px;top:8px;font-size:11px;line-height:14px;color:var(--cps-muted);pointer-events:none}
+.fld.err input{box-shadow:inset 0 0 0 2px #B3261E}.fld.err label{color:#B3261E}.fld .help{margin:4px 16px 0;font-size:12px;line-height:16px;color:var(--cps-muted)}.fld.err .help{color:#B3261E}
+.rail{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0;width:82px;border-radius:32px 0 0 32px;background:#EEECE8;box-shadow:inset -1px 0 0 #EAE9E4}
+.rail .logo{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--cps-ink);color:#fff;font-weight:700;font-size:22px}
+.rail .it{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:17px;color:var(--cps-muted)}.rail .it.on{background:#fff;color:var(--cps-red);box-shadow:0 1px 2px rgba(23,23,23,.05),0 0 0 1px var(--cps-hair)}.rail .it.on::before{content:"";position:absolute;left:-14px;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--cps-red)}
+.rail .bd{position:absolute;top:8px;right:8px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--cps-red);color:#fff;font-size:10px;line-height:16px;font-weight:700;text-align:center}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%}
+.topbar .q{display:flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #EEECEA;color:var(--cps-muted);font-size:12px;min-width:200px}
+.topbar .ck{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 10px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #EEECEA;font-weight:700;font-size:13px}.topbar .ck i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cps-ok-bg);color:var(--cps-ok-ink)}
+.bnav{display:flex;justify-content:space-around;width:100%;max-width:340px;padding:8px 6px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--cps-hair)}.bnav span{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:600;color:var(--cps-muted);gap:2px;flex:1}.bnav .on{color:var(--cps-red)}
+.dlg{width:100%;max-width:560px;padding:32px;border-radius:var(--cps-r-large);background:#fff;box-shadow:var(--cps-shadow-float)}
+.dlg h4{margin:6px 0 14px;font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.4px}
+.drw{width:100%;max-width:380px;padding:24px;border-radius:var(--cps-r-large);background:var(--cps-drawer);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),var(--cps-shadow-float);display:flex;flex-direction:column;gap:14px}
+.drw .box{padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.1)}.drw .box small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.78}.drw .box b{font-size:15px}
+.drw .chips{display:flex;gap:8px;flex-wrap:wrap}.drw .chips span{height:34px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12px;font-weight:600}
+.toast{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 18px;border-radius:14px;background:var(--cps-ink);color:#fff;font-size:14px;box-shadow:var(--cps-shadow-float)}
+.banner{display:flex;gap:12px;align-items:flex-start;width:100%;padding:16px 18px;border-radius:16px;background:var(--cps-fill-soft);box-shadow:inset 0 0 0 1px var(--cps-hair)}.banner b{display:block}
+.empty{width:100%;padding:28px;border-radius:var(--cps-r-card);background:#fff;box-shadow:0 0 0 1px var(--cps-hair);text-align:center}.empty .ms{font-size:36px;color:var(--cps-muted)}
+.hfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--cps-muted)}.hfoot b{color:var(--cps-ink)}
+.frame{display:grid;grid-template-columns:44px minmax(0,1fr) 78px;grid-template-rows:26px 1fr 1fr 40px;gap:8px;height:300px;padding:12px;border-radius:var(--cps-r-large);background:var(--cps-canvas);box-shadow:inset 0 0 0 1px var(--cps-hair)}
+.frame div{border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--cps-muted);background:#fff;box-shadow:0 0 0 1px var(--cps-hair)}
+.frame .r{grid-row:1/-1;background:var(--cps-page)}.frame .tb{grid-column:2/4}.frame .cl{grid-column:3;grid-row:2/4}.frame .ft{grid-column:2}
+.do,.dont{padding:18px 20px;border-radius:var(--cps-r-card);background:#fff;box-shadow:0 0 0 1px var(--cps-hair)}.do h4,.dont h4{margin:0 0 8px;font-size:14px}.do h4{color:var(--cps-ok-ink)}.dont h4{color:#B3261E}.do ul,.dont ul{margin:0;padding-left:18px;color:var(--cps-ink)}.do li,.dont li{margin:4px 0}
+.ok{color:var(--cps-ok-ink);font-weight:700}.bad{color:#B3261E;font-weight:700}.warn{color:var(--cps-wait-ink);font-weight:700}
+.sw-note{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(23,24,23,.2)}
+footer{color:var(--cps-muted);font-size:12px;line-height:18px;padding:0 8px}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.trow{grid-template-columns:1fr}}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);padding:16px 16px 80px}.toc{position:sticky;top:8px;z-index:20;flex-direction:row;overflow-x:auto;max-height:none;padding:8px;gap:4px;border-radius:999px}.toc b,.toc small{display:none}.toc a{white-space:nowrap;padding:8px 14px}.hero{padding:28px}.hero h1{font-size:34px;line-height:40px}.panel{padding:22px}.g2,.g3{grid-template-columns:minmax(0,1fr)}.dcard{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:14px}.dcard__ph{width:104px;height:150px}}
+@media (max-width:520px){.g4,.g6{grid-template-columns:minmax(0,1fr)}.sw__c{height:64px}}
+
+.ms-ready .ms{visibility:visible}
+
+.c-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.c-tab{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--cps-outline);color:var(--cps-muted);font:700 14px/20px var(--cps-font);cursor:pointer}
+.c-tab i{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--cps-fill);font-style:normal;font-size:11px;font-weight:500}
+.c-tab.on{background:var(--cps-ink);color:#fff;box-shadow:none}.c-tab.on i{background:rgba(255,255,255,.2);color:#fff}
+.c-tab:hover:not(.on){background:var(--cps-red-tint);color:var(--cps-red)}
+
+.c-srow{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px #E9E6E0}
+.c-srow.sel{box-shadow:inset 0 0 0 2px var(--cps-red)}
+.c-srow .av{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;color:#fff;font-weight:700;font-size:16px}
+.c-srow .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.c-srow .t b{font-size:15px;line-height:22px}.c-srow .t span{font-size:13px;line-height:20px}.c-srow .t small{font-size:11px;line-height:16px;color:var(--cps-muted)}
+.c-srow .ms{color:var(--cps-muted)}
+.c-sp{display:inline-flex;align-self:flex-start;align-items:center;height:22px;margin-top:4px;padding:0 10px;border-radius:999px;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.c-sp.ok{background:var(--cps-ok-bg);color:var(--cps-ok-ink)}
+.c-chks{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+.c-chk{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 6px;border-radius:12px;font-size:14px}
+.c-chk i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #8A8D88;color:#fff;font-style:normal}
+.c-chk.on i{background:#3E4A3A;box-shadow:none}.c-chk i .ms{font-size:14px}
+
+.dcard{background:var(--cps-sage);color:var(--cps-ink);box-shadow:inset 0 0 0 1px rgba(23,24,23,.06),0 2px 10px rgba(23,24,23,.04)}
+.dcard.sel{box-shadow:0 0 0 2px var(--cps-red)}
+.dcard .role,.dcard .lab{color:var(--cps-muted)}
+.dcard .stat i{background:#2E7D4F}
+.dcard .dpill{background:#fff;color:var(--cps-ink);box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)}
+.dcard .sv{background:#fff;color:var(--cps-ink);box-shadow:inset 0 0 0 1px rgba(23,24,23,.1);-webkit-backdrop-filter:none;backdrop-filter:none}
+.dcard .sv[aria-pressed="true"]{background:var(--cps-ink);color:#fff;box-shadow:none}
+.dcard .dx,.dcard .dv{color:var(--cps-ink);box-shadow:inset 0 0 0 1.5px rgba(23,24,23,.35)}
+.dcard .dx:hover,.dcard .dv:hover{background:rgba(23,24,23,.06)}
+.dcard__ph{background:#D9DDD3;align-self:stretch;height:auto;min-height:175px;position:relative}
+.dcard__ph svg{position:absolute;inset:0}
+.dcard.req{background:var(--cps-olive);color:#fff}.dcard.req.rose{background:var(--cps-rose)}
+.dcard.req .role,.dcard.req .lab{color:#fff}
+.dreq{display:flex;gap:12px;align-items:center;margin-top:10px}.dreq b{display:inline-flex;height:44px;align-items:center;padding:0 24px;border-radius:999px;background:#fff;color:var(--cps-ink);font-size:13px}
+
+.status{height:22px;font-size:11px;font-weight:500}
+.pill2{min-width:88px;height:24px;font-size:11px;font-weight:500}
+.c-sp{height:20px;font-size:10px;font-weight:500;letter-spacing:.06em}
+.chip{height:30px;padding:0 14px;font-size:12px;font-weight:500}
+.dpill{height:26px;padding:0 12px;font-size:11px;font-weight:500}
+.sample{font-size:10px;font-weight:500}
+.eyebrow{font-size:10px;font-weight:500;letter-spacing:.08em}
+.dcard h5{font-weight:500}.dcard .lab{font-size:10px;font-weight:500;letter-spacing:.08em}.dcard .why{font-weight:400}
+.dcard .prog{font-size:10px;font-weight:500}
+.c-srow .t b{font-weight:500}.c-tab{font-weight:500}.c-tab i{font-weight:500}
+.rrow .t b{font-weight:500}
+
+.prog{color:#fff}
+.warn{color:var(--cps-wait-ink);font-weight:700}.bad{color:#601410;font-weight:700}
+.c-btn{min-height:var(--cps-h-m)}.c-btn--sm{min-height:var(--cps-h-s)}.c-btn--lg{min-height:var(--cps-h-l)}
+.c-btn:active:not([disabled]){transform:scale(.98)}
+.c-btn--tonal,.c-btn--outline{background:#fff;color:var(--cps-ink);box-shadow:inset 0 0 0 1.5px var(--cps-outline)}
+.c-btn--tonal:hover,.c-btn--outline:hover{background:var(--cps-fill);box-shadow:inset 0 0 0 1px var(--cps-ink)}
+.c-btn--tonal:active,.c-btn--outline:active{background:var(--cps-fill-strong)}
+.c-btn--red{background:var(--cps-red);color:#fff}.c-btn--red:hover{background:var(--cps-red-dark)}
+.c-btn.is-hover{background:#A30F2B}.c-btn--outline.is-hover{background:var(--cps-fill);box-shadow:inset 0 0 0 1px var(--cps-ink)}
+.c-btn.is-active{transform:scale(.98);background:#8F0B21}.c-btn--outline.is-active{background:var(--cps-fill-strong)}
+.c-btn.is-focus,.c-seg button.is-focus,.c-tab.is-focus{outline:none;box-shadow:var(--cps-focus)}
+.c-btn:focus-visible,.c-seg button:focus-visible,.c-tab:focus-visible{outline:none;box-shadow:var(--cps-focus)}
+.c-btn[disabled],.c-btn.is-disabled{background:var(--cps-fill);color:var(--cps-muted);box-shadow:none}
+.c-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--cps-fill-strong)}
+.c-seg button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 18px;border-radius:999px;font:500 14px/20px var(--cps-font);color:var(--cps-muted);cursor:pointer}
+.c-seg button:hover{color:var(--cps-ink);background:rgba(255,255,255,.55)}
+.c-seg button[aria-pressed=true]{background:#fff;color:var(--cps-ink);font-weight:700;box-shadow:0 1px 3px rgba(23,24,23,.14)}
+.c-tab:hover:not(.on){background:var(--cps-fill);color:var(--cps-ink)}
+.st-grid td,.st-grid th{vertical-align:top}
+.c-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.c-steps li{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:12px;background:var(--cps-fill);font-size:13px;font-weight:500}
+.c-steps i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--cps-outline);font-style:normal;font-size:12px;font-weight:700}
+.c-steps .done i{background:#E4F1E7;color:#1F5C37;box-shadow:inset 0 0 0 2px #A8D3B4}.c-steps .cur{background:var(--cps-red-tint);color:var(--cps-red-ink);font-weight:700}.c-steps .cur i{background:var(--cps-red);box-shadow:none}
+
+/* v0.4 demos */
+.v4-plink{display:flex;flex-direction:column;width:100%;max-width:360px;border:1px solid var(--cps-line);border-radius:var(--cps-r-form);overflow:hidden;background:#fff;color:var(--cps-ink);text-decoration:none}
+.v4-thumb{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;aspect-ratio:16/7;padding:14px 16px;background:#EA4C89;color:#fff;overflow:hidden}
+.v4-thumb small{position:absolute;top:12px;left:16px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.v4-thumb b{font-size:19px;line-height:24px}.v4-thumb span{font-size:12px;opacity:.8}
+.v4-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:12px 16px 14px}.v4-row span{display:block;font-size:12px;color:var(--cps-muted)}.v4-row em{font-style:normal;font-weight:500;font-size:13px}
+.v4-photo{display:flex;align-items:center;gap:18px}.v4-photo i{flex:none;width:96px;aspect-ratio:4/5;border-radius:14px;background:#5B6060;box-shadow:0 0 0 1px var(--cps-line)}
+.v4-photo p{margin:6px 0 0;max-width:40ch;color:var(--cps-muted);font-size:12px;line-height:18px}
+.v4-agenda{width:100%;max-width:360px;display:flex;flex-direction:column;gap:8px}.v4-agenda h5{margin:8px 0 0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--cps-muted)}.v4-agenda h5.t{color:var(--cps-red)}
+.v4-it{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border-radius:var(--cps-r-form);background:#fff;box-shadow:inset 0 0 0 1px var(--cps-line)}.v4-it i{width:10px;height:10px;border-radius:50%;background:var(--cps-outline);flex:none}.v4-it.s i{background:var(--cps-red)}.v4-it b{display:block;font-size:14px;font-weight:500}.v4-it span{font-size:12px;color:var(--cps-muted)}
+.v4-sec{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cps-muted)}.v4-sec i{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--cps-fill-strong);font-style:normal;letter-spacing:0;color:var(--cps-muted)}
+
+/* v0.5 demos */
+.v5-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.v5-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border:0;border-radius:999px;font:700 14px/1 inherit;font-family:inherit;cursor:pointer}
+.v5-b--pri{background:#C8102E;color:#fff}.v5-b--sec{background:#fff;color:#171817;box-shadow:inset 0 0 0 1.5px #8A8D88}.v5-b--txt{background:none;color:#C8102E;padding:0 8px;text-decoration:underline;text-underline-offset:3px}.v5-b--dis{background:#EEF2F6;color:#626660;cursor:not-allowed}
+.v5-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#E6EAEE;width:fit-content}.v5-seg span{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:700;color:#626660}.v5-seg .on{background:#fff;color:#171817;box-shadow:0 1px 2px rgba(23,24,23,.12)}.v5-seg i{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F7E7E9;color:#7A0E20;font-size:12px}
+.v5-pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}.v5-g{background:#E4F1E7;color:#1F5C37}.v5-y{background:#F5ECD9;color:#6B4A12}.v5-p{background:#F7E7E9;color:#7A0E20}
+.v5-steps{list-style:none;margin:0;padding:0;display:flex;width:100%;max-width:560px}.v5-steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;font-size:12px;font-weight:700;color:#626660;text-align:center}.v5-steps li:not(:last-child)::after{content:"";position:absolute;top:13px;left:calc(50% + 16px);right:calc(-50% + 16px);height:2px;background:#DDE1E5}.v5-steps li.done::after{background:#A8D3B4}
+.v5-steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #8A8D88;font-size:12px;color:#626660}.v5-steps .done b{background:#E4F1E7;box-shadow:inset 0 0 0 2px #A8D3B4;color:#1F5C37}.v5-steps .cur b{background:#C8102E;color:#fff;box-shadow:0 0 0 4px #F7E7E9}.v5-steps .cur{color:#171817}.v5-steps .wait b{background:#F5ECD9;box-shadow:inset 0 0 0 2px #C9A65E;color:#6B4A12}
+.v5-scrim{position:relative;width:100%;min-height:260px;border-radius:16px;background:rgba(23,24,23,.45);display:grid;place-items:center;padding:20px}.v5-dlg{width:min(100%,520px);background:#fff;border-radius:24px;padding:20px 24px;box-shadow:0 12px 40px rgba(23,24,23,.25)}.v5-dlg h4{margin:0 0 4px;font-size:18px}.v5-dlg p{margin:0 0 16px;font-size:14px;color:#626660}.v5-dlg footer{display:flex;gap:12px;align-items:center;justify-content:flex-end;border-top:1px solid #DDE1E5;padding-top:14px;margin-top:4px}
+.v5-two{display:grid;grid-template-columns:1fr 1.2fr;gap:0;width:min(100%,640px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 12px 40px rgba(23,24,23,.25)}.v5-two>div{padding:18px 20px;font-size:13px}.v5-two>div+div{border-left:1px solid #DDE1E5;background:#FAFBFC}.v5-two b{display:block;font-size:14px;margin-bottom:8px}.v5-two .r{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;margin-bottom:6px;background:#EEF2F6}.v5-two .r.on{background:#fff;box-shadow:inset 0 0 0 2px #171817}
+.v5-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:400;color:#626660;text-decoration:none;line-height:20px}.v5-back:hover{color:#101920;text-decoration:underline;text-underline-offset:3px}.v5-bc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;font-size:13px;color:#626660}.v5-bc li+li::before{content:"›";margin-right:8px;color:#8A8D88}.v5-bc b{color:#101920}.v5-back svg{flex:none;display:block}
+@media(max-width:640px){.v5-two{grid-template-columns:1fr}.v5-two>div+div{border-left:0;border-top:1px solid #DDE1E5}}
+@media(max-width:900px){html,body{overflow-x:hidden}.toc{max-width:100vw;overflow-x:auto}}
+.hist{opacity:.92}.hist .stage{filter:grayscale(.6)}
+.c-btn--outline:hover,.c-btn--outline.is-hover{background:#EEF2F6!important}.c-btn--outline.is-active{background:#E6EAEE!important}.c-btn--text:hover{background:var(--cps-red-tint)!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#principles">Skip to content</a>
+<div class="wrap">
+<nav class="toc" aria-label="Design system sections">
+<b><i>CPS</i>Connect</b><small>Design system v0.9<br>Dec 9, 2026</small>
+<a href="#principles">Principles</a><a href="#color">Color</a><a href="#type">Typography</a><a href="#space">Space and shape</a><a href="#texture">Texture and motion</a><a href="#icons">Icons</a><a href="#layout">Layout</a><a href="#v09">New in v0.9</a><a href="#v08">v0.8</a><a href="#v07">v0.7</a><a href="#v05">v0.5–0.6</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#content">Content</a><a href="#dark">Dark mode</a><a href="#header">Header and search</a><a href="#a11y">Accessibility</a><a href="#governance">Governance</a><a href="#tokens">Tokens</a><a href="#history">History</a>
+</nav>
+<main>
+<header class="hero">
+<span class="eyebrow">Design system · v0.9 · WCAG 2.2 AA, measured</span>
+<h1>CPS Connect Design System</h1>
+<p>A calm, light system for one job: helping a CPS student find an alum, send one focused request and book one 30-minute session. The latest prototype is the reference: when this document and the prototype differ, the version that is clearer and easier to use wins, and this document is updated to match.</p>
+<div class="hero__row"><span class="chip2">Lato + Material Symbols</span><span class="chip2">Cool gray + white</span><span class="chip2">WCAG 2.2 AA, measured</span><span class="chip2">CPS Red for brand only</span><span class="chip2">No scores, ranks or streaks</span></div>
+</header>
+
+<section class="panel" id="principles" aria-labelledby="h-principles">
+<span class="eyebrow">Foundations</span><h2 id="h-principles">Principles</h2>
+<p class="lead">Six rules we use to settle design arguments. When a screen breaks one of them, the screen is wrong.</p>
+<div class="grid g3">
+<div class="tile"><h4>1. One next step</h4><p>Each screen has one primary action, a CPS Red pill. Everything else is quiet.</p></div>
+<div class="tile"><h4>2. Private by default</h4><p>Emails are never shown. Check-ins and thank-you notes are visible only to their author or recipient.</p></div>
+<div class="tile"><h4>3. No scores, ranks or streaks</h4><p>No ratings, reputation, leaderboards, points or streaks. Alumni are never compared with each other.</p></div>
+<div class="tile"><h4>4. Honest data</h4><p>Anything that does not come from research or a real record is labelled <span class="sample">Sample</span> or “needs validation”.</p></div>
+<div class="tile"><h4>5. Calm and light</h4><p>Cool neutrals, hairline borders, soft depth. Colour means brand or state, never decoration.</p></div>
+<div class="tile"><h4>6. Show who and why</h4><p>A person card shows a face, a role and one reason. It never shows a number that ranks the person.</p></div>
+</div>
+<h3>Status of each decision</h3>
+<p class="cap" style="margin:0 0 10px">Every section is tagged so nobody mistakes a draft for an agreed rule.</p>
+<div class="stage"><span class="status s-conf">Confirmed</span><span>Taken from the approved design or the project brief</span><span class="status s-prop">Proposed</span><span>Our recommendation, not yet reviewed</span><span class="status s-val">Needs validation</span><span>Depends on research, a decision or a license</span></div>
+</section>
+
+<section class="panel" id="color" aria-labelledby="h-color">
+<span class="eyebrow">Foundations · <span class="status s-conf">Confirmed</span></span><h2 id="h-color">Color</h2>
+<p class="lead">Brand, ink and status colours come from the approved design. In v0.2 the neutrals move from warm to cool gray, keeping the same lightness, so every contrast ratio stays within 0.1 of v0.1. Click any swatch to copy its hex value. Cool gray is the page, white is the content, black is the action, red is the brand.</p>
+<h3>Surfaces</h3><div class="grid g4"><button type="button" class="sw" data-copy="#F2F4F7" aria-label="Copy Page #F2F4F7"><span class="sw__c" style="background:#F2F4F7;color:#171817;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#F2F4F7</span><span class="sw__t"><b>Page</b><span class="mono" style="background:none;padding:0">--cps-page</span><span>App background, behind every card (cool gray-white). Replaces warm #EEECE8 / #F7F6F3</span></span></button><button type="button" class="sw" data-copy="#FFFFFF" aria-label="Copy Surface #FFFFFF"><span class="sw__c" style="background:#FFFFFF;color:#171817;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#FFFFFF</span><span class="sw__t"><b>Surface</b><span class="mono" style="background:none;padding:0">--cps-surface</span><span>Cards, dialogs, form fields</span></span></button><button type="button" class="sw" data-copy="#EEF2F6" aria-label="Copy Fill #EEF2F6"><span class="sw__c" style="background:#EEF2F6;color:#171817;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#EEF2F6</span><span class="sw__t"><b>Fill</b><span class="mono" style="background:none;padding:0">--cps-fill</span><span>Hover on quiet controls, inactive steps, soft rows</span></span></button><button type="button" class="sw" data-copy="#E6EAEE" aria-label="Copy Fill strong #E6EAEE"><span class="sw__c" style="background:#E6EAEE;color:#171817;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#E6EAEE</span><span class="sw__t"><b>Fill strong</b><span class="mono" style="background:none;padding:0">--cps-fill-strong</span><span>Segmented-control track, pressed state, count badges</span></span></button></div><h3>Ink</h3><div class="grid g4"><button type="button" class="sw" data-copy="#171817" aria-label="Copy Ink #171817"><span class="sw__c" style="background:#171817;color:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#171817</span><span class="sw__t"><b>Ink</b><span class="mono" style="background:none;padding:0">--cps-ink</span><span>Text, primary button, focus ring</span></span></button><button type="button" class="sw" data-copy="#626660" aria-label="Copy Muted #626660"><span class="sw__c" style="background:#626660;color:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#626660</span><span class="sw__t"><b>Muted</b><span class="mono" style="background:none;padding:0">--cps-muted</span><span>Secondary text, inactive labels and icons</span></span></button></div><h3>Brand</h3><div class="grid g4"><button type="button" class="sw" data-copy="#C8102E" aria-label="Copy CPS Red #C8102E"><span class="sw__c" style="background:#C8102E;color:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#C8102E</span><span class="sw__t"><b>CPS Red</b><span class="mono" style="background:none;padding:0">--cps-red</span><span>Links, active nav, current step, badges. Never a large fill</span></span></button><button type="button" class="sw" data-copy="#A30F2B" aria-label="Copy Red dark #A30F2B"><span class="sw__c" style="background:#A30F2B;color:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#A30F2B</span><span class="sw__t"><b>Red dark</b><span class="mono" style="background:none;padding:0">--cps-red-dark</span><span>Hover on red buttons</span></span></button><button type="button" class="sw" data-copy="#F7E7E9" aria-label="Copy Red tint #F7E7E9"><span class="sw__c" style="background:#F7E7E9;color:#7A0E20;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#F7E7E9</span><span class="sw__t"><b>Red tint</b><span class="mono" style="background:none;padding:0">--cps-red-tint</span><span>Selected chip, date block, current step, Sample tag</span></span></button><button type="button" class="sw" data-copy="#7A0E20" aria-label="Copy Red ink #7A0E20"><span class="sw__c" style="background:#7A0E20;color:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#7A0E20</span><span class="sw__t"><b>Red ink</b><span class="mono" style="background:none;padding:0">--cps-red-ink</span><span>Text on red tint</span></span></button></div><h3>Person cards</h3><div class="grid g4"><button type="button" class="sw" data-copy="#EEF0EA" aria-label="Copy Sage #EEF0EA"><span class="sw__c" style="background:#EEF0EA;color:#171817;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#EEF0EA</span><span class="sw__t"><b>Sage</b><span class="mono" style="background:none;padding:0">--cps-sage</span><span>Student-facing person cards. One colour for all</span></span></button><button type="button" class="sw" data-copy="#425038" aria-label="Copy Olive #425038"><span class="sw__c" style="background:#425038;color:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#425038</span><span class="sw__t"><b>Olive</b><span class="mono" style="background:none;padding:0">--cps-olive</span><span>Alum view: student request card</span></span></button><button type="button" class="sw" data-copy="#8F6359" aria-label="Copy Rose #8F6359"><span class="sw__c" style="background:#8F6359;color:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#8F6359</span><span class="sw__t"><b>Rose</b><span class="mono" style="background:none;padding:0">--cps-rose</span><span>Alum view: student request card. Darkened from #A7796F so white text passes</span></span></button><button type="button" class="sw" data-copy="#4A4E50" aria-label="Copy Slate #4A4E50"><span class="sw__c" style="background:#4A4E50;color:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#4A4E50</span><span class="sw__t"><b>Slate</b><span class="mono" style="background:none;padding:0">--cps-slate</span><span>Spare card colour (Proposed)</span></span></button></div><h3>Status</h3><div class="grid g4"><button type="button" class="sw" data-copy="#E4F1E7" aria-label="Copy Accepted bg #E4F1E7"><span class="sw__c" style="background:#E4F1E7;color:#1F5C37;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#E4F1E7</span><span class="sw__t"><b>Accepted bg</b><span class="mono" style="background:none;padding:0">--cps-ok-bg</span><span>Accepted, completed</span></span></button><button type="button" class="sw" data-copy="#1F5C37" aria-label="Copy Accepted ink #1F5C37"><span class="sw__c" style="background:#1F5C37;color:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#1F5C37</span><span class="sw__t"><b>Accepted ink</b><span class="mono" style="background:none;padding:0">--cps-ok-ink</span><span>Text on green tint</span></span></button><button type="button" class="sw" data-copy="#F5ECD9" aria-label="Copy Waiting bg #F5ECD9"><span class="sw__c" style="background:#F5ECD9;color:#6B4A12;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#F5ECD9</span><span class="sw__t"><b>Waiting bg</b><span class="mono" style="background:none;padding:0">--cps-wait-bg</span><span>Waiting, needs validation</span></span></button><button type="button" class="sw" data-copy="#6B4A12" aria-label="Copy Waiting ink #6B4A12"><span class="sw__c" style="background:#6B4A12;color:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#6B4A12</span><span class="sw__t"><b>Waiting ink</b><span class="mono" style="background:none;padding:0">--cps-wait-ink</span><span>Text on amber tint</span></span></button><button type="button" class="sw" data-copy="#E6EAEE" aria-label="Copy Neutral bg #E6EAEE"><span class="sw__c" style="background:#E6EAEE;color:#171817;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#E6EAEE</span><span class="sw__t"><b>Neutral bg</b><span class="mono" style="background:none;padding:0">--cps-neutral-bg</span><span>Booked, declined, closed</span></span></button></div><h3>Lines, outlines and tracks</h3><div class="grid g4"><button type="button" class="sw" data-copy="rgba(23,24,23,.07)" aria-label="Copy Hairline rgba(23,24,23,.07)"><span class="sw__c" style="background:rgba(23,24,23,.07);color:#171817;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">rgba(23,24,23,.07)</span><span class="sw__t"><b>Hairline</b><span class="mono" style="background:none;padding:0">--cps-hair</span><span>1px card edge. Decorative only</span></span></button><button type="button" class="sw" data-copy="#DDE1E5" aria-label="Copy Line #DDE1E5"><span class="sw__c" style="background:#DDE1E5;color:#171817;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#DDE1E5</span><span class="sw__t"><b>Line</b><span class="mono" style="background:none;padding:0">--cps-line</span><span>Dividers inside cards. Decorative only, never behind text</span></span></button><button type="button" class="sw" data-copy="#8A8D88" aria-label="Copy Outline #8A8D88"><span class="sw__c" style="background:#8A8D88;color:#171817;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#8A8D88</span><span class="sw__t"><b>Outline</b><span class="mono" style="background:none;padding:0">--cps-outline</span><span>Boundary of any control that needs one (3.36 : 1). Never text</span></span></button><button type="button" class="sw" data-copy="#E3E6EB" aria-label="Copy Track #E3E6EB"><span class="sw__c" style="background:#E3E6EB;color:#171817;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#E3E6EB</span><span class="sw__t"><b>Track</b><span class="mono" style="background:none;padding:0">--cps-track</span><span>Progress track (remaining)</span></span></button><button type="button" class="sw" data-copy="#EFD3D7" aria-label="Copy Track done #EFD3D7"><span class="sw__c" style="background:#EFD3D7;color:#171817;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)">#EFD3D7</span><span class="sw__t"><b>Track done</b><span class="mono" style="background:none;padding:0">--cps-track-done</span><span>Progress track (done)</span></span></button></div>
+<h3>How colour is used</h3>
+<div class="grid g2">
+<div class="do"><h4>Do</h4><ul><li>Use CPS Red (#C8102E) for the one primary action on a screen, and Ink Navy (#101920) for text.</li><li>Use CPS Red for links, the active nav item, the current step and notification badges.</li><li>Use green for Accepted and amber for Waiting, always with a text label.</li><li>Use the one sage fill (#EEF0EA) for every student-facing person card. Olive and rose are only for the alum’s student-request cards.</li><li>Give every control that needs a visible edge the Outline colour (#8A8D88, 3.36 : 1 on white).</li></ul></div>
+<div class="dont"><h4>Don’t</h4><ul><li>Don’t use red gradients or large red fills.</li><li>Don’t use colour alone to show a status. Always add the word.</li><li>Don’t introduce blue, purple or other accents.</li><li>Don’t use Outline (#8A8D88) for text: it is 3.36 : 1 on white, below 4.5 : 1.</li><li>Don’t put Muted or CPS Red text on Line (#DDE1E5): 4.4 : 1, just below AA. Use them on Surface, Page, Fill or Fill strong.</li><li>Don’t use Line or Hairline as the only edge of a control.</li></ul></div>
+</div>
+<h3>Contrast, measured</h3><p class="cap" style="margin:0 0 10px">Ratios are calculated from the hex values with the WCAG 2.2 formula. Normal text needs 4.5 : 1; large text (24px, or 18.66px bold) needs 3 : 1. The three rows marked “not allowed” are listed so nobody uses them.</p><div class="tw"><table><thead><tr><th>Text pair</th><th>Colours</th><th>Ratio</th><th>Result</th></tr></thead><tbody><tr><td>Ink on surface</td><td><span class="sw-note" style="background:#171817"></span>#171817 on <span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><b>17.8 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Ink on page</td><td><span class="sw-note" style="background:#171817"></span>#171817 on <span class="sw-note" style="background:#F2F4F7"></span>#F2F4F7</td><td><b>16.16 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Ink on fill strong</td><td><span class="sw-note" style="background:#171817"></span>#171817 on <span class="sw-note" style="background:#E6EAEE"></span>#E6EAEE</td><td><b>14.73 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Muted on surface</td><td><span class="sw-note" style="background:#626660"></span>#626660 on <span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><b>5.85 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>Muted on page</td><td><span class="sw-note" style="background:#626660"></span>#626660 on <span class="sw-note" style="background:#F2F4F7"></span>#F2F4F7</td><td><b>5.31 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>Muted on fill</td><td><span class="sw-note" style="background:#626660"></span>#626660 on <span class="sw-note" style="background:#EEF2F6"></span>#EEF2F6</td><td><b>5.2 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>Muted on fill strong (segmented track)</td><td><span class="sw-note" style="background:#626660"></span>#626660 on <span class="sw-note" style="background:#E6EAEE"></span>#E6EAEE</td><td><b>4.84 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>CPS Red on surface</td><td><span class="sw-note" style="background:#C8102E"></span>#C8102E on <span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><b>5.88 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>CPS Red on page</td><td><span class="sw-note" style="background:#C8102E"></span>#C8102E on <span class="sw-note" style="background:#F2F4F7"></span>#F2F4F7</td><td><b>5.34 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>CPS Red on red tint (hover on text link)</td><td><span class="sw-note" style="background:#C8102E"></span>#C8102E on <span class="sw-note" style="background:#F7E7E9"></span>#F7E7E9</td><td><b>4.92 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>White on CPS Red</td><td><span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF on <span class="sw-note" style="background:#C8102E"></span>#C8102E</td><td><b>5.88 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>White on red dark (hover)</td><td><span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF on <span class="sw-note" style="background:#A30F2B"></span>#A30F2B</td><td><b>7.89 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>White on ink (primary button)</td><td><span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF on <span class="sw-note" style="background:#171817"></span>#171817</td><td><b>17.8 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Red ink on red tint (current step, tag)</td><td><span class="sw-note" style="background:#7A0E20"></span>#7A0E20 on <span class="sw-note" style="background:#F7E7E9"></span>#F7E7E9</td><td><b>9.19 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Accepted: green ink on green tint</td><td><span class="sw-note" style="background:#1F5C37"></span>#1F5C37 on <span class="sw-note" style="background:#E4F1E7"></span>#E4F1E7</td><td><b>6.82 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>Waiting: amber ink on amber tint</td><td><span class="sw-note" style="background:#6B4A12"></span>#6B4A12 on <span class="sw-note" style="background:#F5ECD9"></span>#F5ECD9</td><td><b>6.84 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>Neutral: ink on neutral tint</td><td><span class="sw-note" style="background:#171817"></span>#171817 on <span class="sw-note" style="background:#E6EAEE"></span>#E6EAEE</td><td><b>14.73 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Ink on person card (sage)</td><td><span class="sw-note" style="background:#171817"></span>#171817 on <span class="sw-note" style="background:#EEF0EA"></span>#EEF0EA</td><td><b>15.51 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Muted on person card (sage)</td><td><span class="sw-note" style="background:#626660"></span>#626660 on <span class="sw-note" style="background:#EEF0EA"></span>#EEF0EA</td><td><b>5.1 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>White on olive card</td><td><span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF on <span class="sw-note" style="background:#425038"></span>#425038</td><td><b>8.62 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>White on rose card (v0.2)</td><td><span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF on <span class="sw-note" style="background:#8F6359"></span>#8F6359</td><td><b>5.13 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>White on slate card</td><td><span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF on <span class="sw-note" style="background:#4A4E50"></span>#4A4E50</td><td><b>8.41 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>White on drawer</td><td><span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF on <span class="sw-note" style="background:#3E3E2F"></span>#3E3E2F</td><td><b>10.85 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Muted on line (not allowed)</td><td><span class="sw-note" style="background:#626660"></span>#626660 on <span class="sw-note" style="background:#DDE1E5"></span>#DDE1E5</td><td><b>4.45 : 1</b></td><td><span class="warn">Large text only · not allowed for body text</span></td></tr><tr><td>CPS Red on line (not allowed)</td><td><span class="sw-note" style="background:#C8102E"></span>#C8102E on <span class="sw-note" style="background:#DDE1E5"></span>#DDE1E5</td><td><b>4.48 : 1</b></td><td><span class="warn">Large text only · not allowed for body text</span></td></tr><tr><td>Outline used as text (not allowed)</td><td><span class="sw-note" style="background:#8A8D88"></span>#8A8D88 on <span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><b>3.36 : 1</b></td><td><span class="warn">Large text only · not allowed for body text</span></td></tr></tbody></table></div><h3>Non-text contrast</h3><p class="cap" style="margin:0 0 10px">WCAG 1.4.11: the edges of controls, focus indicators and meaningful graphics need 3 : 1 against what is next to them.</p><div class="tw"><table><thead><tr><th>Element</th><th>Colours</th><th>Ratio</th><th>Result</th></tr></thead><tbody><tr><td>Outline on surface (control edge)</td><td><span class="sw-note" style="background:#8A8D88"></span>#8A8D88 on <span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><b>3.36 : 1</b></td><td><span class="ok">Pass</span></td></tr><tr><td>Outline on page</td><td><span class="sw-note" style="background:#8A8D88"></span>#8A8D88 on <span class="sw-note" style="background:#F2F4F7"></span>#F2F4F7</td><td><b>3.05 : 1</b></td><td><span class="ok">Pass</span></td></tr><tr><td>Focus ring: ink on surface</td><td><span class="sw-note" style="background:#171817"></span>#171817 on <span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><b>17.8 : 1</b></td><td><span class="ok">Pass</span></td></tr><tr><td>Focus ring: ink on page</td><td><span class="sw-note" style="background:#171817"></span>#171817 on <span class="sw-note" style="background:#F2F4F7"></span>#F2F4F7</td><td><b>16.16 : 1</b></td><td><span class="ok">Pass</span></td></tr><tr><td>Focus ring on dark: white on ink</td><td><span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF on <span class="sw-note" style="background:#171817"></span>#171817</td><td><b>17.8 : 1</b></td><td><span class="ok">Pass</span></td></tr><tr><td>Selected chip / tab: ink on surface</td><td><span class="sw-note" style="background:#171817"></span>#171817 on <span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><b>17.8 : 1</b></td><td><span class="ok">Pass</span></td></tr><tr><td>Segmented selected: white on fill strong (plus shadow and bold label)</td><td><span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF on <span class="sw-note" style="background:#E6EAEE"></span>#E6EAEE</td><td><b>1.21 : 1</b></td><td><span class="cap" style="margin:0">Not relied on: selection is also bold text and aria-pressed</span></td></tr><tr><td>Current step dot: CPS Red on surface</td><td><span class="sw-note" style="background:#C8102E"></span>#C8102E on <span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><b>5.88 : 1</b></td><td><span class="ok">Pass</span></td></tr><tr><td>Done step dot: ink on surface</td><td><span class="sw-note" style="background:#171817"></span>#171817 on <span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><b>17.8 : 1</b></td><td><span class="ok">Pass</span></td></tr><tr><td>Calendar dot: CPS Red on surface</td><td><span class="sw-note" style="background:#C8102E"></span>#C8102E on <span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><b>5.88 : 1</b></td><td><span class="ok">Pass</span></td></tr><tr><td>Line on surface (decorative only)</td><td><span class="sw-note" style="background:#DDE1E5"></span>#DDE1E5 on <span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><b>1.31 : 1</b></td><td><span class="cap" style="margin:0">Not required (decorative)</span></td></tr></tbody></table></div><div class="banner" style="margin-top:16px"><span class="ms" aria-hidden="true">check_circle</span><div><b>Resolved in v0.2: the rose request card <span class="status s-prop">Proposed</span></b>The rose fill is darkened from #A7796F (white text 3.74 : 1) to #8F6359 (white text 5.13 : 1), so every text size passes. It stays Proposed until the team approves the new shade.</div></div>
+</section>
+
+<section class="panel" id="type" aria-labelledby="h-type">
+<span class="eyebrow">Foundations · <span class="status s-conf">Confirmed</span></span><h2 id="h-type">Typography</h2>
+<p class="lead">One family: <b>Lato</b>, loaded at 400, 700 and 900. 500 and 600 are not loaded, so the browser shows them as 400 and 700: write specs in 400, 700 or 900 only. 900 is for the page greeting and page titles, nothing else. Hierarchy comes from size, weight and colour, never from a second typeface. Numbers use the same family; for tables and stats add <code>font-variant-numeric: tabular-nums</code>.</p>
+<p class="cap" style="margin:-12px 0 16px"><b>Scale.</b> Eight sizes: 12, 13, 14, 16, 18, 20, 24, 32. Nothing below 12px. <b>Weight below 14px.</b> Reading text at 12–13px is 400; 700 is allowed only for short labels people scan: buttons, status, eyebrows, the Tomorrow tag and link labels. Counts stay at 400 so they never compete with the label next to them.</p>
+<div><div class="trow"><div><b>Display</b></div><div style="font:900 32px/40px var(--cps-font);letter-spacing:-.3px">Good morning, Taylor</div><small>32 / 40 · 900 · −0.3<br>Page greeting, page titles</small></div><div class="trow"><div><b>Title</b></div><div style="font:700 24px/32px var(--cps-font);letter-spacing:-.2px">Improve my game design portfolio</div><small>24 / 32 · 700 · −0.2<br>Hero card title, dialog title</small></div><div class="trow"><div><b>Heading</b></div><div style="font:700 18px/26px var(--cps-font);letter-spacing:-.2px">Suggested for you</div><small>18 / 26 · 700 · −0.2<br>Section headings</small></div><div class="trow"><div><b>Name</b></div><div style="font:400 20px/26px var(--cps-font);letter-spacing:-.2px">Jamie Ortega</div><small>20 / 26 · 400 · −0.2<br>Person names on cards</small></div><div class="trow"><div><b>Lede</b></div><div style="font:400 16px/24px var(--cps-font)">Here’s what’s next for your goal.</div><small>16 / 24 · 400<br>The line under a page title</small></div><div class="trow"><div><b>Subheading</b></div><div style="font:700 16px/20px var(--cps-font)">Jamie Ortega</div><small>16 / 20 · 700<br>Row and card titles</small></div><div class="trow"><div><b>Body</b></div><div style="font:400 14px/22px var(--cps-font)">Get focused feedback from an alumnus working in the game industry.</div><small>14 / 20–22 · 400<br>Default text</small></div><div class="trow"><div><b>Body strong</b></div><div style="font:700 14px/20px var(--cps-font)">Why this match:</div><small>14 / 20 · 700<br>Lead-in words, names in lists</small></div><div class="trow"><div><b>Caption</b></div><div style="font:400 13px/18px var(--cps-font)">UX Researcher · CPS ’22</div><small>13 / 18 · 400<br>Role lines, helper text</small></div><div class="trow"><div><b>Small</b></div><div style="font:400 12px/16px var(--cps-font)">Portfolio feedback · Nov 28</div><small>12 / 16 · 400<br>Chips, tags, dates, meta lines</small></div><div class="trow"><div><b>Label</b></div><div style="font:700 12px/16px var(--cps-font)"><span style="text-transform:uppercase;letter-spacing:.06em">My goal</span></div><small>12 / 16 · 700 · +0.06em · caps<br>Eyebrows, status, Tomorrow tag</small></div><div class="trow"><div><b>Button</b></div><div style="font:700 14px/20px var(--cps-font)">Choose a time</div><small>14 / 20 · 700 (13 / 700 in small buttons)<br>All buttons</small></div></div>
+<div class="banner" style="margin-top:16px"><span class="ms" aria-hidden="true">info</span><div><b>Names are the largest thing on a card; everything else steps down</b>On person cards the name is 20px / 400, the role is 13px / 400 and muted, labels are 12px capitals, chips are 12px. A label is separated from its title by capitals, tracking and colour, not by being tiny: 12px is the smallest size anyone has to read.</div></div>
+</section>
+
+<section class="panel" id="space" aria-labelledby="h-space">
+<span class="eyebrow">Foundations · <span class="status s-conf">Confirmed</span></span><h2 id="h-space">Space and shape</h2>
+<p class="lead">Space follows a 4px base. Shape has four radii, and each one has a job.</p>
+<h3>Spacing scale</h3>
+<div class="stage"><div class="bars"><div class="bar"><i style="width:4px;height:4px"></i>4</div><div class="bar"><i style="width:8px;height:8px"></i>8</div><div class="bar"><i style="width:12px;height:12px"></i>12</div><div class="bar"><i style="width:16px;height:16px"></i>16</div><div class="bar"><i style="width:20px;height:20px"></i>20</div><div class="bar"><i style="width:24px;height:24px"></i>24</div><div class="bar"><i style="width:32px;height:32px"></i>32</div><div class="bar"><i style="width:40px;height:40px"></i>40</div><div class="bar"><i style="width:48px;height:48px"></i>48</div></div></div>
+<p class="cap">Main steps: 8, 12, 16, 20, 24, 32, 40. The approved design also uses 10, 14, 18, 22, 26 and 28 for fine tuning inside cards. Use even numbers only. Inside cards use 20–24, between cards 18–24, between page sections 26–28.</p>
+<h3>Radius</h3>
+<div class="grid g4">
+<div><div class="shape" style="border-radius:12px">12 · Forms</div><p class="cap">Text fields, selects, text areas, small inner boxes.</p></div>
+<div><div class="shape" style="border-radius:24px">24 · Cards</div><p class="cap">Every card: surface cards, person and photo cards, list cards (Next steps), library, event and story cards, the calendar. One radius for all cards; images inside a card are clipped by it.</p></div>
+<div><div class="shape" style="border-radius:32px">32 · Large</div><p class="cap">Page frame, dialogs, drawer. Not used for cards.</p></div>
+<div><div class="shape" style="border-radius:999px">999 · Pill</div><p class="cap">Every button, chip, tab, status and tag.</p></div>
+</div>
+<p class="cap">Also in use: <b>20</b> for list-row buttons (the request row), <b>12</b> for checklist rows, <b>8</b> for dense grid cells (the availability grid), square day cells inside a 24px calendar frame, and <b>50%</b> for round icon buttons. Nothing else.</p>
+</section>
+
+<section class="panel" id="texture" aria-labelledby="h-texture">
+<span class="eyebrow">Foundations · <span class="status s-conf">Confirmed</span></span><h2 id="h-texture">Texture and motion</h2>
+<p class="lead">Surfaces are light and slightly translucent: a 1px hairline border and a very soft shadow. Depth is never heavy.</p>
+<div class="grid g3">
+<div class="stage stage--col" style="background:var(--cps-canvas)"><div class="surface"><h4>Surface</h4><p>80% white, 14px blur, 1px hairline, soft shadow.</p></div><p class="cap">Cards on the canvas.</p></div>
+<div class="stage stage--col"><div class="dcard" style="grid-template-columns:1fr;min-height:0;padding:20px;max-width:none"><div><h5 style="margin:0">Photo card</h5><div class="role" style="opacity:1">Flat olive, 1px inner highlight.</div></div></div><p class="cap">No gradients, no glass.</p></div>
+<div class="stage stage--col"><div class="drw"><div class="box"><small>Drawer</small><b>Flat #3E3E2F with soft float shadow</b></div></div><p class="cap">Overlays float; they never blur.</p></div>
+</div>
+<h3>Motion</h3>
+<div class="tw"><table><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody>
+<tr><td><code>--cps-dur-fast</code></td><td>150 ms · standard ease</td><td>Hover, press, focus, chip toggle</td></tr>
+<tr><td><code>--cps-dur-med</code></td><td>250 ms · standard ease</td><td>Scrim fade, calendar month change, card lift (2px)</td></tr>
+<tr><td><code>--cps-dur-slow</code></td><td>340 ms · decelerate</td><td>Drawer slide, dialog enter</td></tr>
+<tr><td>Sign-in entrance</td><td>Page fades in 450 ms; visible cards rise 18px over 400 ms, 30 ms apart; a row of cards always enters together</td><td>Once, right after signing in. Never on later page changes</td></tr>
+<tr><td>Page change</td><td>Page fades 260 ms; the first visible cards rise 10px over 340 ms, 30 ms apart</td><td>Moving between pages inside the app. No exit animation</td></tr>
+<tr><td>Reduced motion</td><td>No transforms, no smooth scroll, no entrance</td><td>Always respect <code>prefers-reduced-motion</code></td></tr></tbody></table></div>
+</section>
+
+<section class="panel" id="icons" aria-labelledby="h-icons">
+<span class="eyebrow">Foundations · <span class="status s-conf">Confirmed</span></span><h2 id="h-icons">Icons</h2>
+<p class="lead">Material Symbols Outlined, weight 400, optical size 24. The active navigation item and a saved bookmark switch to the filled style. Sizes: 16, 18, 20, 22, 24. Icons never carry meaning alone; pair them with a label or an accessible name.</p>
+<h3>Sidebar icons <span class="status s-conf">Confirmed</span></h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Icon</th><th>Why</th></tr></thead><tbody>
+<tr><td>Find alumni</td><td><span class="ms" aria-hidden="true">school</span> <code>school</code></td><td>Alumni are graduates; a graduation cap, not a search icon, so it is not confused with the search bar at the top (professor’s review).</td></tr>
+<tr><td>Requests &amp; sessions</td><td><span class="ms" aria-hidden="true">desktop_windows</span> monitor</td><td>A request becomes a video session (professor’s review). Kept as is.</td></tr>
+<tr><td>Calendar</td><td><span class="ms" aria-hidden="true">calendar_today</span> <code>calendar_today</code></td><td>Its own page with the month view. Kept as is.</td></tr>
+<tr><td>Events</td><td><span class="ms" aria-hidden="true">local_activity</span> <code>local_activity</code> (ticket)</td><td>A ticket, for CPS events people sign up for and attend. From Material Symbols, which is open source (Apache 2.0): free to use with no attribution, and in the same family and weight as every other icon here. Considered and not used: the Noun Project “event” icon (needs a credit line or a paid licence), a calendar (looks like the Calendar item right above it), a megaphone (reads as announcements, next to the notification bell), and a star (reads as “favourite”). Note: CPS events are free; the ticket stands for “attend”, not “buy”. <span class="status s-conf">Confirmed</span></td></tr>
+</tbody></table></div>
+<h3>Collapsed sidebar <span class="status s-conf">Confirmed</span></h3>
+<ul class="cap" style="margin:0;padding-left:18px"><li><b>Every icon has a text name.</b> When the sidebar is collapsed only icons are left, so each item carries <code>aria-label</code> with its page name. A badge is part of the name, for example “Requests &amp; sessions, 1 needs your attention”. An icon alone does not meet the standard (WCAG 1.1.1, 2.4.6).</li><li><b>A tooltip shows the name on hover and on keyboard focus.</b> White text on an ink label (17.8 : 1), 12px to the right of the icon. It stays while the pointer is on it, and Esc hides it without moving focus (WCAG 1.4.13). It does not appear when the sidebar is open, because the labels are already visible.</li><li><b>Icon colour passes.</b> Gray icons #626660 on the page #F2F4F7 are 5.31 : 1, above the 3 : 1 that icons need (WCAG 1.4.11). The active item, CPS Red on its pink tint #FCEEF0, is 5.22 : 1.</li></ul>
+<div class="grid g6"><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">home</span><p class="cap" style="margin-top:6px">home</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">search</span><p class="cap" style="margin-top:6px">search</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">mail</span><p class="cap" style="margin-top:6px">mail</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">calendar_today</span><p class="cap" style="margin-top:6px">calendar_today</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">video_library</span><p class="cap" style="margin-top:6px">video_library</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">person</span><p class="cap" style="margin-top:6px">person</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">notifications</span><p class="cap" style="margin-top:6px">notifications</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">tune</span><p class="cap" style="margin-top:6px">tune</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">bookmark</span><p class="cap" style="margin-top:6px">bookmark</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">check</span><p class="cap" style="margin-top:6px">check</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">close</span><p class="cap" style="margin-top:6px">close</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">chevron_left</span><p class="cap" style="margin-top:6px">chevron_left</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">chevron_right</span><p class="cap" style="margin-top:6px">chevron_right</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">arrow_forward</span><p class="cap" style="margin-top:6px">arrow_forward</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">schedule</span><p class="cap" style="margin-top:6px">schedule</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">smart_toy</span><p class="cap" style="margin-top:6px">smart_toy</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">help</span><p class="cap" style="margin-top:6px">help</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">info</span><p class="cap" style="margin-top:6px">info</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">school</span><p class="cap" style="margin-top:6px">school</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">headphones</span><p class="cap" style="margin-top:6px">headphones</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">videocam</span><p class="cap" style="margin-top:6px">videocam</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">description</span><p class="cap" style="margin-top:6px">description</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">lock</span><p class="cap" style="margin-top:6px">lock</p></div><div class="tile" style="padding:14px;text-align:center"><span class="ms" aria-hidden="true">add</span><p class="cap" style="margin-top:6px">add</p></div></div>
+</section>
+
+<section class="panel" id="layout" aria-labelledby="h-layout">
+<span class="eyebrow">Foundations · <span class="status s-conf">Confirmed</span></span><h2 id="h-layout">Layout</h2>
+<p class="lead">A rounded frame on the warm-gray page: icon rail on the left, a top bar, a main column and, on the home page, a 272px calendar column.</p>
+<div class="grid g2">
+<div class="frame" role="img" aria-label="Layout schematic: rail, top bar, main column, calendar column, footer line"><div class="r">Rail 82</div><div class="tb">Top bar</div><div>Main · cards</div><div class="cl">Calendar 272</div><div>Main · cards</div><div class="ft">Footer line</div></div>
+<div class="tw"><table><thead><tr><th>Breakpoint</th><th>Behaviour</th></tr></thead><tbody>
+<tr><td>≥ 1280</td><td>Rail, top bar, main column and calendar column side by side. Frame max width 1532, outer margin 34.</td></tr>
+<tr><td>900–1279</td><td>Calendar column drops below the main column. Cards keep two columns.</td></tr>
+<tr><td>600–899</td><td>Rail becomes a bottom bar. Frame loses its margin and radius.</td></tr>
+<tr><td>&lt; 600</td><td>Cards stack. Photo cards use a 104px photo. Dialogs fill the width. Drawers become bottom sheets.</td></tr></tbody></table></div>
+</div>
+</section>
+
+
+
+
+<section class="panel" id="v09" aria-labelledby="h-v09">
+<span class="eyebrow">What changed · v0.9 · Dec 9, 2026 · <span class="status s-conf">Confirmed</span></span><h2 id="h-v09">Updated in v0.9</h2>
+<p class="lead">Final pass before user testing: the liquid glass layer, when a session counts as live, the staff Library review, the pre-test fixes from the team, and a fresh accessibility audit.</p>
+
+<h3>Liquid glass</h3>
+<div class="stage" style="background:radial-gradient(600px 300px at 90% 0%,rgba(69,123,157,.18),transparent 60%),radial-gradient(500px 300px at 0% 100%,rgba(200,16,46,.10),transparent 60%),#EEF1F5;display:flex;gap:16px;align-items:stretch;flex-wrap:wrap">
+<div style="width:200px;padding:14px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 38%,rgba(255,255,255,0) 60%),rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),0 0 0 .5px rgba(16,25,32,.1),0 10px 30px -8px rgba(16,25,32,.16)"><p style="margin:0 0 10px;font-size:12px;font-weight:700;color:#626660">Sidebar slab</p><div style="padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.92);color:#C8102E;font-weight:700;font-size:14px;box-shadow:0 1px 2px rgba(16,25,32,.06),0 4px 14px -6px rgba(16,25,32,.16)">Home</div><div style="padding:10px 12px;font-size:14px;color:#3F443F">Find alumni</div><div style="padding:10px 12px;font-size:14px;color:#3F443F">Library</div></div>
+<div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:12px"><div style="padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px #8A8D88;font-size:13px;color:#626660">Search CPS Connect</div><div style="padding:16px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px #DDE1E5;font-size:14px">Content card stays <b>solid white</b>.</div></div>
+</div>
+<ul>
+<li><b>Glass only on the functional layer</b>: sidebar, top bar, phone tab bar, tab tracks, the Alstud button, the reminder, menus, toasts, dialogs, panels and the calendar flyover. Content (cards, lists, forms, the calendar card) stays solid.</li>
+<li><b>Never glass on glass.</b> Anything inside a glass surface (the selected nav item, the selected tab, buttons in a menu) uses a plain 92% white fill.</li>
+<li><b>Recipe</b>: white at 58% (bars, rail, tracks) or 84–86% (menus, dialogs, text-heavy), blur 22px (36px for menus and dialogs) with saturate 180%, a top sheen gradient, a 1px inner highlight, a 0.5px outer rim and a soft drop shadow. The sidebar floats 12px from the edges with 28px corners.</li>
+<li><b>Ambient page</b> #EEF1F5 with three very faint washes (Slate Reef, CPS Red, Seafoam) so the glass has something to bend. No images behind the app.</li>
+<li><b>Top bar scroll edge</b>: the bar is clear; content scrolls under a short blurred fade, and the search field and header buttons are glass capsules. The search field keeps its 1px Outline edge (3.36 : 1).</li>
+<li><b>Text on glass is Ink</b>, not Muted. Primary buttons keep a solid red fill with a light top highlight.</li>
+<li><b>Fallbacks</b>: reduce transparency = almost solid (97%) with no blur; increased contrast = Outline border on every glass surface; no backdrop-filter support = solid.</li>
+</ul>
+
+<h3>When a session is live</h3>
+<div class="tw"><table><thead><tr><th>Time</th><th>Card date line</th><th>Join</th><th>Timeline last step</th></tr></thead><tbody>
+<tr><td>More than 10 min before</td><td>“Wednesday, Dec 2 · Tomorrow”</td><td>Disabled, “The link opens … 10 minutes before”</td><td>Completed (ring)</td></tr>
+<tr><td>10 min before → start</td><td>“Starting in 6 min · Today”</td><td>Red, “Join is open · starts at 12:00”</td><td>Starting soon (red)</td></tr>
+<tr><td>Start → end (30 min)</td><td>“● Live now · Today”, red outline</td><td>Red “Join now”, “Leo is in the call”</td><td>Live now (red)</td></tr>
+<tr><td>After the end</td><td>Moves to Past</td><td>Send a thank-you / Summary</td><td>Completed (green)</td></tr>
+</tbody></table></div>
+<ul>
+<li>“Live” follows the <b>scheduled start time</b>, not who joins first. If the other person joins early, show it as a hint inside the “Join is open” window (“Leo has joined”), never as Live.</li>
+<li>A session stays in Upcoming until its end time; it is never treated as past just because it has started.</li>
+<li>The Home “Your next session” card follows the same rule: “Live now” chip, red outline, Join now becomes the primary button and Prepare becomes Secondary. The call timer counts from the real start time.</li>
+<li>Sample data always has one live session (started 7 minutes before the page opens) and one tomorrow, on the student and the alum view.</li>
+</ul>
+
+<h3>Prototype-only controls during testing</h3>
+<ul>
+<li>No prototype banners on screen. The “Prototype: alum accepts” chip stays (dashed, small) and testers are told it is only for the test. This replaces the v0.7 dashed “Start the session now” card.</li>
+</ul>
+
+<h3>Reminder pop-up</h3>
+<ul>
+<li>Once per tester: shown on Home after sign-in, not again on refresh or later pages; reset by Log out so the next participant sees it.</li>
+<li>Sits under the top bar (does not cover the bell), hides after 8 seconds unless hovered or focused, and stays in Updates as “Coming up”.</li>
+</ul>
+
+<h3>Page headers and filters</h3>
+<ul>
+<li>A page’s external link sits on the title row, right-aligned, as a bold underlined text link with ↗ and “(opens in a new tab)” for screen readers. Example: Events → “See all CPS events on NU Engage ↗”.</li>
+<li>Filters and Sort by share one row: filter chips left, Sort by right; the result count sits on the line below. Phones wrap Sort by to its own line.</li>
+</ul>
+
+<h3>Library icon</h3>
+<p class="cap">Library uses an open book (filled, like the other nav icons) in the sidebar, the phone tab bar and the staff console. The old “stacked video” icon read as video only and clashed with the video-call icon.</p>
+
+<h3>Staff: Library review</h3>
+<ul>
+<li>Same pattern as Story review: list left (cover with type and length, title, alum, topic, submitted, status pill, automatic flag count), detail right (large preview, the description students see, type, topic, captions, submitted, decision).</li>
+<li>Filters: In review / Returned / Shown / All with counts. Nav and Overview show the number in review.</li>
+<li>Automatic flags (advice only): contact details, rating language, and missing captions for video or audio.</li>
+<li>Five checks must be ticked before “Show in Library” turns on: no private contact details; own work or shared with permission; no ratings, endorsements or ads; captions or a transcript (automatic for sample work); title, topic and description match.</li>
+<li>Return for edits and Take down both require a note to the alum. After a decision, the next item in review opens.</li>
+</ul>
+
+<h3>Accessibility audit (Dec 9)</h3>
+<div class="tw"><table><thead><tr><th>What</th><th>Result</th></tr></thead><tbody>
+<tr><td>axe-core, WCAG 2.2 A + AA, 23 screens (student, alum, phone, Choose a time, calendar flyover, session panel, video call) + staff Library review</td><td><span class="status s-conf">0 violations</span> after one fix</td></tr>
+<tr><td>Fixed: past event dates on Events were red on a 75% faded card (4.18 : 1)</td><td>Past cards are no longer faded; past dates are Muted</td></tr>
+<tr><td>Text on glass, worst case (dark content under the glass): Ink on 58% glass</td><td>6.62 : 1 (AA)</td></tr>
+<tr><td>Nav label #3F443F on 58% glass, worst case</td><td>3.71 : 1. Passes in use because only the light page sits under the sidebar; switch to Ink if the sidebar ever floats over images</td></tr>
+<tr><td>Not covered by automated tests</td><td>Keyboard order, focus visibility and screen-reader wording were checked by hand in earlier rounds; repeat before launch</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="panel" id="v08" aria-labelledby="h-v08">
+<span class="eyebrow">What changed · v0.8 · Dec 9, 2026 · <span class="status s-conf">Confirmed</span></span><h2 id="h-v08">Updated in v0.8</h2>
+<p class="lead">The Requests &amp; sessions page after the teacher’s review: one card for every request and session, a short timeline inside each card, the calendar in one place, and reminders before every session.</p>
+
+<h3>Request and session card</h3>
+<div class="stage" style="display:block"><div style="display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:18px 20px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px #DDE1E5">
+<div style="display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:50%;background:#DDE1E5;flex:none"></span><div><b style="font-size:15px">Jamie Ortega</b><br><span style="font-size:13px;color:#626660">Product Designer, Orchard Labs</span><br><span class="v5-pill v5-g" style="margin-top:6px">Accepted</span></div></div>
+<div><p style="margin:0;font-size:13px;font-weight:700;color:#626660">Portfolio Review</p><p style="margin:0;font-size:16px;font-weight:700">Choose the strongest portfolio stories</p><p style="margin:0 0 10px;font-size:13px;color:#626660"><b>Why Jamie:</b> I am building my first game UX portfolio…</p>
+<div style="display:flex;max-width:420px;font-size:12px;color:#626660"><span style="flex:1"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2F7D4F"></i><br><b style="color:#101920">Request sent</b><br>11/28</span><span style="flex:1"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2F7D4F"></i><br><b style="color:#101920">Accepted</b><br>12/1</span><span style="flex:1"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#C8102E"></i><br><b style="color:#C8102E">Scheduled</b></span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px #8A8D88"></i><br>Completed</span></div></div>
+<div style="display:flex;gap:16px;align-items:center"><button type="button" class="v5-b v5-b--pri">Choose a time</button><a href="#v08" style="font-size:14px;font-weight:700;color:#101920">Details</a></div>
+</div></div>
+<ul>
+<li><b>One card for both stages.</b> A request and the session it becomes use the same card; only the timeline position and the action change. All three tabs (Upcoming sessions, My requests, Past) use it, on the student and the alum views.</li>
+<li><b>Three columns, full width</b>: left the person (photo, name, role) with one status label; middle the topic, the goal in bold, one “Why …” line (one line, ellipsis) and the timeline; right the actions, centred vertically. Phones stack the three parts.</li>
+<li><b>Status labels</b>: Waiting for acceptance (yellow), Accepted (green), Session scheduled (green), Completed (green), Declined (pink). A live session shows no label: the red outline and Join now say it.</li>
+<li><b>Actions sit side by side</b>, one red primary at most. Requests: Choose a time + Details. Sessions: one button only, because the card and the panel are the same thing: Before your session (upcoming), Join now (live), Send a thank-you or Summary (past).</li>
+<li><b>Choose a time opens on the same card</b>: the card widens and the booking calendar appears inside it. No separate page, no extra Back.</li>
+<li>Waiting cards have no button, only “Avery usually replies within 3 days.” Withdraw request lives in Details.</li>
+</ul>
+
+<h3>Short timeline</h3>
+<ul>
+<li>Four steps: <b>Request sent → Accepted → Scheduled → Completed</b>, at most 440px wide, 10px dots on a 2px line, the step name with its date (m/d) on a second line.</li>
+<li>Done = green dot; the person’s turn = red dot with a pink halo; waiting for the other person = yellow dot; not yet = Outline ring. The line turns green only when both ends are done. A live session renames the last step “Live now” (red).</li>
+<li>A thin black “Today” tick sits between the last finished step and the next one, labelled above the line.</li>
+<li>Motion: dots pop in one after another (140 ms apart), the green line fills left to right, “Today” fades in last. Off with reduced motion.</li>
+<li>The same timeline is used in the request and session panels. The large five-step track is retired.</li>
+</ul>
+
+<h3>Calendar</h3>
+<ul>
+<li>No calendar beside the list. A <b>Calendar</b> button next to the page title (and “See all” on Home) opens the calendar flyover.</li>
+<li>The flyover has a <b>List | Month</b> switch (gray track, white tile; icons only on phones). Month view: red dot = session, gray dot = CPS event, ring = today, red filled circle = selected day. Selecting a day lists only that day under the grid and opens the first item on the right. The choice is remembered for the visit.</li>
+</ul>
+
+<h3>Reminders before a session</h3>
+<div class="stage"><div style="width:min(360px,100%);padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 12px 32px rgba(16,25,32,.18),0 0 0 1px rgba(16,25,32,.06)"><p style="margin:0;font-size:12px;color:#626660"><span style="display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#C8102E;color:#fff;font-size:7px;font-weight:900;margin-right:6px">CPS</span>CPS Connect · Reminder · now</p><p style="margin:8px 0 2px;font-size:14px;font-weight:700">Tomorrow: Game UX career Q&amp;A with Mihir</p><p style="margin:0;font-size:13px;color:#626660">Wed, Dec 2, 12:00–12:30 PM ET. Join opens 10 minutes before.</p><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button type="button" class="v5-b v5-b--sec" style="height:32px;font-size:13px">Dismiss</button><button type="button" class="v5-b v5-b--pri" style="height:32px;font-size:13px">Before your session</button></div></div></div>
+<ul>
+<li>Students and alumni both get reminders: by default 24 hours and 10 minutes before (changeable in Settings), in three places.</li>
+<li><b>Push</b>: a notification card (app mark, “Reminder · now”, the other person’s photo, title, time, Dismiss + Before your session). Shown once per visit when a session is within 48 hours; “Also sent to your phone and email.”</li>
+<li><b>Updates</b>: a pink “Coming up” item pinned at the top of the bell list.</li>
+<li><b>Session panel</b>: a line under Join: “Reminder 24 hours before and 10 minutes before · in Updates, by push and email · Change”.</li>
+</ul>
+
+<h3>Words</h3>
+<ul><li>The first step is “Request sent”, matching the request confirmation (“Request sent to Priya”). The panel’s preparation block is called “Before your session”; inside the team it is “Session prep”. It holds the goal, the questions, the shared link and “About [name]”.</li></ul>
+</section>
+
+<section class="panel" id="v07" aria-labelledby="h-v07">
+<span class="eyebrow">What changed · v0.7 · Dec 9, 2026 · <span class="status s-conf">Confirmed</span></span><h2 id="h-v07">Updated in v0.7</h2>
+<p class="lead">Decisions from the last review round before user testing: the live session and video call, calendar export, saving in the Library, and several layout rules. These replace anything older on this page.</p>
+
+<h3>Live session and video call</h3>
+<div class="grid g2">
+<div class="stage stage--col"><p style="margin:0;font-size:13px;font-weight:700;color:#C8102E;display:flex;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:50%;background:#C8102E;display:inline-block"></i>Live now · Wednesday, Dec 2</p><div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px #C8102E"><span style="width:44px;height:44px;border-radius:50%;background:#DDE1E5;flex:none"></span><span style="flex:1;font-size:14px"><b>Game UX career Q&amp;A</b><br><span style="color:#626660;font-size:13px">with Mihir Trivedi · 12:00–12:30 PM ET</span></span><button type="button" class="v5-b v5-b--pri">Join now</button></div></div>
+<div class="stage" style="background:#0B1117;color:#fff;flex-direction:column;align-items:stretch;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span><span style="background:#C8102E;border-radius:999px;padding:3px 10px;font-weight:700">● Live</span> <b style="margin-left:8px">Game UX career Q&amp;A</b></span><b>04:12 <span style="color:#B8BFC6;font-weight:400">of 30:00</span></b></div><div style="height:120px;border-radius:14px;background:#1A232C;position:relative"><span style="position:absolute;right:10px;bottom:10px;width:64px;height:46px;border-radius:8px;background:#2F3B45"></span></div><div style="display:flex;justify-content:center;gap:10px"><span style="width:40px;height:40px;border-radius:50%;background:#26323C;display:inline-block"></span><span style="width:40px;height:40px;border-radius:50%;background:#26323C;display:inline-block"></span><span style="width:40px;height:40px;border-radius:50%;background:#26323C;display:inline-block"></span><span style="width:40px;height:40px;border-radius:50%;background:#26323C;display:inline-block"></span><span style="width:40px;height:40px;border-radius:50%;background:#26323C;display:inline-block"></span><span style="width:56px;height:40px;border-radius:999px;background:#C8102E;display:inline-block"></span></div></div>
+</div>
+<ul>
+<li><b>When a session is live</b> (10 minutes before the start until the end): the date line reads “● Live now”, the row gets a 2px red outline, and the only action is a red <b>Join now</b>. Never show a second “Live now” pill next to the button. Before that time, Join stays disabled (gray fill) with “The link opens …” below it.</li>
+<li><b>Call room</b>: full screen on Ink-dark #0B1117. Top: red Live label, title, who it is with, timer “mm:ss of 30:00”. Stage: the other person large, yourself small at the bottom right (red mic icon when muted, “Camera off” when off).</li>
+<li><b>Side panel</b> (white): the goal, the questions as a checklist, the shared link, private notes (“Only you see your notes”). On phones it opens as a sheet over the video.</li>
+<li><b>Controls</b>: round 48px buttons (Mute, Camera, Share, Captions, Notes) in #26323C; off is white with a red icon, on is tag tint. Leave is a red pill and always last.</li>
+<li><b>Time</b>: at 25 minutes a yellow note: “5 minutes left. Leave time for one next step.”</li>
+<li><b>Leaving</b> asks first: Stay, Leave (can rejoin), End session. The end card offers the next step: a thank-you note (student) or back to Requests &amp; sessions.</li>
+<li>Focus stays inside the call; every control has a text label, not just an icon. Captions are a white text panel on 82% dark.</li>
+<li><b>Prototype-only controls</b> <span class="status s-val">Replaced in v0.9: hidden during testing</span> (for demos and user testing) are designed, not hidden: white card with a 1.5px dashed Outline border, a tag-tint icon tile, an outlined “PROTOTYPE ONLY” tag, one bold sentence of what it does, and a Secondary button (“Start the session now”, red play icon). The dashed border marks it as not part of the product. Remove these blocks before launch.</li>
+</ul>
+
+<h3>Calendar</h3>
+<ul>
+<li>A booked session is added to the CPS Connect calendar automatically. There is no in-app “Add to calendar” step.</li>
+<li>The export button reads <b>“Add to Google, Outlook or Apple”</b> and opens a menu: Google Calendar, Outlook, Download .ics (Apple and others). A note sits on its own line below the actions: “✓ Already in your CPS Connect calendar”.</li>
+</ul>
+
+<h3>Saving</h3>
+<ul>
+<li>Alumni cards and Library cards share one bookmark button at the top right of the photo (dark when not saved, white when saved).</li>
+<li>Saved items are found in the same place on both pages: <b>Sort by → Show only → Saved (n)</b>. The confirmation toast says where to find them.</li>
+</ul>
+
+<h3>Dialogs and panels</h3>
+<ul>
+<li>Every panel is centred, at most 680px wide and calc(100vh − 64px) high; long content scrolls inside it. No full-height side drawers.</li>
+<li>Close button: 40px circle, Fill #EEF2F6 with an Ink X; hover #DDE1E5; never a dark fill (the X disappears).</li>
+<li>Show a person once per panel: when the header has the avatar and name, put the role in the line under the title instead of a second person card.</li>
+<li>Information such as “Video call · 30 minutes” is plain text, not chips.</li>
+</ul>
+
+<h3>Lists and home</h3>
+<ul>
+<li>Request and session lists are one item per row on both student and alum views: avatar, name, topic tag, one-line quote (2 lines max), status, and one action on the right. Phones stack the action under the content at full width.</li>
+<li>Stat cards on the alum Home are the shortcuts: each is a link with a chevron at the top right and an Ink outline on hover. No extra header buttons above them, no decorative icons.</li>
+<li>Do not repeat an action in the same card (one “Manage availability”, not two).</li>
+<li>Three tabs always fit on a phone: equal widths, labels may wrap to two lines, and the “needs you” text becomes a red count.</li>
+</ul>
+
+<h3>Menus, help and the tour</h3>
+<ul>
+<li>Profile menu: Settings, Help and how it works, Take the tour (compass icon, never the same icon as Help), Send feedback, Log out.</li>
+<li>“Watch demo” only on the sign-in page. Inside the app, the tour and “How it works” replace it.</li>
+<li>The sidebar has no separate “Ask Alstud” icon; the red Alstud button at the bottom right is the one entry.</li>
+</ul>
+
+<h3>Proposed, not built yet</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Proposal</th><th>Status</th></tr></thead><tbody>
+<tr><td>Sidebar current page</td><td>Red circle behind a white filled icon, bold Ink label; other items use outline icons. Remove the extra red mark on the left edge.</td><td><span class="status s-prop">Proposed</span></td></tr>
+<tr><td>Top bar</td><td>Page gray #F2F4F7 instead of white; frosted background and hairline only after scrolling; white search field with a thin line and a “/” hint.</td><td><span class="status s-prop">Proposed</span></td></tr>
+<tr><td>Settings (all three views)</td><td>Account (read-only CPS record) + link to My profile; Notifications; Time zone; Privacy with real options; availability as one link to the Availability page. One section style; no Done button, since changes save automatically.</td><td><span class="status s-prop">Proposed</span></td></tr>
+<tr><td>“Usually free Tue · Wed”</td><td>Keep the hedge, make it a full phrase.</td><td><span class="status s-prop">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="panel" id="v05" aria-labelledby="h-v05">
+<span class="eyebrow">What changed · v0.5 · Dec 8, 2026 · <span class="status s-conf">Confirmed</span></span><h2 id="h-v05">Updated in v0.5</h2>
+<p class="lead">Everything decided in the final review rounds before user testing. These rules replace any older rule further down this page that says something different.</p>
+
+<h3>Buttons: four roles, nothing else <span class="status s-conf">Updated Dec 9</span></h3>
+<div class="stage"><div class="v5-btns"><button class="v5-b v5-b--pri" type="button">Prepare for session</button><button class="v5-b v5-b--sec" type="button">Add to calendar</button><button class="v5-b v5-b--txt" type="button">Reschedule or cancel</button><button class="v5-b v5-b--dis" type="button" disabled aria-disabled="true">Join video call</button></div></div>
+<div class="tw"><table><thead><tr><th>Role</th><th>Look</th><th>Use</th></tr></thead><tbody>
+<tr><td><b>Primary</b></td><td>CPS Red #C8102E pill, white text (5.88 : 1). Hover #A30F2B, pressed #8F0B21</td><td>The one next step on a screen or dialog, on every view: sign-in, sign-up, student, alum and CPS staff. Changed Dec 9 from black, so the sign-in page and the app no longer use different colours. A destructive action is never a red fill: it is white with a red outline and red text.</td></tr>
+<tr><td><b>Secondary</b></td><td>White, 1.5px Outline (#8A8D88, 3.36 : 1), black text</td><td>Every other action that can be clicked: View profile, Add to calendar, Cancel in a dialog.</td></tr>
+<tr><td><b>Text</b></td><td>Red, underlined</td><td>Low-weight or reversible actions: Reschedule or cancel, See all, View all.</td></tr>
+<tr><td><b>Disabled</b></td><td>Gray fill #EEF2F6, Muted text, no outline</td><td>Only for actions that can't be used yet. Always say when they will work, in a line under the button (“Opens Wed, Dec 2 at 11:50 AM ET”). Join video call stays disabled until 10 minutes before the start.</td></tr>
+</tbody></table></div>
+<p class="cap">Gray fill means “not available” and nothing else. Don't give a disabled button an outline: an outline tells people it can be clicked.</p>
+<p class="cap">In a dialog or side panel, the actions sit at the bottom under a divider: Secondary first, then Primary, right-aligned. A Text action, if there is one, goes on the left.</p>
+
+
+<h3>Ink Navy and the cool accent <span class="status s-conf">New Dec 9</span></h3>
+<div class="tw"><table><thead><tr><th>Colour</th><th>Use</th><th>Contrast</th><th>Never</th></tr></thead><tbody>
+<tr><td><span class="sw-note" style="background:#101920"></span>Ink Navy #101920</td><td>All text and headings (replaces #171817)</td><td>17.77 : 1 on white</td><td>Red text on navy (3.02 : 1)</td></tr>
+<tr><td><span class="sw-note" style="background:#E3F1F2"></span>Tag tint #E3F1F2 / <span class="sw-note" style="background:#1F4A63"></span>#1F4A63</td><td>Category tags only: topics, content type (Video, Audio, Sample work), skills</td><td>8.17 : 1</td><td>Buttons or status</td></tr>
+<tr><td><span class="sw-note" style="background:#457B9D"></span>Slate Reef #457B9D</td><td>Icons and CPS event dots; #2F5D7A when it must be text</td><td>4.59 : 1 on white, 4.17 on page gray</td><td>Body text on page gray</td></tr>
+<tr><td><span class="sw-note" style="background:#A8DADB"></span>Seafoam #A8DADB</td><td>Decoration only (illustration, placeholder)</td><td>1.53 : 1</td><td>Text, borders, meaning</td></tr>
+</tbody></table></div>
+<div class="stage"><span class="v5-pill" style="background:#E3F1F2;color:#1F4A63">Portfolio Review</span><span class="v5-pill" style="background:#E3F1F2;color:#1F4A63">Video</span><span style="font-size:13px;color:#626660">⏱ 8 min</span></div>
+<p class="cap">Gray chips are gone: gray fill means disabled. Information such as a duration or date is plain Muted text with an icon, not a chip. Mist Mint is not used: it is almost the same as the Accepted green (1.09 : 1). The rule “no other accent colours” now reads: one cool family only, for category tags, icons, event dots and decoration.</p>
+
+<h3>Empty states <span class="status s-conf">New Dec 9</span></h3>
+<p class="cap">Icon in a tag-tint circle, a heading that says what to do (“Book your first 30-minute session”), one sentence, the three steps (Find an alum → Send a request → Choose a time) when they help, and one Primary action. Tab counts of 0 are hidden.</p>
+
+<h3>First-run tour <span class="status s-conf">New Dec 9</span></h3>
+<p class="cap">Student 5 steps, alum 4, CPS staff 5. A spotlight on a dimmed page, a white bubble with “Step 1 of 5”, Skip tour, Back and a red Next / Got it. Shown once, only to a new user right after they finish “Create your profile”. People who already have an account never see it on sign-in; anyone can replay it from the profile menu (“Take the tour”). Esc closes it; focus stays inside the bubble; no animation with reduced motion.</p>
+
+<h3>Request summary in a session <span class="status s-conf">New Dec 9</span></h3>
+<p class="cap">The goal first (18 / 700), then the shared link as a link card, then “View full request” to expand the questions and reasons. No preparation checklist. The request form has an optional “Link to share” field (recommended for a portfolio review); a link can also be added later from the session.</p>
+
+<h3>Forms and steps <span class="status s-conf">New Dec 9</span></h3>
+<ul><li>Profile photo is the first field on every profile form (student and alum) and the photo is the first field of a CPS staff event form.</li><li>Select menus: chevron 20px, 14px from the edge, Muted colour, 44px reserved on the right.</li><li>A step-by-step guide (Mentor guide) uses numbered pink circles, a phase and a time (“Start · Minutes 0–5”), and connecting lines.</li><li>The alum “What students see” preview shows the real person card first, then the profile details.</li><li>The Requests page has no side calendar on any screen: a Calendar button next to the title opens the calendar flyover, so every calendar goes through one place.</li></ul>
+<h3>Switches and tabs: one style everywhere</h3>
+<div class="stage stage--col"><span class="v5-seg" role="tablist"><span class="on">Upcoming sessions</span><span>My requests <i>1</i></span><span>Past</span></span><span class="v5-seg"><span class="on">Student</span><span>Alum</span><span>CPS staff</span></span></div>
+<p class="cap">Gray track (Fill strong #E6EAEE), white tile on the selected item, 4px padding, the track as wide as its content. Inactive text is Muted (4.84 : 1 on the track). This covers the Requests tabs, the alum Requests tabs, the calendar Requests / Sessions switch, the Find alumni tabs, the admin tabs and the role switch on the sign-in page. No hover circle and no ripple. The focus ring only appears with the keyboard.</p>
+<p class="cap">Inside a tab, group content under plain subheadings (“Your turn: choose a time”, “Waiting for acceptance”), not under another row of tabs.</p>
+
+<h3>Status labels: three colours, pill shape</h3>
+<div class="stage"><span class="v5-pill v5-g">Accepted</span><span class="v5-pill v5-g">Confirmed</span><span class="v5-pill v5-g">Completed</span><span class="v5-pill v5-y">Waiting</span><span class="v5-pill v5-p">New request</span><span class="v5-pill v5-p">Tomorrow</span><span class="v5-pill v5-p">Declined</span></div>
+<div class="tw"><table><thead><tr><th>Colour</th><th>Background / text</th><th>Contrast</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Light green</td><td>#E4F1E7 / #1F5C37</td><td>6.82 : 1</td><td>Done or agreed: Accepted, Confirmed, Completed, Open to requests</td></tr>
+<tr><td>Light yellow</td><td>#F5ECD9 / #6B4A12</td><td>6.84 : 1</td><td>Waiting on someone else</td></tr>
+<tr><td>Light pink</td><td>#F7E7E9 / #7A0E20</td><td>9.19 : 1</td><td>Needs attention or time-sensitive: New request, Tomorrow, Declined, Cancelled</td></tr>
+</tbody></table></div>
+<p class="cap">24px high, 12px, weight 700, fully rounded, on every view (student, alum and CPS staff). No square labels, and no other status colours.</p>
+
+<h3>Step track <span class="status s-val">Replaced in v0.8 by the short timeline</span></h3>
+<div class="stage"><ol class="v5-steps" aria-label="Request progress"><li class="done"><b>✓</b>Sent</li><li class="done"><b>✓</b>Accepted</li><li class="cur"><b>3</b>Choose a time</li><li><b>4</b>Prepare</li><li><b>5</b>Meet</li></ol></div>
+<p class="cap">Done is light green with a dark green check, the current step is CPS Red with a pink halo, and a step waiting on the other person is light yellow. Future steps have an Outline ring. The line fills in as each step finishes (400 ms, once, no pulse). Every step also has a text label, so the colour is never the only signal. With reduced motion, the track appears without animation.</p>
+
+<h3>Dialogs, side panels and the calendar flyover</h3>
+<div class="grid g2">
+<div class="stage" style="padding:12px"><div class="v5-scrim"><div class="v5-dlg" role="presentation"><h4>Request sent to Priya</h4><p>Priya usually replies within 3 days. We’ll let you know as soon as there is an answer.</p><p style="font-size:13px;color:#171817">✓ Request sent → Priya accepts → You choose a 30-minute time → Your session</p><footer><button class="v5-b v5-b--pri" type="button">Got it</button></footer></div></div></div>
+<div class="stage" style="padding:12px"><div class="v5-scrim"><div class="v5-two"><div><b>December</b><div class="r on">Wed 2 · Game UX Q&amp;A</div><div class="r">Tue 8 · CPS portfolio night</div></div><div><b>Game UX career Q&amp;A</b>Wed, Dec 2 · 12:00–12:30 PM ET<br>with Mihir Trivedi</div></div></div></div>
+</div>
+<ul>
+<li>Every overlay is centred on a dimmed page (scrim rgba(23,24,23,.45)), with 24px corners and a close button at the top right. There are no side drawers.</li>
+<li>The calendar flyover has two panes: the list on the left, details on the right. Clicking an item opens its details in the same flyover, never in a second panel. On phones it becomes one pane with a “← All” button.</li>
+<li>After sending a request, a centred confirmation says what happens next. A toast alone is too easy to miss.</li>
+<li>There is no separate Calendar page: “See all” on the Home “My calendar” card opens the flyover.</li>
+</ul>
+
+<h3>Back links</h3>
+<div class="stage"><a class="v5-back" href="#v05"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" fill="currentColor"/></svg>Back to Home</a><a class="v5-back" href="#v05"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" fill="currentColor"/></svg>Back to Find alumni</a></div>
+<div class="stage"><ol class="v5-bc" aria-label="Breadcrumb example"><li>Find alumni</li><li>Mihir Trivedi</li><li><b>Request a session</b></li></ol></div><p class="cap"><span class="status s-conf">Updated Dec 9</span> One arrow icon (16px) everywhere, 13px regular Muted text, black with an underline on hover, so it never competes with the page title. “Back to” + the page the person came from. A page two or more levels deep (the request form) shows a breadcrumb instead: links in Muted, the current page bold Ink.</p>
+
+<h3>Words</h3>
+<div class="tw"><table><thead><tr><th>Use</th><th>Instead of</th></tr></thead><tbody>
+<tr><td>Request, Session</td><td>Booking, Meeting, Appointment, Preparation</td></tr>
+<tr><td>My requests</td><td>Next steps</td></tr>
+<tr><td>Requests &amp; sessions (nav)</td><td>Sessions, Calendar</td></tr>
+<tr><td>Usually free Tue · Wed (proposed)</td><td>Usually Tue · Wed. It is a habit, not a bookable slot, so the hedge stays.</td></tr>
+<tr><td>Five topics: Career Planning, Professional Skills, Job &amp; Internship Search, Portfolio Review, Industry Insights</td><td>The seven older topics</td></tr>
+</tbody></table></div>
+
+<h3>Layout and roles</h3>
+<ul>
+<li>Choose Student, Alum or CPS staff on the sign-in page only. There is no role switch in the header.</li>
+<li>CPS staff (admin) follows the same system: light gray rail, white tile with a red icon for the current page, the same buttons, switches and labels. Help, Reset sample data and Log out live in the avatar menu at the bottom left, just like the student and alum views. No “Prototype · sample data” banner.</li>
+<li>My Goal and the weekly check-in are removed from Home.</li>
+<li>Home: the “My calendar” card has a “See all” link and doesn't repeat the day's sessions under the grid.</li>
+</ul>
+
+<h3>Tried and rejected</h3>
+<div class="dont"><ul><li><b>Card shadows</b> (Dec 8): the edges looked heavy. Cards keep a hairline border and no shadow.</li><li><b>Gradient page background</b> on the sign-in page and the dashboards (Dec 8): it distracted from the content. The page stays plain #F2F4F7, and the sign-in form sits on white.</li><li><b>Black selected tab</b>: it looked like a primary button. Tabs use the white-tile style above.</li><li><b>Black primary buttons</b> (Dec 9): sign-in was red and the app was black. Primary is now red everywhere.</li><li><b>Page background image</b> on the dashboards (Dec 8).</li></ul></div>
+</section>
+
+<section class="panel" id="components" aria-labelledby="h-components">
+<span class="eyebrow">Components · <span class="status s-conf">Confirmed</span> unless noted</span><h2 id="h-components">Components</h2>
+<p class="lead">Every demo below uses the real tokens. Each component lists what it is for, its states and the accessibility rule that matters most.</p>
+
+<h3>Buttons</h3>
+<div class="stage"><a class="c-btn" href="#components">Primary</a><button class="c-btn c-btn--outline">Secondary</button><button class="c-btn c-btn--text">Text link</button><button class="c-btn c-btn--sm">Small</button><button class="c-btn c-btn--lg">Large</button><button class="c-ico" aria-label="Notifications"><span class="ms" aria-hidden="true">notifications</span></button><button class="c-ico c-ico--dark" aria-label="Settings"><span class="ms" aria-hidden="true">tune</span></button></div>
+<div class="stage" style="margin-top:12px"><button class="c-btn">Default</button><button class="c-btn is-hover">Hover</button><button class="c-btn is-active">Pressed</button><button class="c-btn is-focus">Focus</button><button class="c-btn" disabled>Disabled</button></div>
+<div class="stage" style="margin-top:12px"><button class="c-btn c-btn--outline">Default</button><button class="c-btn c-btn--outline is-hover">Hover</button><button class="c-btn c-btn--outline is-active">Pressed</button><button class="c-btn c-btn--outline is-focus">Focus</button><button class="c-btn c-btn--outline" disabled>Disabled</button></div>
+<h3>Interaction states <span class="status s-conf">Confirmed</span></h3>
+<p class="cap" style="margin:0 0 10px">Every interactive element has the same five states. Hover is never the only way to see something; focus is always visible from the keyboard.</p>
+<div class="tw"><table class="st-grid"><thead><tr><th>Component</th><th>Default</th><th>Hover</th><th>Pressed</th><th>Keyboard focus</th><th>Disabled</th></tr></thead><tbody>
+<tr><td><b>Primary</b> (one per screen)</td><td>Ink fill, white label · 17.8 : 1</td><td>Black fill and a soft shadow</td><td>Scale 98%</td><td rowspan="7">2px white gap + 2px ink ring (ink on white 17.8 : 1). On dark surfaces the ring is white.</td><td rowspan="4">Fill #EEF2F6, Muted label · 5.2 : 1, no shadow, not-allowed cursor. Kept readable even though WCAG exempts inactive controls.</td></tr>
+<tr><td><b>Tonal</b> <span class="status s-prop">Retired in v0.4</span></td><td colspan="3">Not used. A gray fill read as “disabled” next to the disabled state, which also uses a gray fill. Every former Tonal button is now Secondary.</td></tr>
+<tr><td><b>Secondary</b> (View profile, View request, Details of request, Play, the ✕ hide button, Show past sessions, See full calendar)</td><td>White, Outline edge · 3.36 : 1, ink label</td><td>Fill #EEF2F6 and ink edge</td><td>Fill strong #E6EAEE</td></tr>
+<tr><td><b>Red</b> (brand moments only)</td><td>CPS Red, white label · 5.88 : 1</td><td>Red dark · 7.89 : 1</td><td>Scale 98%</td></tr>
+<tr><td><b>Text link</b></td><td>CPS Red or ink, underlined</td><td>Thicker underline</td><td>—</td><td>Not shown; remove the link instead</td></tr>
+<tr><td><b>Segmented control</b></td><td>Track #E6EAEE, Muted label · 4.84 : 1</td><td>Ink label on a light wash</td><td>White wash</td><td>Whole control hidden, never half-disabled</td></tr>
+<tr><td><b>Tab / filter chip</b></td><td>White, Outline edge, Muted label · 5.85 : 1. Selected: ink fill, white label</td><td>Fill #EEF2F6, ink label</td><td>Fill strong</td><td>Count shows 0; chip stays usable</td></tr>
+</tbody></table></div>
+<div class="stage stage--dark" style="margin-top:12px"><button class="c-btn c-btn--white">On dark: white pill</button><span style="color:#fff;font-size:12px">Focus ring turns white on dark surfaces.</span></div>
+<h3>Icon buttons</h3>
+<div class="stage"><button class="c-ico" aria-label="Notifications"><span class="ms" aria-hidden="true">notifications</span></button><button class="c-ico c-ico--dark" aria-label="Settings"><span class="ms" aria-hidden="true">tune</span></button><div class="ph-tile" role="group" aria-label="Icon buttons on a photo card"><button class="sv" type="button" aria-label="Save"><span class="ms" aria-hidden="true">bookmark</span></button><button class="sv on" type="button" aria-label="Saved"><span class="ms fill" aria-hidden="true">bookmark</span></button><button class="dx" type="button" aria-label="Hide"><span class="ms" aria-hidden="true">close</span></button></div></div>
+<p class="cap"><b>On a photo card</b> the bookmark is an icon-only 40px circle in translucent dark (50% ink, light blur) with a white icon; when saved it turns white with a filled icon. The hide button is a 40px outlined circle. Both always have an accessible name that includes the person’s name. Inspired by the card actions on NUsource (bookmark, dismiss, View Profile), kept in our own shapes and palette.</p>
+<p class="cap"><b>Rules.</b> One black primary per screen. Pills only (999px). Labels start with a verb: “Choose a time”, “Send request”. Three heights only: 32px (small, dense rows and chips), 40px (default, icon buttons) and 48px (large, the one main action of a page or form). Never stretch a button to fill space; full width is allowed only inside phone dialogs and the drawer.</p>
+<h3>Sign-in: two paths, and the first-use empty state <span class="status s-conf">Confirmed</span></h3>
+<ul class="cap" style="margin:0 0 10px;padding-left:18px"><li><b>Returning user</b> (Sign in, Northeastern SSO, Skip to the demo): goes straight to Home with their history (next session, My requests, calendar dots, notifications). No first-run tour.</li><li><b>New user</b> (“Create your profile”): four short steps with a “Why we ask” line under each question — role; the rules both sides agree to; program, concentration and work experience; direction or goal (required, one sentence), previous experience and context (optional). Then Home opens in its <b>empty state</b>.</li><li><b>Empty state, student:</b> the goal strip shows the goal they just wrote (step 2 of 4, Find an alum); a “Book your first 30-minute session” guide takes the place of the next-session card: three numbered steps (find an alum, send one focused request, pick a time when they accept), the first one highlighted, and one Primary button, Find an alum. No Next steps list, no session dots, no notifications; Requests &amp; sessions shows 0 with a link to Find. The normal Home returns as soon as the first request is sent.</li><li><b>Empty state, alum:</b> a first student request arrives a few minutes after sign-up, so the alum can try the core task. The guide reads “[Student] asked you for 30 minutes” with “Review the request” highlighted and one Primary button, Review request, which opens the same review slide-out as the request card (Accept request / Decline with a reason). The duplicate “No session booked yet” card is hidden. Once the first request is answered, the normal alum Home returns. With no request at all, the guide is “Get ready for your first request” and Student requests reads “No requests yet”.</li><li><b>Student, after the first request:</b> as soon as it is sent, Home switches to the normal layout (Next steps shows the request as Waiting for acceptance) and the goal strip moves to step 3. The profile photo chosen earlier is kept after sign-up.</li><li class="_x" style="display:none"></li><li><b>Rule:</b> every block on Home has an empty version that says what will appear there and the one next step. Never show sample history to a person who has just signed up.</li></ul>
+<h3>Request card <span class="status s-conf">Confirmed</span></h3>
+<p class="cap">The student’s main card on Requests &amp; sessions. Top: avatar, alum name, topic. Middle: the four-step track (Request sent, Accepted, Choose a time, Session). Then <b>one next-step line</b> in a 12px-radius box: red tint with a red dot and red-ink text (9.19 : 1) when it is the student’s turn (“Your turn: pick one of Jamie’s open 30-minute times”), neutral Fill when they are waiting. Then <b>one action row</b>, 48px buttons, 12px apart: the Primary action first (Choose a time, Confirm session), Details of request as a Secondary button, Withdraw request as a quiet text link (less tempting than the main action), demo shortcuts last. On phones the two buttons stack full width.</p>
+<h3>Segmented control <span class="status s-conf">Confirmed</span></h3>
+<div class="stage"><div class="c-seg" role="group" aria-label="Show on the calendar"><button type="button" aria-pressed="false">Requests</button><button type="button" aria-pressed="true">Sessions</button></div></div>
+<p class="cap"><b>Where it is used:</b> on the <b>Home calendar card</b> only (Requests | Sessions). Sessions shows session days and CPS events; Requests shows the days a request was sent or accepted, plus CPS events. The legend and the card link change with it (“Upcoming” or “All requests”), and picking a day lists that day’s items under the calendar. The Requests &amp; sessions page uses the three tabs (Upcoming sessions / My requests / Past) in the same gray-track style. Home has no separate “Calendar” button; the calendar card and the sidebar item lead there.</p>
+<p class="cap">Switches one view between two or three modes on the same page: the Home calendar (Requests | Sessions) and the Requests &amp; sessions page. Buttons with <code>aria-pressed</code> inside a labelled group. The selected option is white, bold and has a shadow, so selection never depends on colour alone. Pair it with filter tabs underneath when the mode has sub-lists (Active / Past).</p>
+<h3>Surface card</h3>
+<div class="stage" style="background:var(--cps-canvas)"><div class="surface" style="max-width:420px;width:100%"><span class="eyebrow" style="color:var(--cps-muted)">My current goal</span><h4 style="font-size:26px;line-height:32px;margin-top:8px">Improve my game design portfolio</h4><p>Get focused feedback from an alumnus working in the game industry.</p></div></div>
+<p class="cap">24px radius, hairline, soft shadow, 80% white. Inner padding 22–24. A card has at most one primary action.</p>
+
+<h3>Person card <span class="status s-conf">Confirmed · v0.2</span></h3>
+<style>.pc2g{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px;width:100%}.pc2{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:12px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.08)}.pc2__ph{position:relative;aspect-ratio:4/5;border-radius:24px;background:#D8DCE1;display:grid;place-items:center;color:#4D534A;font-size:12px;text-align:center;padding:8px}.pc2__sv{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:999px;background:rgba(23,24,23,.55);color:#fff;display:grid;place-items:center}.pc2__b{display:flex;flex-direction:column;gap:4px;min-width:0;padding:4px 0}.pc2__pill{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,24,23,.12);font-size:11px;font-weight:500;white-space:nowrap}.pc2__pill.ok{color:#1F5C37}.pc2__pill.ok i{width:8px;height:8px;border-radius:50%;background:#2E7D4F}.pc2 h5{margin:6px 0 0;font-size:20px;line-height:26px;font-weight:500}.pc2__role{color:#626660;font-size:13px}.pc2__lab{margin-top:8px;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#626660}.pc2__why{margin:0;font-size:13px;line-height:18px}.pc2__row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:auto;padding-top:12px}.pc2__btn{display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:999px;font-weight:700;white-space:nowrap;font-size:14px}.pc2__btn.pri{background:#171817;color:#fff}.pc2__btn.sec{background:#fff;color:#171817;box-shadow:inset 0 0 0 1px #8A8D88}.pc2__meta{color:#626660;font-size:12px}</style>
+<div class="stage"><div class="pc2g">
+<div class="pc2" role="group" aria-label="Student view example"><div class="pc2__ph">Portrait (sample)<span class="pc2__sv ms" aria-hidden="true">bookmark</span></div><div class="pc2__b"><span class="pc2__pill ok"><i aria-hidden="true"></i>Open to requests</span><h5>Priya Shah</h5><div class="pc2__role">UX Researcher · CPS ’22</div><div class="pc2__lab">Why this match</div><p class="pc2__why">Portfolio feedback · Product design</p><div class="pc2__lab">Usually open</div><p class="pc2__why">Tue 6–8 PM · Thu 7–8 PM</p><div class="pc2__row"><span style="display:inline-flex;gap:8px;align-items:center"><span class="pc2__btn sec" style="width:40px;padding:0;justify-content:center" aria-hidden="true">✕</span><span class="pc2__btn sec">View profile</span></span></div></div></div>
+<div class="pc2" role="group" aria-label="Alum view example"><div class="pc2__ph">Portrait (sample)</div><div class="pc2__b"><span class="pc2__pill">New request</span><h5>Sam Torres</h5><div class="pc2__role">MPS Digital Media · Game Design</div><div class="pc2__lab">Asking for</div><p class="pc2__why">Portfolio feedback · 30 minutes</p><div class="pc2__lab">Why you</div><p class="pc2__why">Product storytelling and UX/UI career direction</p><div class="pc2__row"><span class="pc2__btn pri">Review request</span><span class="pc2__meta">Received 2 hours ago</span></div></div></div>
+</div></div>
+<p class="cap"><b>One component, three places.</b> The student’s “Suggested for you”, the alum’s “Student requests” and the Find alumni results all use the same horizontal card. On Find each card also has the round ✕ (“Not interested”); a hidden alum leaves the list and a gray bar above the grid says how many are hidden, with “Show them again”.</p>
+<p class="cap"><b>Responsive grid, every browser.</b> Columns are worked out from the width the grid actually has (minimum 380px per card, 16px gap), not from container queries, so Chrome, Safari, Firefox and Edge give the same result. Never an empty column; Home suggestions show one full row (two cards when stacked). Cards narrower than 400px use a 120px photo, narrower than 340px put the photo on top. The Home calendar stays in view while the main column scrolls. The top bar’s left and right edges match the page content, including “Back to Home”.</p>
+<p class="cap"><b>One component, three places (detail).</b> The student’s “Suggested for you”, the alum’s “Student requests” and the Find alumni results all use the same horizontal card. On Find it adds “Can help with” (the alum’s first two topics) above Why this match, has no Not a match button, and uses a 380px minimum column so topic names are never cut off (two across on a laptop, three on wide screens).</p>
+<p class="cap"><b>One component, two uses.</b> The student’s “Suggested for you” and the alum’s “Student requests” use the same card, so both dashboards look and behave alike. <b>Anatomy:</b> white Surface card, 24px radius (the one card radius), 12px padding; portrait on the left, 160 × 200px (4 : 5, 24px radius) with the status pill on its lower-left corner (white text on 78% ink, at least 7 : 1 over any photo); name 20/500; role line in Muted; labelled fields (11px capital labels, text clamped to two lines); a clock line for usual times; the action row at the bottom of the text column, button stretched to the column width. <b>Student:</b> “Open to requests” with a green dot, Why this match, Usually open, a Secondary <i>View profile</i> button, a 40px round <i>Not a match</i> (✕) button to the right of it (same Secondary outline as View profile), and the bookmark icon button on the photo. <b>Alum:</b> “New request”, Asking for, Why you, a Primary <i>Review request</i> button and “Received … ago”.</p>
+<p class="cap"><b>Layout rules.</b> Cards sit in a grid with a 380px minimum column: three across on very wide screens, two on a laptop, one when space is short. Under 420px wide (phones) the photo moves to the top, full width. The narrow photo leaves the text column room, so names, roles and reasons do not wrap word by word. Button labels never wrap; on the alum card “Received … ago” sits above the button. Home shows two cards in each role; “View all” leads to the full list. <b>Not a match (✕):</b> hides that alum from the student’s suggestions only (never visible to the alum) and the next match takes its place; a toast confirms it and “Restore hidden (n)” appears next to the section title. Same edge, hover, pressed and focus states as a Secondary button. <b>Accessibility:</b> the bookmark, the ✕ and the button carry the person’s name (“Save Priya Shah”, “Not a match: hide Priya Shah”, “View profile: Priya Shah”); after hiding, focus moves to “Restore hidden” so the action can be undone at once; status is a word, not only a colour; green text #1F5C37 on white is 7.94 : 1.</p>
+<h3>Portfolio link card <span class="status s-conf">Confirmed</span></h3>
+<div class="stage" style="align-items:flex-start"><a class="v4-plink" href="#components"><span class="v4-thumb"><small>Dribbble</small><b>Fintech design system</b><span>dribbble.com</span></span><span class="v4-row"><span>dribbble.com/jamieortega</span><em>Open ↗</em></span></a></div>
+<p class="cap"><b>One link per alum.</b> Most alumni already keep a full portfolio on one site, so the profile shows one card, not a gallery. The cover is generated from the link: the site is recognised from its address (Behance, Dribbble, ArtStation, itch.io, GitHub, Figma, Notion, Medium, YouTube, Vimeo, Instagram, LinkedIn, Canva; anything else is “Personal site”) and drawn in that site’s colour with the work title. It is not a screenshot, because a published page cannot load images from other sites; a production build can fetch the page’s own preview image into the same slot. The card opens the link in a new tab and says so to screen readers. Radius 12 (an inner box inside a 24px card). An alum with no link shows “Name hasn’t added a portfolio link yet.” Sample links carry “Sample link until Name adds their own” and only show a message when pressed, so nobody is sent to a stranger’s real page.</p>
+
+<h3>Calendar</h3>
+<div class="stage" style="align-items:flex-start;gap:28px"><div class="cal"><div class="h"><b>November 2026</b><span style="display:flex;gap:6px"><span class="c-ico" style="width:30px;height:30px;background:var(--cps-fill);box-shadow:none"><span class="ms" style="font-size:18px" aria-hidden="true">chevron_left</span></span><span class="c-ico" style="width:30px;height:30px;background:var(--cps-fill);box-shadow:none"><span class="ms" style="font-size:18px" aria-hidden="true">chevron_right</span></span></span></div><div class="g"><span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span><span class="dow">S</span><span></span><span></span><span></span><span></span><span></span><span></span><span class="d">1</span><span class="d">16</span><span class="d">17</span><span class="d">18</span><span class="d">19</span><span class="d today">20</span><span class="d">21</span><span class="d">22</span><span class="d">23</span><span class="d has sel">24</span><span class="d open">25</span><span class="d">26</span><span class="d open">27</span><span class="d">28</span><span class="d">29</span></div></div>
+<div style="max-width:260px"><div class="cap" style="margin:0"><b>Legend.</b> Red circle = a booked session. Gray circle = today. Ring = selected day. Red dot = open times from the alum whose request you can book.</div><div class="ev"><small>3:00–3:30 PM ET</small><b>Game portfolio review</b>with Minh Tran<br><span class="cap">Video · 30 minutes</span></div></div></div>
+<p class="cap">Monday first. Each day is a button with a full spoken label (“Tuesday, November 24, 1 session”). Arrow buttons move by month. Times that overlap your own sessions are never offered.</p>
+
+<h3>Calendar on phones <span class="status s-conf">Confirmed</span></h3>
+<div class="stage" style="align-items:flex-start"><div class="v4-agenda"><h5 class="t">Tue, Dec 1 · Today</h5><div class="v4-it"><i></i><div><b>Résumé Clinic: 20-Minute Reviews</b><span>CPS event</span></div></div><h5>Wed, Dec 2</h5><div class="v4-it s"><i></i><div><b>Game UX career Q&amp;A</b><span>12:00–12:30 PM ET · with Mihir Trivedi</span></div></div></div></div>
+<p class="cap">At 640px wide and below, the month grid is replaced by a list: only days that have something, grouped under a day label (today in CPS Red), one 56px row per session or event with its title and a second line (time and person for sessions, “CPS event” for events). A row opens the same detail as the grid. Copy never says “hover” on touch screens: “Tap a session or event for the details.” The page keeps 112px of space at the bottom so the floating Alstud button never covers the last row.</p>
+
+<h3>Form fields</h3>
+<div class="stage" style="align-items:flex-start"><div class="fld"><input id="d1" placeholder=" " value="Improve my game design portfolio"><label for="d1">My goal</label><div class="help">One sentence. Alumni see it only if you include it.</div></div><div class="fld err"><input id="d2" placeholder=" " value=""><label for="d2">Why I’m asking you</label><div class="help">Add one sentence so the alum knows why you picked them.</div></div><div class="fld"><textarea id="d3" placeholder=" ">I would like feedback on the storytelling in my case study.</textarea><label for="d3">My questions</label></div></div>
+<p class="cap">12px radius, 1px outline at rest, 2px CPS Red on focus, error in #B3261E with a text message. The label sits inside and floats up. Required fields are marked with *; the error always says what to do.</p>
+
+<h3>Profile photo and portfolio link fields <span class="status s-conf">Confirmed</span></h3>
+<div class="stage" style="align-items:flex-start"><div class="v4-photo"><i aria-hidden="true"></i><div><button class="c-btn c-btn--outline" style="min-height:40px">Change photo</button><p>Shown on your card and profile. A head-and-shoulders photo works best, in portrait (4:5), JPG or PNG under 3 MB.</p></div></div></div>
+<p class="cap"><b>Profile photo.</b> Never the browser’s own file picker (“Choose File · No file chosen”): it looks different in every browser and contradicts a photo that is already there. A 96px 4:5 preview, the same shape as the card photo, with a Secondary button: “Upload photo”, or “Change photo” once there is one. The file input stays in the page for keyboard and screen readers, focus shows on the button. Required for alumni.<br><b>Portfolio link.</b> Its own box under “About my experience”, marked optional: a Link field (https:// may be left out) and an optional Title (empty = the site name), then a live Preview of the card students will see. An address that is not a web address shows an error under the field and is not saved. Profile steps lists it as “Optional”, so it never blocks “Show me in search”.</p>
+
+<h3>Navigation</h3>
+<div class="stage" style="align-items:flex-start;gap:28px"><div class="rail" aria-label="Rail preview"><span class="logo">C</span><span class="it on"><span class="ms fill" aria-hidden="true">home</span></span><span class="it"><span class="ms" aria-hidden="true">search</span></span><span class="it"><span class="ms" aria-hidden="true">mail</span><span class="bd">1</span></span><span class="it"><span class="ms" aria-hidden="true">calendar_today</span></span><span class="it"><span class="ms" aria-hidden="true">video_library</span></span><span class="it"><span class="ms" aria-hidden="true">person</span></span></div>
+<div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:18px"><div class="topbar"><span class="q"><span class="ms" aria-hidden="true">search</span>Search CPS Connect</span><span class="c-ico"><span class="ms" aria-hidden="true">notifications</span></span><span class="c-ico c-ico--dark"><span class="ms" aria-hidden="true">tune</span></span></div><div class="bnav"><span class="on"><span class="ms fill" aria-hidden="true">home</span>Home</span><span><span class="ms" aria-hidden="true">search</span>Find</span><span><span class="ms" aria-hidden="true">mail</span>Requests</span><span><span class="ms" aria-hidden="true">calendar_today</span>Sessions</span><span><span class="ms" aria-hidden="true">video_library</span>Library</span></div></div></div>
+<p class="cap"><b>Rail</b> (desktop): a light cool-gray rail #EBEEF2 with a Line edge on the right. Current page: a white tile with a hairline and a 1–3px soft shadow, CPS Red icon and bold label (5.88 : 1), and a 4px red bar at the left edge. The white tile carries the state, so the page never needs a pink tint. Other items: Muted icon and label (5.0 : 1 on the rail); hover is a 70% white wash with ink. 54px targets, every icon has a text name for screen readers and a tooltip. <b>Bottom bar</b> (phone): five items with labels. <b>Top bar</b>: search, Weekly check-in (private, no points or streaks), notifications with a count, settings. Student: Home, Find alumni, My requests, Sessions, Library, My profile. Alum: Home, Student requests, Availability, Library, My profile.</p>
+
+<h3>Toast, banner, empty state, footer line</h3>
+<div class="stage stage--col"><span class="toast" role="status"><span class="ms" aria-hidden="true">check_circle</span>Check-in saved. Only you can see it.</span><div class="banner"><span class="ms" aria-hidden="true">info</span><div><b>Prototype</b>Fictional people and companies. Rules we have no research for are labelled “needs validation”.</div></div><div class="empty"><span class="ms" aria-hidden="true">event</span><p style="margin:8px 0 14px;font-weight:700">No sessions yet</p><button class="c-btn">Find alumni</button></div><div class="hfoot"><span><b>255k+</b> CPS alumni worldwide</span><span>·</span><span><b>18</b> open to requests</span><span class="sample">Sample data</span></div></div>
+<p class="cap">Toasts are polite live regions and disappear after 5 seconds; errors stay until dismissed. Empty states explain the next step and offer one action. The footer line separates real figures (cps.northeastern.edu) from platform figures, which are always Sample until the platform has real data.</p>
+</section>
+
+<section class="panel" id="patterns" aria-labelledby="h-patterns">
+<span class="eyebrow">Patterns · <span class="status s-prop">Proposed</span></span><h2 id="h-patterns">Patterns</h2>
+<p class="lead">Patterns combine components into the behaviour that makes the product work.</p>
+<h3>Request lifecycle</h3>
+<div class="stage stage--col"><ol class="steps" aria-label="Request lifecycle"><li class="done"><span class="n"><span class="ms" aria-hidden="true">check</span></span>Request sent<br><span class="cap" style="margin:0">Student writes topic, why, goal, 1–3 questions</span></li><li class="done"><span class="n"><span class="ms" aria-hidden="true">check</span></span>Accepted<br><span class="cap" style="margin:0">Alum accepts or declines with a reason</span></li><li class="cur"><span class="n"></span>Choose time<br><span class="cap" style="margin:0">Student picks one 30-minute slot</span></li><li><span class="n"></span>Meet<br><span class="cap" style="margin:0">Video by default. Private thank-you note after</span></li></ol></div>
+<p class="cap"><span class="status s-val">Needs validation</span> Request expiry, cancellation notice, reminder timing, request length limit and the monthly cap default (1) are placeholders until research confirms them.</p>
+<h3>Sample content</h3>
+<p>Anything that is not a real record carries a <span class="sample">Sample</span> tag in the same card: student stories, events, platform numbers, portraits. Stories also say “requires participant consent”. Real figures name their source.</p>
+<h3>Privacy</h3>
+<p>Email addresses are never displayed. Contact goes through the platform. The Weekly check-in and thank-you notes are private; the screen says so.</p>
+<h3>What this system never shows</h3>
+<div class="grid g2"><div class="dont"><h4>Not allowed</h4><ul><li>Ratings, stars, reputation scores</li><li>Response rankings, “usually replies in…”</li><li>Public leaderboards, points, streaks, badges</li><li>Match percentages (open decision)</li><li>Cancellation penalties</li></ul></div><div class="do"><h4>Use instead</h4><ul><li>A reason: “Portfolio storytelling · UX/UI career direction”</li><li>A private thank-you note</li><li>An activity summary only the alum sees</li><li>A check-in that asks a question, not a score</li></ul></div></div>
+</section>
+
+<section class="panel" id="content" aria-labelledby="h-content">
+<span class="eyebrow">Content · <span class="status s-prop">Proposed</span></span><h2 id="h-content">Content and voice</h2>
+<p class="lead">Plain, warm, specific. Short sentences. We talk about a student’s goal, not their performance.</p>
+<div class="tw"><table><thead><tr><th>Do</th><th>Instead of</th></tr></thead><tbody>
+<tr><td>Choose a time</td><td>Book now</td></tr>
+<tr><td>Nothing is booked until you choose a 30-minute slot.</td><td>Your session is pending.</td></tr>
+<tr><td>Jamie accepted your request.</td><td>Request approved.</td></tr>
+<tr><td>Alumni reply when they have time.</td><td>Average response time: 2 days.</td></tr>
+<tr><td>Email is never shown.</td><td>Your information is secure.</td></tr>
+<tr><td>Only you can see this.</td><td>Private</td></tr></tbody></table></div>
+<h3>Terms</h3>
+<p><b>Alum</b> (one person), <b>alumni</b> (several). <b>Request</b> (never “application”). <b>Session</b> is one 30-minute video conversation. <b>Alstud</b> is the name of the assistant; it is a scripted guide, not an AI advisor, and it does not give personal career advice or contact alumni. <span class="status s-val">Needs validation</span> Alstud’s scope and owner.</p>
+</section>
+
+<section class="panel" id="dark" aria-labelledby="h-dark">
+<span class="eyebrow">Foundations · <span class="status s-prop">Proposed · v0.3</span></span><h2 id="h-dark">Dark mode</h2>
+<p class="lead">A switch in the top bar turns the whole app dark. The page is a soft charcoal (#1A1A1A), not black, and cards sit one step lighter (#27292C), so depth reads the same way as in most dark themes. Hues are kept, so every light token has one dark partner. Photos, video and the embedded admin console keep their real colours; the logo wordmark turns white. The choice is remembered on that browser.</p>
+<div class="tw"><table><thead><tr><th>Token</th><th>Light</th><th>Dark (as rendered)</th></tr></thead><tbody><tr><td>Page</td><td><span class="sw-note" style="background:#F2F4F7"></span>#F2F4F7</td><td><span class="sw-note" style="background:#1A1A1A"></span>#1A1A1A</td></tr><tr><td>Card (Surface)</td><td><span class="sw-note" style="background:#FFFFFF"></span>#FFFFFF</td><td><span class="sw-note" style="background:#27292C"></span>#27292C</td></tr><tr><td>Tonal button (retired in v0.4)</td><td><span class="sw-note" style="background:#E6EAEE"></span>#E6EAEE</td><td><span class="sw-note" style="background:#3C3F43"></span>#3C3F43</td></tr><tr><td>Line</td><td><span class="sw-note" style="background:#DDE1E5"></span>#DDE1E5</td><td><span class="sw-note" style="background:#2F3236"></span>#2F3236</td></tr><tr><td>Outline</td><td><span class="sw-note" style="background:#8A8D88"></span>#8A8D88</td><td><span class="sw-note" style="background:#747672"></span>#747672</td></tr><tr><td>Ink (text, primary button)</td><td><span class="sw-note" style="background:#171817"></span>#171817</td><td><span class="sw-note" style="background:#D2D3D2"></span>#D2D3D2</td></tr><tr><td>Muted</td><td><span class="sw-note" style="background:#626660"></span>#626660</td><td><span class="sw-note" style="background:#939691"></span>#939691</td></tr><tr><td>CPS Red</td><td><span class="sw-note" style="background:#C8102E"></span>#C8102E</td><td><span class="sw-note" style="background:#FF97AF"></span>#FF97AF</td></tr><tr><td>Red tint / Red ink</td><td>#F7E7E9 / #7A0E20</td><td>#342729 / #FFB3C2</td></tr><tr><td>Accepted bg / ink</td><td>#E4F1E7 / #1F5C37</td><td>#202A22 / #84B597</td></tr><tr><td>Waiting bg / ink</td><td>#F5ECD9 / #6B4A12</td><td>#2F2819 / #C0A679</td></tr></tbody></table></div>
+<h3>Contrast in dark mode</h3>
+<div class="tw"><table><thead><tr><th>Pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody><tr><td>Ink on Card / on Page</td><td><b>9.72 / 11.59 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Muted on Card / on Page</td><td><b>4.87 / 5.81 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>CPS Red text on Card / on Page</td><td><b>7.15 / 8.53 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Label on a red button (dark text on rose)</td><td><b>7.15 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Ink on Tonal button</td><td><b>7.05 : 1</b></td><td><span class="ok">AAA</span></td></tr><tr><td>Red ink on Red tint · Accepted · Waiting</td><td><b>8.50 · 6.38 · 6.24 : 1</b></td><td><span class="ok">AA</span></td></tr><tr><td>Outline on Card (control edges, needs 3 : 1)</td><td><b>3.18 : 1</b></td><td><span class="ok">Pass</span></td></tr><tr><td>Card on Page (separation; decorative)</td><td><b>1.19 : 1</b></td><td><span class="cap" style="margin:0">Cards also keep their hairline edge</span></td></tr></tbody></table></div>
+<p class="cap"><b>Measured on screen</b> (Chromium, 1440px, the same 12 student and alum pages): 1,002 visible text items, 0 below AA, lowest 4.57 : 1. Two items were fixed for dark mode: past event cards are no longer faded (their 75% opacity dropped them to 3.6 : 1), and calendar weekday letters use a slightly stronger gray. Method: the real dark-mode pixels of each glyph were compared with the background under it. <b>Rule:</b> because dark mode has less contrast headroom, never fade text with opacity; use the Muted colour instead.</p>
+<div class="grid g2" style="margin-top:12px">
+<div class="do"><h4>Do</h4><ul><li>Put the switch in the top bar as a 40px round icon button (moon in light mode, sun in dark mode) with the name “Dark mode” and <code>aria-pressed</code>.</li><li>Keep photos, video and embedded tools in their real colours.</li><li>Check new colours in both modes before adding them.</li></ul></div>
+<div class="dont"><h4>Don’t</h4><ul><li>Don’t rely on shadows to separate cards in dark mode; the card edge (hairline or Outline) does that.</li><li>Don’t add a colour that only works on white.</li></ul></div>
+</div>
+<div class="banner" style="margin-top:16px"><span class="ms" aria-hidden="true">info</span><div><b>Open decision <span class="status s-val">Needs validation</span></b>In dark mode CPS Red renders as a light rose (#FF9CBA). It passes contrast easily but is less saturated than the brand red. Before v1.0, decide whether brand approves this or wants a hand-picked dark red (for example a lighter coral) for buttons and badges.</div></div>
+</section>
+
+<section class="panel" id="header" aria-labelledby="h-header">
+<span class="eyebrow">Patterns · <span class="status s-conf">Confirmed</span></span><h2 id="h-header">Header and search</h2>
+<p class="lead">One top bar on every page. The search field comes first, on the far left; notifications and the dark-mode switch sit on the right (alumni also see “Open to requests”). The role switch lives only on the sign-in page, and Watch demo only there too.</p>
+<ul class="cap" style="margin:0;padding-left:18px"><li><b>Search field:</b> pill shape (999px radius), 40px high, white with the Outline edge, search icon on the left, placeholder in Muted. Every search field in the product uses this shape.</li><li><b>One avatar:</b> the account button lives once, at the bottom of the sidebar. The top bar does not repeat it; that spot holds the dark-mode switch.</li><li><b>“All events” and “Read more stories”</b> open full pages (Events, Student stories or Alumni stories) with a Back to Home link, not side drawers, so the lists have room, have their own address and work with the browser’s Back button.</li><li><b>Small screens</b> (under about 900px): the compact top bar shows the logo, the dark-mode switch, notifications and the account button, and a “View as” strip under it keeps the Student / Alum / Admin switch reachable.</li></ul>
+</section>
+
+<section class="panel" id="a11y" aria-labelledby="h-a11y">
+<span class="eyebrow">Accessibility · <span class="status s-conf">Confirmed, measured Dec 7, 2026</span></span><h2 id="h-a11y">Accessibility</h2>
+<p class="lead">The target is WCAG 2.2 AA. v0.2 is checked two ways: every colour pair is calculated from its hex value (see Color), and the prototypes built with these tokens were measured on screen.</p>
+<div class="tw"><table><thead><tr><th>Area</th><th>Rule</th><th>WCAG</th></tr></thead><tbody>
+<tr><td>Text contrast</td><td>Body text 4.5 : 1, large text 3 : 1. Every text token passes on Surface, Page, Fill and Fill strong. Two limits: Outline is never text; Muted and Red are never placed on Line.</td><td>1.4.3</td></tr>
+<tr><td>Non-text contrast</td><td>Control edges use Outline (3.36 : 1). Focus ring, step dots and calendar dots are 5.88 : 1 or more. Hairline and Line are decorative only.</td><td>1.4.11</td></tr>
+<tr><td>Focus</td><td>2px white gap plus 2px ink ring on light surfaces; white ring on dark cards, the drawer and the footer bar. Never removed, never hidden under a sticky bar.</td><td>2.4.7, 2.4.11</td></tr>
+<tr><td>States</td><td>Default, hover, pressed, focus and disabled exist for every control (see Components). Selected state is shown by fill and weight and exposed as <code>aria-pressed</code> or <code>aria-selected</code>.</td><td>1.4.1, 4.1.2</td></tr>
+<tr><td>Targets</td><td>Controls are 32, 40 or 48px high. Never below 24px. Inline text links inside a sentence are exempt; a link that stands on its own line (Edit goal, All events, Cancel, About this prototype) is at least 24px high. Calendar event chips are at least 24px. Grid cells that must line up with a 7-day week (34–36px) are not resized.</td><td>2.5.8</td></tr>
+<tr><td>Status</td><td>Colour is never the only signal. Every status has a word.</td><td>1.4.1</td></tr>
+<tr><td>Names</td><td>Icon-only controls have a text name. In the collapsed sidebar every icon has an <code>aria-label</code> (badge count included) and a tooltip on hover and keyboard focus that Esc can hide. Cards that open a profile are labelled “Open profile: Name”. Calendar days are read in full, with their count of sessions, request updates and events.</td><td>1.1.1, 2.4.6</td></tr>
+<tr><td>Keyboard</td><td>Everything reachable and operable. Esc closes dialogs, drawers and popovers; focus returns to the opener. After a toggle the focus stays on the pressed option.</td><td>2.1.1, 2.4.3</td></tr>
+<tr><td>Motion</td><td>Respect reduced motion: no slide, no scale, no smooth scroll.</td><td>2.3.3</td></tr>
+<tr><td>Click feedback and timing</td><td>Every clickable element has a pointer cursor, a hover change and a press change (buttons scale to 98%, icon buttons and calendar days to 92–94%, clickable cards lift on hover). Hover and press transitions 100–150ms. Page changes and the sign-in entrance follow the Motion table: short, decelerating, cards in one row enter together, no exit animation, nothing at all under reduced motion. Rapid clicks cancel animation but the final state and focus are always correct. Taps on touch screens act immediately (<code>touch-action: manipulation</code>). Checked against the UI UX Pro Max pre-delivery checklist (MIT licence).</td><td>2.5.x, 2.3.3</td></tr>
+<tr><td>Images</td><td>Illustrated or AI-generated portraits are labelled as samples. Real photos need a consent record before use.</td><td>—</td></tr>
+<tr><td>Live regions</td><td>Toasts use <code>role="status"</code>. The calendar day list is a polite live region. Errors are announced next to the field.</td><td>4.1.3</td></tr></tbody></table></div>
+<h3>Measured on screen</h3>
+<p class="cap" style="margin:0 0 10px">Method: Chromium at 1440px wide, 12 student and alum pages. Text was hidden, the real pixels behind every visible line of text were sampled, and the WCAG ratio was computed against the text colour. Hidden and screen-reader-only text was skipped. Chromium only: Safari and Firefox were not tested.</p>
+<div class="tw"><table><thead><tr><th>Build</th><th>Text items</th><th>Below AA</th><th>Lowest ratio</th></tr></thead><tbody>
+<tr><td>Prototype v40 (this system, warm neutrals)</td><td>771</td><td><b>0</b></td><td>4.83 : 1 (Muted on the segmented track)</td></tr>
+<tr><td>Team build v27, before this system</td><td>1,005</td><td>12 real, 1 false alarm</td><td>3.45 : 1 (gray #8A8A8A step labels and weekday letters); 3.77 : 1 (“Join video call”)</td></tr>
+<tr><td>Team build v28, with this system (cool neutrals)</td><td>1,022</td><td><b>0 real</b>, 1 false alarm</td><td>4.73 : 1</td></tr>
+<tr><td>Prototype V3.6.1, Dec 8 (17 student and alum page states, 1440px and 390px)</td><td>1,158</td><td><b>0</b></td><td>Not recorded. Method differs: text colour against the nearest solid background, not sampled pixels.</td></tr>
+</tbody></table></div>
+<p class="cap">The false alarm is a truncated line in a Next steps card: the hidden part of the text runs under a button, and the visible part (“Portfo…”) sits on white. Keyboard focus and hover were checked on 12 button types in v28; all show a change on hover and a focus ring.</p>
+</section>
+
+<section class="panel" id="governance" aria-labelledby="h-gov">
+<span class="eyebrow">Governance · <span class="status s-prop">Proposed</span></span><h2 id="h-gov">Governance and open decisions</h2>
+<p class="lead">A design system only works if somebody owns it. These items need an owner or a decision before v1.0.</p>
+<div class="tw"><table><thead><tr><th>Item</th><th>Status</th><th>Owner</th></tr></thead><tbody>
+<tr><td>Approve brand red #C8102E as final</td><td><span class="status s-val">Needs validation</span></td><td>To be named (Prof Alex / CPS)</td></tr>
+<tr><td>Rose card fill darkened to #8F6359 for contrast</td><td><span class="status s-prop">Proposed</span></td><td>Design team</td></tr><tr><td>Cool neutrals (page #F2F4F7) instead of warm gray</td><td><span class="status s-prop">Proposed</span></td><td>Design team</td></tr><tr><td>One family: Lato (400, 700, 900). Decided Dec 8: the latest prototype uses it everywhere.</td><td><span class="status s-conf">Confirmed</span></td><td>Design team</td></tr><tr><td>Type scale 12, 13, 14, 16, 18, 20, 24, 32; nothing below 12px. Decided Dec 8, replaces the 10 / 11px labels of v0.1.5 for readability.</td><td><span class="status s-conf">Confirmed</span></td><td>Design team</td></tr><tr><td>700 below 14px only for buttons, status, eyebrows and link labels; reading text stays 400. Decided Dec 8.</td><td><span class="status s-conf">Confirmed</span></td><td>Design team</td></tr><tr><td>Card entrance after sign-in: one short stagger (400 ms, 30 ms apart), rows together. Decided Dec 8, see Motion.</td><td><span class="status s-conf">Confirmed</span></td><td>Design team</td></tr><tr><td>Page gradient background: tried on the sign-in page and dashboards Dec 8, rejected. The page stays plain.</td><td><span class="status s-conf">Confirmed</span></td><td>Design team</td></tr><tr><td>Admin view aligned with v0.5: rail, buttons, switches, labels, avatar menu</td><td><span class="status s-conf">Confirmed</span></td><td>Design team</td></tr><tr><td>Three status colours only (light green, yellow, pink), pill shape</td><td><span class="status s-conf">Confirmed</span></td><td>Design team</td></tr><tr><td>“Usually free Tue · Wed” on person cards</td><td><span class="status s-prop">Proposed</span></td><td>Design team</td></tr><tr><td>Right-hand “My sessions” calendar on the Requests page: removed (it repeated the list and the calendar flyover). A Calendar button next to the page title opens the flyover on every screen size.</td><td><span class="status s-conf">Confirmed</span></td><td>Design team</td></tr>
+<tr><td>Match percentage: show a number, a level, or only reasons</td><td><span class="status s-val">Needs validation</span></td><td>Prof Alex</td></tr>
+<tr><td>Real photos and alumni consent (spotlight, cards)</td><td><span class="status s-val">Needs validation</span></td><td>CPS marketing / alumni relations</td></tr>
+<tr><td>Alstud scope, content owner and moderation</td><td><span class="status s-val">Needs validation</span></td><td>To be named</td></tr>
+<tr><td>Library review owner and content guidelines</td><td><span class="status s-val">Needs validation</span></td><td>To be named</td></tr>
+<tr><td>Dark mode</td><td><span class="status s-prop">Proposed</span> Not designed in v0.1</td><td>Design team</td></tr></tbody></table></div>
+<h3>Change log</h3>
+<div class="tw"><table><tbody><tr><td><b>v0.1</b></td><td>Nov 2026</td><td>First version, built from the prototype: tokens, 14 components, 5 patterns, accessibility rules.</td></tr><tr><td><b>v0.9</b></td><td>Dec 9, 2026</td><td>Liquid glass on the functional layer (floating sidebar slab, scroll-edge top bar, glass tab bar, menus and dialogs), ambient page wash, fallbacks. Live session timing rules (10-minute join window, Live from start to end). Prototype banners hidden for testing. Reminder once per tester, under the top bar, auto-hide. External links on the title row; Sort by on the filter row. Book icon for Library. Staff Library review. Accessibility audit: 0 axe violations.</td></tr><tr><td><b>v0.8</b></td><td>Dec 9, 2026</td><td>Requests &amp; sessions after the teacher’s review: one full-width card for requests and sessions with a four-step short timeline (Request sent, Accepted, Scheduled, Completed) and a Today tick, renamed status labels, one action per session card, booking inside the card. Calendar flyover with List | Month. Reminders before every session: push card, pinned “Coming up” update, reminder line in the panel.</td></tr><tr><td><b>v0.7</b></td><td>Dec 9, 2026</td><td>Live session state and the video call room. Calendar export menu (Google, Outlook, .ics) with automatic in-app calendar. Library bookmarks and Sort by → Saved, same as Find alumni. Back links 13px Muted with one arrow; breadcrumb for deeper pages. Centred panels with a safe close button; one person per panel. One-per-row request lists; alum stat cards as links. Tour icon, Watch demo only on sign-in, no sidebar Alstud icon. Proposed: sidebar red-circle current page, gray top bar, Settings structure.</td></tr><tr><td><b>v0.6</b></td><td>Dec 9, 2026</td><td>Primary buttons are CPS Red everywhere (sign-in included); Watch demo is Secondary. Ink Navy #101920 for text. Category tags in one cool tint; durations are plain text. Empty states, first-run tour for all three views, request summary with shared link, link field in the request form, no prep checklist. Photo first on profile and event forms. Mentor guide as steps. Calendar button replaces the side calendar on phones.</td></tr><tr><td><b>v0.5</b></td><td>Dec 8, 2026</td><td>Four button roles; disabled is gray fill with no outline and a line saying when it opens. One switch style (gray track, white tile) everywhere, including the sign-in role switch. Three status colours as 24px pills. New step track (green done, red current, yellow waiting, no pulse). Every overlay centred on a scrim; the calendar flyover has two panes and replaces the Calendar page. Request-sent confirmation. Back links go to the page you came from, with the arrow centred. Words: Request / Session, My requests, five topics. Admin aligned. Rejected: card shadows, page gradient.</td></tr><tr><td><b>v0.4</b></td><td>Dec 8, 2026</td><td>Tonal button retired: gray fill means disabled only, every former Tonal button is Secondary. One count badge (Fill strong). Stacked sections versus tabs. New: portfolio link card, profile photo and portfolio link fields, calendar list on phones, profile side panel actions. Standalone text links at least 24px high. Decided: the latest prototype is the reference; one family Lato (400, 700, 900); type scale 12–32 with nothing below 12px; 700 below 14px only for short labels; one short card entrance after sign-in. Rail: light gray, current page as a white tile with a red icon.</td></tr><tr><td><b>v0.3.1</b></td><td>Dec 7, 2026</td><td>Click feedback and timing rule. Events icon is a ticket (local_activity). One card radius (24). Tonal button. Next steps list in one card. Softer dark mode.</td></tr><tr><td><b>v0.3</b></td><td>Dec 7, 2026</td><td>Dark mode (Proposed; softened: charcoal page #1A1A1A, cards #27292C): token pairs, contrast, on-screen results, rules. Header and search pattern: pill search on the far left, one avatar, dark-mode switch in its place, View as strip on small screens.</td></tr><tr><td><b>v0.2</b></td><td>Dec 7, 2026</td><td>Measured against WCAG 2.2 AA. Cool neutrals with the same lightness (page #F2F4F7, fill #EEF2F6, fill strong #E6EAEE, line #DDE1E5). New Outline token #8A8D88 for control edges (3 : 1). Five interaction states for every control. Heights 32 / 40 / 48. New: segmented control, step track. Rose darkened to #8F6359. Non-text contrast table and on-screen results added.</td></tr><tr><td><b>v0.1.5</b></td><td>Nov 2026</td><td>Label hierarchy: eyebrow labels 10/500, chips and tags 11/400–500, status 10/500, interactive filter chips 12/500; nothing under 14px heavier than 500; names 500. Generated covers kept inside the brand palette.</td></tr><tr><td><b>v0.1.4</b></td><td>Nov 2026</td><td>Person cards: one light sage fill, photo fills the column. Alum Sessions (three levels). Olive and rose kept only for the alum’s student-request cards.</td></tr><tr><td><b>v0.1.3</b></td><td>Nov 2026</td><td>Student Sessions: list row, day panel, session detail, five-step progress, checklist. Documented where the calendar markers and the amber “Confirmed” status stand.</td></tr><tr><td><b>v0.1.2</b></td><td>Nov 2026</td><td>Audit of the prototype against this system: chips, pills and initials on the rose card darkened for contrast; tabs became pills; logo hit area 44px; rules for target sizes, radii and spacing now match the approved design.</td></tr><tr><td><b>v0.1.1</b></td><td>Nov 2026</td><td>Person card: icon bookmark button, program chip, availability line, +N chip, hide and View profile actions (inspired by the NUsource card actions; horizontal layout kept).</td></tr></tbody></table></div>
+</section>
+
+<section class="panel hist" id="history" aria-labelledby="h-history"><span class="eyebrow">Archive</span><h2 id="h-history">History: retired styles</h2><p class="lead">Styles that earlier versions used and the current prototype no longer does. Kept only so the team can see what changed and why. Do not use them in new screens.</p><h3>Goal strip <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> My Goal was removed from Home (Dec 8).</p>
+<p class="cap">The student’s goal sits at the very top of Home, right under the greeting, as one slim card (56px high): “My goal” label, the goal title, four small progress dots (done = olive, current = red and slightly larger, to do = outlined) with “Step n of 4 · current step”, and an “Edit goal” link. It replaces the larger goal card further down the page. <b>Why:</b> setting the goal is the first step of the journey and explains why alumni are suggested, but on a returning visit the next session and actions matter most, so the goal is visible first without pushing them down. The dots are display only (not buttons); each dot has hidden text for screen readers, and “Edit goal” is the one control.</p>
+<h3>Next steps list <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> “Next steps” became the My requests tab (Dec 8).</p>
+<p class="cap">“Next steps” on student Home is one list, so it sits in <b>one card</b> with one row per request and a Line divider between rows, not in separate cards side by side. Rows are full width, so names and summaries are not cut off; the request that needs the student’s action comes first. Each row: avatar, name, one-line summary, status tag under it, and one button on the right (Primary when it is the student’s turn, e.g. Choose a time; Secondary otherwise, e.g. View request).</p>
+<h3>Step track <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> Replaced by the v0.5 step track (green done, red current, yellow waiting).</p>
+<style>.c-st2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:520px}.c-st2 li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;line-height:18px;font-weight:500;text-align:center}.c-st2 li:not(:first-child)::before{content:"";position:absolute;top:14px;left:calc(-50% + 18px);right:calc(50% + 18px);height:3px;border-radius:2px;background:#C8102E}.c-st2 li.todo:not(:first-child)::before{background:#DDE1E5}.c-st2 i{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;font-weight:700;color:#fff;background:#fff;box-shadow:inset 0 0 0 2px #8A8D88}.c-st2 .done i{background:#3E4A3A;box-shadow:none}.c-st2 .cur i{background:#C8102E;box-shadow:none}.c-st2 .cur{color:#C8102E;font-weight:700}.c-st2 .todo{color:#626660}</style>
+<div class="stage stage--col"><ol class="c-st2" aria-label="Goal progress, returning student"><li class="done"><i aria-hidden="true">✓</i>Set goal</li><li class="done"><i aria-hidden="true">✓</i>Find an alum</li><li class="done"><i aria-hidden="true">✓</i>Have a session</li><li class="cur" aria-current="step"><i aria-hidden="true"></i>Act on it</li></ol><ol class="c-st2" aria-label="Goal progress, new student"><li class="done"><i aria-hidden="true">✓</i>Set goal</li><li class="cur" aria-current="step"><i aria-hidden="true"></i>Find an alum</li><li class="todo"><i aria-hidden="true"></i>Have a session</li><li class="todo"><i aria-hidden="true"></i>Act on it</li></ol></div>
+<p class="cap">The goal card at the top of student Home: four 28px dots joined by a 3px line, labels underneath, then one bold “Next: …” line. <b>Done</b> = dark olive dot #3E4A3A with a white check (9.35 : 1). <b>Current</b> = CPS Red dot, red bold label (5.88 : 1) and <code>aria-current="step"</code>. <b>To do</b> = white dot with the Outline edge (3.36 : 1) and a Muted label (5.85 : 1). The line is red up to the current step and Line gray after it (decorative; the dots carry the state). Each step also has hidden text (“done”, “current step”, “not started”) for screen readers. Above the line the card shows the goal and a short description; “Edit goal” sits top right.</p>
+
+<h3>Tabs <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> Black selected tabs looked like primary buttons. Replaced by the gray track with a white tile (v0.5).</p>
+<div class="stage"><div class="c-tabs" role="tablist" aria-label="Requests"><button class="c-tab on" role="tab" aria-selected="true">Active <i>3</i></button><button class="c-tab" role="tab" aria-selected="false">Past <i>0</i></button></div></div>
+<p class="cap">Tabs are pills, 40px high. The selected tab is black with white text and a translucent count; the others are white with the Outline edge (3.36 : 1). Use tabs to split one list into states (Active / Past, Pending / Accepted / Past), never for navigation between pages.</p>
+<h3>Counts and stacked sections <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> The Requests page now uses tabs with subheadings inside (v0.5); zero counts are hidden.</p>
+<div class="stage stage--col" style="max-width:520px"><span class="v4-sec">Choose a time <i>1</i></span><span class="v4-sec">Past <i>2</i></span><button class="c-btn c-btn--outline" style="align-self:flex-start;min-height:40px" aria-expanded="false">Show past sessions ▾</button></div>
+<p class="cap"><b>One count badge everywhere.</b> 20px high pill, Fill strong #E6EAEE, Muted number at 500. The same badge sits next to a section heading and inside an unselected tab; inside the selected tab it turns translucent white. Fill #EEF2F6 is not used for counts because it disappears on the page colour #F2F4F7.<br><b>Sections, not tabs, when one state needs action.</b> The student’s Requests &amp; sessions page stacks Upcoming sessions, Choose a time, Waiting for a reply and Past, so a request that needs the student is never hidden behind a tab. The alum’s list uses tabs (New / Accepted / Past) because the alum works through one state at a time. Past opens with a Secondary button that reads “Show past sessions” and sets <code>aria-expanded</code>; the heading already shows the count, so the button does not repeat it.</p>
+
+<h3>Status pills, chips and tags <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> Replaced by three status colours as pills and the teal category tag (v0.5–v0.6).</p>
+<div class="stage"><span class="pill2 p-ok">Accepted</span><span class="pill2 p-wait">Waiting</span><span class="pill2 p-neutral">Booked</span><span class="pill2 p-neutral">Declined</span><span class="chip on">Open to requests only</span><span class="chip">Guidance topic ▾</span><span class="sample">Sample</span><span class="sample">Sample data</span></div>
+<p class="cap"><b>Mapping.</b> Accepted = green. Waiting = amber. Booked, Declined, Closed = neutral. Brand tint is used only for selected filters and the Sample tag. Status always shows a word.</p>
+
+<h3>Alumni photo card <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> Replaced by the Person card (v0.2).</p>
+<div class="stage" style="align-items:flex-start;gap:20px" id="cards-demo"></div>
+<p class="cap"><b>Anatomy.</b> Portrait (130×175 in lists, 220×246 on the home carousel) with a program chip (graduation-cap icon plus program, truncated); bookmark icon button at the top right; name (20/700); role · CPS ’YY; one availability line (green dot + “Open to requests”); “Why this match” (one line, no score); “Can help with” chips with a <b>+N</b> chip for the rest; then two actions: <b>hide</b> (X) and <b>View profile</b>. The card is one light sage fill (#EEF0EA) in every list, and the photo is as tall as the text beside it, so there is no empty space under it. The layout stays horizontal. The whole card opens the profile drawer; the bookmark, X and View profile are separate buttons above the card link. <b>Hide</b> removes the suggestion for the student only (private, never visible to the alum) and can be restored from “Restore hidden”. <b>Selected</b> shows a 2px CPS Red outline. If no photo exists the tile shows a person icon and “Photo not provided”. The portraits here are illustrations, not real people: <span class="sample">Sample</span> The dark card in the demo is the alum’s <b>student-request card</b> (olive or rose, white text, one white “Review request” button).</p>
+
+<h3>Request row <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> Replaced by one-per-row request cards and centred panels (v0.7).</p>
+<div class="stage stage--col" style="max-width:520px"><button class="rrow acc"><span class="av"><span class="ms" aria-hidden="true">person</span></span><span class="t"><b>Jamie Ortega</b><span>Portfolio feedback · Accepted</span></span><span class="c-btn c-btn--sm">Choose a time</span></button><button class="rrow"><span class="av"><span class="ms" aria-hidden="true">person</span></span><span class="t"><b>Avery Reed</b><span>Interview prep · Waiting</span></span><span class="c-btn c-btn--sm c-btn--warm">View request</span></button></div>
+<p class="cap">The whole row is one button that opens the request-steps dialog. The pill inside is a visual label, not a second button. Accepted is highlighted and listed first.</p>
+
+<h3>Progress: goal steps and request steps <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> Goal steps were removed with My Goal; request steps use the v0.5 step track.</p>
+<div class="stage stage--col"><div><b style="font-size:13px">Goal (4 steps)</b></div><ol class="steps" aria-label="Goal progress"><li class="done"><span class="n"><span class="ms" aria-hidden="true">check</span></span>Set goal</li><li class="done"><span class="n"><span class="ms" aria-hidden="true">check</span></span>Find an alum</li><li class="cur" aria-current="step"><span class="n"></span>Focused session</li><li><span class="n"></span>Next action</li></ol><div style="margin-top:14px"><b style="font-size:13px">Request (4 steps)</b></div><ol class="steps" aria-label="Request progress"><li class="done"><span class="n"><span class="ms" aria-hidden="true">check</span></span>Request sent</li><li class="done"><span class="n"><span class="ms" aria-hidden="true">check</span></span>Accepted</li><li class="cur" aria-current="step"><span class="n"></span>Choose time</li><li><span class="n"></span>Meet</li></ol></div>
+<p class="cap"><b>Goal steps are fixed:</b> Set goal → Find an alum → Focused session → Next action. <b>Request steps are fixed:</b> Request sent → Accepted → Choose time → Meet. Done = dark green check, current = red, future = outlined. The connector is red up to the current step. Steps never show percentages.</p>
+
+<h3>Dialog and drawer <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> Side drawers were retired: every panel is centred on a dimmed page (v0.5, v0.7).</p>
+<div class="stage" style="align-items:flex-start;gap:24px"><div class="dlg"><span class="eyebrow">Accepted request</span><h4>Portfolio feedback with Jamie</h4><ol class="steps" aria-label="Request progress" style="margin:0 0 18px"><li class="done"><span class="n"><span class="ms" aria-hidden="true">check</span></span>Request sent</li><li class="done"><span class="n"><span class="ms" aria-hidden="true">check</span></span>Accepted</li><li class="cur"><span class="n"></span>Choose time</li><li><span class="n"></span>Meet</li></ol><div style="display:flex;gap:12px"><button class="c-btn c-btn--tonal">View request</button><button class="c-btn" style="flex:1">Choose a time →</button></div></div>
+<div class="drw"><span style="font-size:14px;font-weight:700">Alumni profile</span><span style="font-size:11px;opacity:.75;margin-top:-10px">Fictional profile · sample image</span><div class="box"><small>Why this match</small><b>Portfolio storytelling + UX/UI</b></div><div class="chips"><span>Portfolio feedback</span><span>UX/UI</span><span>Résumé</span></div><button class="c-btn c-btn--white" style="width:100%">Choose a time</button></div></div>
+<p class="cap"><b>Dialog</b>: centred, 32px radius, white, 40px padding, closes with Esc, the X button and a click on the scrim; focus moves to the close button first. <b>Drawer</b>: slides from the right (bottom sheet on phones), flat #3E3E2F, white text only at full strength, closes with Esc and the scrim, returns focus to the card that opened it. The state of the primary button follows the real request state (Request / Request sent / Choose a time / View session / Full this month).</p>
+
+<p class="cap"><b>Profile side panel.</b> The panel opens outside the page frame, so it must use the same button tokens directly: one black pill for the action (Request a 30-minute session, Choose a time, View your session), a gray pill with Muted label when it cannot be used (Request sent, Full this month), and “See full calendar” as a Secondary button with the Outline edge.</p>
+
+<h3>Sessions: list row, day panel and detail <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> The separate Sessions page and the prep checklist were removed; sessions live in Requests & sessions and the calendar flyover (v0.6).</p>
+<div class="stage" style="align-items:flex-start;gap:24px"><div style="display:flex;flex-direction:column;gap:10px;flex:1 1 320px;max-width:380px"><div class="c-srow sel"><span class="av" style="background:#8F6359">MT</span><span class="t"><b>Game portfolio review</b><span>with Minh Tran</span><small>3:00–3:30 PM ET · Video</small><i class="c-sp ok">Scheduled</i></span><span class="ms" aria-hidden="true">chevron_right</span></div><div class="c-srow"><span class="av" style="background:#425038">JO</span><span class="t"><b>Portfolio feedback</b><span>with Jamie Ortega</span><small>12:00–12:30 PM ET · Video</small><i class="c-sp ok">Scheduled</i></span><span class="ms" aria-hidden="true">chevron_right</span></div><div class="c-srow"><span class="av" style="background:#4A4E50">AR</span><span class="t"><b>Résumé review</b><span>with Avery Reed</span><small>Completed · 30 minutes</small></span><span class="ms" aria-hidden="true">chevron_right</span></div></div>
+<div style="flex:1 1 320px;max-width:420px"><div class="dlg" style="padding:24px;max-width:none"><span class="eyebrow">Tuesday</span><h4 style="margin:4px 0 2px">November 24</h4><p class="cap" style="margin:0 0 12px">1 scheduled session</p><div style="padding:16px 18px;border-radius:24px;box-shadow:inset 0 0 0 1px var(--cps-outline)"><i class="c-sp ok">Scheduled</i><b style="display:block;font-size:20px;margin:8px 0 2px">Game portfolio review</b><span class="cap" style="margin:0">3:00–3:30 PM ET · Taylor + Minh · You and one CPS alum</span></div><div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><button class="c-btn" style="width:100%">Open session details</button><button class="c-btn c-btn--tonal" style="width:100%">Add to calendar</button></div></div></div></div>
+<div class="stage stage--col" style="margin-top:12px"><ol class="steps" aria-label="Session progress"><li class="done"><span class="n"><span class="ms" aria-hidden="true">check</span></span>Requested</li><li class="done"><span class="n"><span class="ms" aria-hidden="true">check</span></span>Accepted</li><li class="done"><span class="n"><span class="ms" aria-hidden="true">check</span></span>Scheduled</li><li class="cur" aria-current="step"><span class="n"></span>Prepare</li><li><span class="n"></span>Meet</li></ol><div class="c-chks"><span class="c-chk on"><i><span class="ms" aria-hidden="true">check</span></i>Portfolio link attached to the request</span><span class="c-chk"><i></i>Choose two projects for discussion</span><span class="c-chk"><i></i>Write one question for each project</span></div></div>
+<p class="cap"><b>Three levels, one place.</b> (1) The overview shows “My sessions” on the left and a month calendar with the next session on the right. (2) Clicking a day opens a floating day panel on the calendar: the sessions of that day, their goal, and Open session details (primary) and Add to calendar. (3) Opening a session keeps the list on the left and shows the detail on the right: a header with a five-step progress (Requested → Accepted → Scheduled → Prepare → Meet), Join video, and tabs (Overview, Preparation, Materials, Activity). The list row that is open has a 2px CPS Red outline. <b>Rules.</b> Students see only their own sessions and the alum they meet, and the page says so. Join video explains that the link opens 15 minutes before the start. Past sessions show Completed and offer a private thank-you note, never a rating. <b>The alum sees the same three levels from a managing point of view:</b> “Student goal”, the student’s question, a “Request received” first step, the alum’s own preparation checklist (review the question, open the portfolio, note two observations), calendar dots for the alum’s open times, no thank-you button, and the line “One 30-minute session, not ongoing mentorship.” Calendar markers: red = scheduled, dark = completed, rose dot = open times with the alum who accepted. <span class="status s-val">Needs validation</span> The design also showed a second amber status, “Confirmed”. The flow has no confirmation step, so it is not used until the team defines one.</p>
+
+<h3>The goal card: what it says in each state <span class="status s-val">Retired</span></h3><p class="cap" style="margin:0 0 10px"><b>Why retired:</b> My Goal was removed from Home (Dec 8).</p>
+<div class="tw"><table><thead><tr><th>Student state</th><th>“Next” line</th><th>Primary action</th></tr></thead><tbody>
+<tr><td>No request yet</td><td>Next: find an alum who fits your goal</td><td>Find alumni</td></tr>
+<tr><td>Request sent, waiting</td><td>Next: wait for Avery to reply</td><td>View request</td></tr>
+<tr><td>Alum accepted</td><td>Next: schedule your portfolio feedback with Jamie</td><td>Choose a time</td></tr>
+<tr><td>Session booked</td><td>Next: get ready for your session with Minh</td><td>View session</td></tr>
+<tr><td>Session done</td><td>Next action: the step the student wrote</td><td>Update progress</td></tr></tbody></table></div>
+</section>
+<section class="panel" id="tokens" aria-labelledby="h-tokens">
+<span class="eyebrow">Developer · <span class="status s-conf">Confirmed</span></span><h2 id="h-tokens">Tokens</h2>
+<p class="lead">Copy the CSS variables below, or download the same values as JSON. Prefix: <code>--cps-</code>.</p>
+<h3>CSS variables</h3>
+<div class="pre"><button type="button" class="copy" data-copy-target="t1">Copy</button><pre id="t1">:root{
+  /* surfaces */
+  --cps-page:#F2F4F7; --cps-surface:#FFFFFF; --cps-glass:rgba(255,255,255,.80);
+  --cps-fill:#EEF2F6; --cps-fill-strong:#E6EAEE;
+  /* lines (decorative) and outline (control edges, 3:1) */
+  --cps-line:#DDE1E5; --cps-outline:#8A8D88;
+  /* ink */
+  --cps-ink:#171817; --cps-muted:#626660;
+  /* brand */
+  --cps-red:#C8102E; --cps-red-dark:#A30F2B; --cps-red-tint:#F7E7E9; --cps-red-ink:#7A0E20;
+  /* alumni cards */
+  --cps-sage:#EEF0EA; --cps-olive:#425038; --cps-rose:#8F6359; --cps-slate:#4A4E50; --cps-drawer:#3E3E2F;
+  /* status */
+  --cps-ok-bg:#E4F1E7; --cps-ok-ink:#1F5C37; --cps-wait-bg:#F5ECD9; --cps-wait-ink:#6B4A12; --cps-neutral-bg:#E6EAEE;
+  /* lines */
+  --cps-hair:rgba(23,24,23,.07); --cps-track:#E3E6EB; --cps-track-done:#EFD3D7;
+  /* shape */
+  --cps-r-form:12px; --cps-r-card:24px; --cps-r-large:32px; --cps-r-pill:999px;
+  /* control heights */
+  --cps-h-s:32px; --cps-h-m:40px; --cps-h-l:48px;
+  /* focus */
+  --cps-focus:0 0 0 2px #FFFFFF, 0 0 0 4px #171817;
+  /* depth */
+  --cps-shadow-soft:0 1px 2px rgba(23,24,23,.04),0 6px 20px rgba(23,24,23,.04);
+  --cps-shadow-float:0 16px 40px rgba(23,24,23,.16);
+  /* motion */
+  --cps-ease:cubic-bezier(.2,0,0,1); --cps-ease-out:cubic-bezier(0,0,0,1);
+  --cps-dur-fast:150ms; --cps-dur-med:250ms; --cps-dur-slow:340ms;
+  /* type + space */
+  --cps-font:Lato,&quot;Helvetica Neue&quot;,Arial,sans-serif;
+  --cps-s-1:4px; --cps-s-2:8px; --cps-s-3:12px; --cps-s-4:16px; --cps-s-5:20px; --cps-s-6:24px; --cps-s-8:32px; --cps-s-10:40px;
+}</pre></div>
+<h3>JSON</h3>
+<div class="pre"><button type="button" class="copy" data-copy-target="t2">Copy</button><pre id="t2">{
+  &quot;color&quot;: {
+    &quot;page&quot;: &quot;#F2F4F7&quot;,
+    &quot;surface&quot;: &quot;#FFFFFF&quot;,
+    &quot;glass&quot;: &quot;rgba(255,255,255,0.80)&quot;,
+    &quot;fill&quot;: &quot;#EEF2F6&quot;,
+    &quot;fillStrong&quot;: &quot;#E6EAEE&quot;,
+    &quot;line&quot;: &quot;#DDE1E5&quot;,
+    &quot;outline&quot;: &quot;#8A8D88&quot;,
+    &quot;redDark&quot;: &quot;#A30F2B&quot;,
+    &quot;ink&quot;: &quot;#171817&quot;,
+    &quot;muted&quot;: &quot;#626660&quot;,
+    &quot;red&quot;: &quot;#C8102E&quot;,
+    &quot;redTint&quot;: &quot;#F7E7E9&quot;,
+    &quot;redInk&quot;: &quot;#7A0E20&quot;,
+    &quot;sage&quot;: &quot;#EEF0EA&quot;,
+    &quot;olive&quot;: &quot;#425038&quot;,
+    &quot;rose&quot;: &quot;#8F6359&quot;,
+    &quot;slate&quot;: &quot;#4A4E50&quot;,
+    &quot;drawer&quot;: &quot;#3E3E2F&quot;,
+    &quot;okBg&quot;: &quot;#E4F1E7&quot;,
+    &quot;okInk&quot;: &quot;#1F5C37&quot;,
+    &quot;waitBg&quot;: &quot;#F5ECD9&quot;,
+    &quot;waitInk&quot;: &quot;#6B4A12&quot;,
+    &quot;neutralBg&quot;: &quot;#E6EAEE&quot;,
+    &quot;hair&quot;: &quot;rgba(23,24,23,0.07)&quot;,
+    &quot;track&quot;: &quot;#E3E6EB&quot;,
+    &quot;trackDone&quot;: &quot;#EFD3D7&quot;
+  },
+  &quot;radius&quot;: {
+    &quot;form&quot;: 12,
+    &quot;card&quot;: 24,
+    &quot;large&quot;: 32,
+    &quot;pill&quot;: 999
+  },
+  &quot;space&quot;: [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40
+  ],
+  &quot;motion&quot;: {
+    &quot;fast&quot;: 150,
+    &quot;medium&quot;: 250,
+    &quot;slow&quot;: 340,
+    &quot;easing&quot;: &quot;cubic-bezier(.2,0,0,1)&quot;,
+    &quot;easingOut&quot;: &quot;cubic-bezier(0,0,0,1)&quot;
+  },
+  &quot;type&quot;: {
+    &quot;family&quot;: &quot;Lato&quot;,
+    &quot;scale&quot;: {
+      &quot;display&quot;: [
+        32,
+        40,
+        900
+      ],
+      &quot;title&quot;: [
+        24,
+        32,
+        700
+      ],
+      &quot;heading&quot;: [
+        18,
+        26,
+        700
+      ],
+      &quot;subheading&quot;: [
+        16,
+        20,
+        700
+      ],
+      &quot;body&quot;: [
+        14,
+        22,
+        400
+      ],
+      &quot;caption&quot;: [
+        13,
+        18,
+        400
+      ],
+      &quot;small&quot;: [
+        12,
+        16,
+        400
+      ],
+      &quot;label&quot;: [
+        12,
+        16,
+        700
+      ],
+      &quot;button&quot;: [
+        14,
+        20,
+        700
+      ]
+    }
+  }
+}</pre></div>
+</section>
+<footer>CPS Connect Design System v0.9 · The latest prototype is the reference, December 2026. Portraits, stories, events and platform figures on this page are illustrative samples. Brand colour pending approval.</footer>
+</main>
+</div>
+<script>
+(function(){
+var SK=['#D9A47F','#C68B67','#EDC9A8','#A8714E','#E3B48F'],HR=['#2B211C','#4A3426','#161616','#6B4A33','#8C5A3C'],BZ=['#2E3330','#4A2A2F','#1F2B3A','#3A3A3A','#5A4636'],SH=['#F4F1EA','#CFC8BC','#E9E2D6','#BFD0DC'],BG=[['#D8D3CA','#B7B0A4'],['#CBD3D6','#9FA9AE'],['#DDD0C6','#B9A99B'],['#D3D6CE','#A9AFA2']];
+function portrait(i){var sk=SK[i%5],hr=HR[(i*2)%5],bz=BZ[(i*3)%5],sh=SH[i%4],bg=BG[i%4],st=i%3,h;
+ if(st===0)h='<path d="M38 70c-2-26 12-40 27-40s29 14 27 40c-4-14-14-20-27-20s-23 6-27 20z" fill="'+hr+'"/>';
+ else if(st===1)h='<path d="M36 76c-4-30 10-46 29-46s33 16 29 46c0 10-3 20-6 28-2-24-8-40-23-40s-21 16-23 40c-3-8-6-18-6-28z" fill="'+hr+'"/>';
+ else h='<circle cx="65" cy="30" r="12" fill="'+hr+'"/><path d="M40 68c-1-24 11-38 25-38s26 14 25 38c-5-12-13-18-25-18s-20 6-25 18z" fill="'+hr+'"/>';
+ return '<svg viewBox="0 0 130 175" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="pg'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+bg[0]+'"/><stop offset="1" stop-color="'+bg[1]+'"/></linearGradient></defs><rect width="130" height="175" fill="url(#pg'+i+')"/><path d="M8 175c0-34 22-52 57-52s57 18 57 52z" fill="'+bz+'"/><path d="M48 123l17 26 17-26z" fill="'+sh+'"/><rect x="56" y="98" width="18" height="28" rx="8" fill="'+sk+'"/><ellipse cx="65" cy="72" rx="24" ry="29" fill="'+sk+'"/>'+h+'</svg>';}
+var cards=[{c:'',n:'Jamie Ortega',r:'Product Designer · CPS ’19',w:'Portfolio storytelling · UX/UI career direction',ch:['Portfolio','UX/UI'],more:1,id:1,sel:true,saved:true,prog:'MPS Digital Media'},{c:'rose',n:'Minh Tran',r:'Game UX Designer · CPS ’21',w:'Similar program background · Game industry experience',ch:['Game UX','Career direction'],more:0,id:2,prog:'MPS Digital Media'},{c:'slate',n:'Avery Reed',r:'Creative Director · CPS ’18',w:'Résumé and interviews · Transferable experience',ch:['Résumé','Interviews'],more:2,id:3,np:true,prog:'MPS Digital Media'}];
+var box=document.getElementById('cards-demo');
+if(box){box.innerHTML=cards.map(function(x){return '<article class="dcard '+(x.sel?' sel':'')+'"><div class="dcard__ph">'+(x.np?'<div style="display:grid;place-items:center;height:100%"><span class="ms" style="font-size:48px;color:rgba(255,255,255,.85)" aria-hidden="true">person</span></div>':portrait(x.id))+'<span class="prog"><span class="ms" aria-hidden="true">school</span><span>'+x.prog+'</span></span></div><div><h5>'+x.n+'</h5><div class="role">'+x.r+'</div><span class="stat"><i></i>Open to requests</span><div class="lab">Why this match</div><p class="why" style="margin-bottom:8px">'+x.w+'</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+x.ch.map(function(c){return '<span class="dpill">'+c+'</span>';}).join('')+(x.more?'<span class="dpill" style="background:rgba(255,255,255,.1)" aria-label="'+x.more+' more topics">+'+x.more+'</span>':'')+'</div><div class="act"><button class="dx" type="button" aria-label="Hide suggestion: '+x.n+'"><span class="ms" aria-hidden="true">close</span></button><button class="dv" type="button">View profile</button></div></div><button class="sv" type="button" aria-pressed="'+(x.saved?'true':'false')+'" aria-label="'+(x.saved?'Saved: ':'Save ')+x.n+'"><span class="ms'+(x.saved?' fill':'')+'" aria-hidden="true">bookmark</span></button></article>';}).join('')+'<article class="dcard req"><div class="dcard__ph" style="background:transparent"><div style="display:grid;place-items:center;height:100%"><span style="display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.2);font:700 34px/1 var(--cps-font)">SJ</span></div></div><div><span class="dpill" style="background:rgba(255,255,255,.18);color:#fff;box-shadow:none">New request</span><h5 style="margin-top:8px">Sam Torres</h5><div class="role">MPS Digital Media · Game Design</div><div class="lab">Asking for</div><p class="why" style="margin-bottom:0">Portfolio feedback · 30 minutes</p><div class="dreq"><b>Review request</b><span class="role" style="margin:0">Received 2 hours ago</span></div></div></article>';}
+function copyText(t,done){function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);done();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb);}else fb();}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(b){var lab=b.querySelector('.sw__c'),old=lab.getAttribute('data-o')||lab.textContent;lab.setAttribute('data-o',old);copyText(b.getAttribute('data-copy'),function(){lab.textContent='Copied';setTimeout(function(){lab.textContent=old;},1400);});return;}
+ var c=e.target.closest('[data-copy-target]');if(c){var old2=c.getAttribute('data-o')||c.textContent;c.setAttribute('data-o',old2);copyText(document.getElementById(c.getAttribute('data-copy-target')).textContent,function(){c.textContent='Copied';setTimeout(function(){c.textContent=old2;},1400);});}});
+var links=[].slice.call(document.querySelectorAll('.toc a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current');});var a=document.querySelector('.toc a[href="#'+x.target.id+'"]');if(a)a.setAttribute('aria-current','true');}});},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(function(s){if(s)io.observe(s);});}
+try{if(document.fonts&&document.fonts.load){document.fonts.load('24px "Material Symbols Outlined"','home').then(function(f){if(f&&f.length&&f[0].status==='loaded')document.documentElement.classList.add('ms-ready');}).catch(function(){});}}catch(e){}
+})();
+</script>
+</body>
+</html>
+
+</body></html>
